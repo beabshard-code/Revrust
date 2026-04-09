@@ -1,0 +1,328 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info } from "lucide-react";
+import { purchaseItem } from "./actions";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { FadeIn, StaggerContainer } from "@/components/Animations";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function ShopClient({ initialItems }: { initialItems: any[] }) {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("Все");
+  const [purchasing, setPurchasing] = useState<string | null>(null);
+  
+  // States for modals
+  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const handlePurchase = async (itemId: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation(); // Prevent opening item details modal
+    setPurchasing(itemId);
+    try {
+      const result = await purchaseItem(itemId);
+      if (result.success) {
+        setSelectedItem(null);
+        setShowSuccessModal(true);
+        router.refresh();
+      } else {
+        toast.error(result.error || "Не удалось совершить покупку");
+      }
+    } catch (error) {
+      toast.error("Произошла ошибка при совершении покупки");
+    } finally {
+      setPurchasing(null);
+    }
+  };
+
+  // Dynamically generate categories based on items
+  const categories = useMemo(() => {
+    const cats = new Set(initialItems.map(item => item.category).filter(Boolean));
+    return ["Все", ...Array.from(cats)];
+  }, [initialItems]);
+
+  const filteredItems = useMemo(() => {
+    return initialItems.filter(item => {
+      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                            (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase()));
+      const matchesCategory = selectedCategory === "Все" || item.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [initialItems, searchQuery, selectedCategory]);
+
+  return (
+    <div className="shop-client-wrapper">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter mb-2 flex items-center gap-3">
+            <ShoppingCart className="w-10 h-10 text-revenant-cyan drop-shadow-[0_0_15px_rgba(6,182,212,0.5)]" />
+            Магазин
+          </h1>
+          <p className="text-ghost-light/60 text-sm uppercase tracking-widest font-medium">Экипируйся перед вайпом</p>
+        </div>
+        
+        <div className="flex items-center gap-4 bg-surface p-2 rounded-lg border border-surfaceBorder w-full md:w-auto shadow-lg">
+          <div className="relative flex-grow md:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ghost" />
+            <input 
+              type="text" 
+              placeholder="Поиск предметов..." 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-background border border-surfaceBorder rounded-md py-2 pl-10 pr-4 text-sm text-white placeholder:text-ghost focus:outline-none focus:border-revenant-cyan focus:shadow-[0_0_10px_rgba(6,182,212,0.2)] transition-all"
+            />
+          </div>
+          <button className="p-2 bg-background border border-surfaceBorder rounded-md hover:text-revenant-cyan hover:border-revenant-cyan transition-colors group">
+            <Filter className="w-5 h-5 text-ghost group-hover:text-revenant-cyan transition-colors" />
+          </button>
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="flex overflow-x-auto pb-4 mb-8 gap-3 custom-scrollbar animate-in fade-in duration-1000">
+        {categories.map((cat) => (
+          <button 
+            key={cat} 
+            onClick={() => setSelectedCategory(cat)}
+            className={`whitespace-nowrap px-6 py-2.5 rounded-md text-sm font-bold uppercase tracking-wider transition-all ${
+              selectedCategory === cat 
+                ? "bg-revenant-cyan text-revenant-dark shadow-[0_0_15px_rgba(6,182,212,0.4)] scale-105" 
+                : "bg-surface border border-surfaceBorder text-ghost-light hover:border-revenant-cyan/50 hover:text-white hover:scale-105"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Grid */}
+      {filteredItems.length > 0 ? (
+        <StaggerContainer staggerChildren={0.05}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredItems.map((item: any, index: number) => (
+              <FadeIn key={item.id} direction="up" distance={10}>
+                <div 
+                  onClick={() => setSelectedItem(item)}
+                  className="bg-surface border border-surfaceBorder rounded-xl overflow-hidden group hover:border-revenant-cyan/50 transition-all flex flex-col hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer h-full"
+                >
+                  <div className="relative h-48 bg-background flex items-center justify-center overflow-hidden">
+                    {/* Radial gradient background for item */}
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,41,59,0.8)_0%,rgba(5,9,20,1)_100%)] group-hover:bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.15)_0%,rgba(5,9,20,1)_100%)] transition-colors duration-500" />
+                    
+                    {/* Blurred background if fullImage is true to fill the sides elegantly */}
+                    {item.fullImage && (
+                      <div 
+                        className="absolute inset-0 opacity-30 blur-md scale-110 group-hover:opacity-50 transition-opacity duration-500"
+                        style={{
+                          backgroundImage: `url(${item.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"})`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                        }}
+                      />
+                    )}
+                    
+                    <img 
+                      src={item.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"} 
+                      alt={item.name} 
+                      className={
+                        "relative z-10 transition-all duration-500 " + 
+                        (item.fullImage 
+                          ? "w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" 
+                          : "w-4/5 h-4/5 object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)] group-hover:scale-110 group-hover:rotate-2")
+                      } 
+                    />
+                    
+                    <div className="absolute top-3 left-3 z-20">
+                      <span className="px-2.5 py-1 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded text-[10px] font-bold text-revenant-cyan uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        {item.category || "Без категории"}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div className="p-5 flex-grow flex flex-col relative z-20 bg-surface">
+                    <h3 className={`text-lg font-black mb-2 line-clamp-1 group-hover:scale-105 origin-left transition-all duration-300 text-style-${item.textStyle || 'default'}`}>{item.name}</h3>
+                    <p className="text-ghost text-xs mb-6 flex-grow line-clamp-3 leading-relaxed">
+                      {item.description}
+                    </p>
+                    
+                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-surfaceBorder">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">Цена</span>
+                        <span className="text-xl font-black text-white">{item.price} <span className="text-revenant-cyan text-sm">₽</span></span>
+                      </div>
+                      <button 
+                        onClick={(e) => handlePurchase(item.id, e)}
+                        disabled={!!purchasing}
+                        className="flex items-center gap-2 px-4 py-2 bg-revenant-cyan/10 text-revenant-cyan border border-revenant-cyan/20 rounded-md hover:bg-revenant-cyan hover:text-revenant-dark transition-all font-bold text-sm uppercase tracking-wider group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50"
+                      >
+                        {purchasing === item.id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <ShoppingCart className="w-4 h-4" />
+                        )}
+                        {purchasing === item.id ? "Покупка..." : "Купить"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </StaggerContainer>
+      ) : (
+        <div className="py-20 text-center flex flex-col items-center justify-center animate-in fade-in duration-500">
+          <div className="w-24 h-24 bg-surface border-2 border-dashed border-surfaceBorder rounded-full flex items-center justify-center mb-6">
+            <Search className="w-10 h-10 text-ghost/50" />
+          </div>
+          <h3 className="text-2xl font-bold text-white mb-2">Ничего не найдено</h3>
+          <p className="text-ghost">По вашему запросу нет подходящих предметов.</p>
+          <button 
+            onClick={() => { setSearchQuery(""); setSelectedCategory("Все"); }}
+            className="mt-6 px-6 py-2 border border-revenant-cyan text-revenant-cyan rounded-md hover:bg-revenant-cyan hover:text-revenant-dark transition-colors font-bold uppercase tracking-widest text-sm"
+          >
+            Сбросить фильтры
+          </button>
+        </div>
+      )}
+
+      {/* Item Details Modal */}
+      <AnimatePresence>
+        {selectedItem && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={() => setSelectedItem(null)}>
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="bg-surface border border-surfaceBorder rounded-2xl w-full max-w-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative h-64 bg-background flex items-center justify-center overflow-hidden border-b border-surfaceBorder">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.2)_0%,rgba(5,9,20,1)_100%)]" />
+                
+                {selectedItem.fullImage && (
+                  <div 
+                    className="absolute inset-0 opacity-40 blur-lg scale-110"
+                    style={{
+                      backgroundImage: `url(${selectedItem.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    }}
+                  />
+                )}
+                
+                <img 
+                  src={selectedItem.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"} 
+                  alt={selectedItem.name} 
+                  className={
+                    "relative z-10 drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] " + 
+                    (selectedItem.fullImage ? "w-full h-full object-contain" : "w-64 h-64 object-contain hover:scale-110 transition-transform duration-500")
+                  } 
+                />
+                
+                <button 
+                  onClick={() => setSelectedItem(null)}
+                  className="absolute top-4 right-4 z-20 p-2 bg-surface/50 hover:bg-surface border border-surfaceBorder rounded-full text-ghost hover:text-white transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+
+                <div className="absolute top-4 left-4 z-20">
+                  <span className="px-3 py-1.5 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded text-xs font-bold text-revenant-cyan uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                    {selectedItem.category || "Без категории"}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="p-8">
+                <h2 className={`text-3xl font-black mb-4 text-style-${selectedItem.textStyle || 'default'}`}>{selectedItem.name}</h2>
+                <div className="prose prose-invert max-w-none mb-8">
+                  <p className="text-ghost-light leading-relaxed whitespace-pre-wrap">{selectedItem.description || "Описание отсутствует."}</p>
+                </div>
+                
+                <div className="flex items-center justify-between pt-6 border-t border-surfaceBorder">
+                  <div className="flex flex-col">
+                    <span className="text-xs text-ghost uppercase font-bold tracking-widest mb-1">Стоимость</span>
+                    <span className="text-3xl font-black text-white">{selectedItem.price} <span className="text-revenant-cyan text-xl">₽</span></span>
+                  </div>
+                  <button 
+                    onClick={(e) => handlePurchase(selectedItem.id, e)}
+                    disabled={!!purchasing}
+                    className="flex items-center gap-3 px-8 py-4 bg-revenant-cyan text-revenant-dark rounded-xl hover:bg-white transition-all font-black text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-revenant-cyan"
+                  >
+                    {purchasing === selectedItem.id ? (
+                      <Loader2 className="w-6 h-6 animate-spin" />
+                    ) : (
+                      <ShoppingCart className="w-6 h-6" />
+                    )}
+                    {purchasing === selectedItem.id ? "Обработка..." : "Купить сейчас"}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Success Notification Modal */}
+      <AnimatePresence>
+        {showSuccessModal && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="bg-surface border border-green-500/30 rounded-2xl w-full max-w-md overflow-hidden shadow-[0_0_50px_rgba(34,197,94,0.2)] relative text-center p-8"
+            >
+              <div className="w-20 h-20 bg-green-500/10 border border-green-500/30 rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                <ShoppingCart className="w-10 h-10 text-green-400" />
+              </div>
+              
+              <h3 className="text-2xl font-black text-white mb-2">Покупка успешна!</h3>
+              <p className="text-ghost-light mb-8 leading-relaxed">
+                Товар добавлен в ваш <span className="text-revenant-cyan font-bold">инвентарь</span> на сайте.
+              </p>
+              
+              <div className="bg-background border border-surfaceBorder rounded-lg p-4 mb-8 text-left">
+                <div className="flex items-start gap-3">
+                  <Info className="w-5 h-5 text-revenant-cyan shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-white font-bold text-sm mb-1 uppercase tracking-wider">Как получить товар?</h4>
+                    <p className="text-ghost text-sm leading-relaxed">
+                      1. Зайдите на сервер Rust.<br/>
+                      2. Перейдите в свой <a href="/profile" className="text-revenant-cyan hover:underline">Профиль</a> на сайте.<br/>
+                      3. В разделе "Инвентарь" нажмите кнопку <span className="text-white font-bold">ЗАБРАТЬ</span>.<br/>
+                      4. Предмет появится у вас в инвентаре в игре!
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-4">
+                <button 
+                  onClick={() => setShowSuccessModal(false)}
+                  className="flex-1 px-4 py-3 bg-surface border border-surfaceBorder text-white rounded-lg hover:border-ghost transition-colors font-bold text-sm uppercase tracking-wider"
+                >
+                  Закрыть
+                </button>
+                <button 
+                  onClick={() => {
+                    setShowSuccessModal(false);
+                    router.push("/profile");
+                  }}
+                  className="flex-1 px-4 py-3 bg-revenant-cyan text-revenant-dark rounded-lg hover:bg-white transition-colors font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2"
+                >
+                  <PackageOpen className="w-4 h-4" />
+                  В инвентарь
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

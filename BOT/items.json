@@ -1,0 +1,41 @@
+[
+    {
+        "id": "cmnq2r2ar0000tkdl7j7d9dcc",
+        "name": "MAGMA KIT",
+        "description": "После покупки, вы получаете кит на 7 дней. \r\n\r\nПримечание: Если кит был куплен или активирован сразу после вайпа, нужно будет дождаться 8 часов, пока спадёт вайпблок. ",
+        "price": 450.0,
+        "image": "https://s.fotora.ru/9fc3c4e35590d30d.png",
+        "fullImage": 1,
+        "command": "give {{steamid}} magma.kit 7d",
+        "category": "VIP",
+        "createdAt": "2026-04-08T16:19:06.340000Z",
+        "updatedAt": "2026-04-08T22:21:18.857000Z",
+        "textStyle": "magma"
+    },
+    {
+        "id": "cmnqfys0400001376sri6x6o0",
+        "name": "Штурмовая винтовка",
+        "description": "Штурмовая винтовка",
+        "price": 170.0,
+        "image": "https://rustwiki.su/images/9/9e/Tempered_AK47.png",
+        "fullImage": 0,
+        "command": "giveto {{steamid}} rifle.ak 1",
+        "category": "Оружие",
+        "createdAt": "2026-04-08T22:29:01.253000Z",
+        "updatedAt": "2026-04-08T22:29:01.253000Z",
+        "textStyle": "default"
+    },
+    {
+        "id": "bot_1775756418",
+        "name": "Большой ящик",
+        "description": "Большой ящик для хранения ресурсов.",
+        "price": 15.0,
+        "image": "https://files.facepunch.com/rust/item/box.wooden.large_512.png",
+        "fullImage": 0,
+        "command": "giveto {{steamid}} box",
+        "category": "Разное",
+        "createdAt": "2026-04-09T20:40:18.902758Z",
+        "updatedAt": "2026-04-09T20:40:18.902758Z",
+        "textStyle": "default"
+    }
+]
