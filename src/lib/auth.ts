@@ -28,7 +28,7 @@ export function getAuthOptions(req?: any): NextAuthOptions {
     providers: [
       SteamProvider(request as any, {
         clientSecret: process.env.STEAM_API_KEY!,
-        callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback`,
+        callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback/steam`,
       }),
     ],
     secret: process.env.NEXTAUTH_SECRET || "REVENANT_RUST_SECRET_KEY_12345",
