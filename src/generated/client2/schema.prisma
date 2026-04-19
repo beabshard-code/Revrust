@@ -7,8 +7,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -33,6 +34,7 @@ model Item {
   command     String? // RCON command to run on purchase
   category    String?    @default("Common")
   textStyle   String?    @default("default") // Style of item name text
+  amount      Int        @default(1) // Base amount (stack size) per purchase
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   purchases   Purchase[]
@@ -42,7 +44,8 @@ model Purchase {
   id        String   @id @default(cuid())
   userId    String
   itemId    String
-  amount    Float
+  amount    Float // Total cost paid
+  quantity  Int      @default(1) // Number of stacks/items purchased
   status    String   @default("PENDING") // PENDING, COMPLETED, FAILED
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])

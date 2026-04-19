@@ -6,11 +6,15 @@ import { getAuthOptions } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { rcon } from "@/lib/rcon";
 
-export async function purchaseItem(itemId: string) {
+export async function purchaseItem(itemId: string, quantity: number = 1) {
   const session: any = await getServerSession(getAuthOptions());
 
   if (!session?.user) {
     return { success: false, error: "Вы должны войти в систему, чтобы совершить покупку" };
+  }
+
+  if (quantity < 1) {
+    return { success: false, error: "Количество должно быть больше 0" };
   }
 
   try {
@@ -27,8 +31,10 @@ export async function purchaseItem(itemId: string) {
       return { success: false, error: "Пользователь или товар не найдены" };
     }
 
+    const totalCost = item.price * quantity;
+
     // 2. Check balance
-    if (user.balance < item.price) {
+    if (user.balance < totalCost) {
       return { success: false, error: "Недостаточно средств на балансе" };
     }
 
@@ -37,7 +43,7 @@ export async function purchaseItem(itemId: string) {
       // Deduct balance
       await tx.user.update({
         where: { id: user.id },
-        data: { balance: { decrement: item.price } }
+        data: { balance: { decrement: totalCost } }
       });
 
       // Create purchase record
@@ -45,7 +51,8 @@ export async function purchaseItem(itemId: string) {
         data: {
           userId: user.id,
           itemId: item.id,
-          amount: item.price,
+          amount: totalCost,
+          quantity: quantity,
           status: "PENDING" // Now it waits for the user to claim it in-game
         }
       });
@@ -91,7 +98,24 @@ export async function claimItem(purchaseId: string) {
     // Run RCON command if exists
     if (purchase.item.command) {
       try {
-        const command = purchase.item.command.replace("{{steamid}}", purchase.user.steamId);
+        // Handle quantity in command: giveto steamid item quantity*baseAmount
+        let command = purchase.item.command.replace("{{steamid}}", purchase.user.steamId);
+        
+        // If the command ends with a number (like giveto ID item 1), we replace that number with quantity * baseAmount
+        const totalQuantity = purchase.quantity * (purchase.item.amount || 1);
+        
+        // Simple regex to replace the last number in the command if it's a 'giveto' style command
+        if (command.includes("giveto") || command.includes("give")) {
+          const parts = command.split(" ");
+          if (!isNaN(Number(parts[parts.length - 1]))) {
+            parts[parts.length - 1] = totalQuantity.toString();
+            command = parts.join(" ");
+          } else {
+            // If it's something like "give ID item.kit 7d", we might not want to just replace the last part
+            // But for resources/ammo it works. Let's be safer and only replace if it's a plain number.
+          }
+        }
+        
         await rcon.send(command);
       } catch (rconError) {
         console.error("RCON error during claim:", rconError);

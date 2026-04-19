@@ -13,16 +13,22 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Все");
   const [purchasing, setPurchasing] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   
   // States for modals
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
-  const handlePurchase = async (itemId: string, e?: React.MouseEvent) => {
+  const handleOpenItem = (item: any) => {
+    setSelectedItem(item);
+    setQuantity(1);
+  };
+
+  const handlePurchase = async (itemId: string, qty: number = 1, e?: React.MouseEvent) => {
     if (e) e.stopPropagation(); // Prevent opening item details modal
     setPurchasing(itemId);
     try {
-      const result = await purchaseItem(itemId);
+      const result = await purchaseItem(itemId, qty);
       if (result.success) {
         setSelectedItem(null);
         setShowSuccessModal(true);
@@ -105,7 +111,7 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
             {filteredItems.map((item: any, index: number) => (
               <FadeIn key={item.id} direction="up" distance={10}>
                 <div 
-                  onClick={() => setSelectedItem(item)}
+                  onClick={() => handleOpenItem(item)}
                   className="bg-surface border border-surfaceBorder rounded-xl overflow-hidden group hover:border-revenant-cyan/50 transition-all flex flex-col hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer h-full"
                 >
                   <div className="relative h-48 bg-background flex items-center justify-center overflow-hidden">
@@ -135,10 +141,15 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                       } 
                     />
                     
-                    <div className="absolute top-3 left-3 z-20">
+                    <div className="absolute top-3 left-3 z-20 flex flex-col gap-2">
                       <span className="px-2.5 py-1 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded text-[10px] font-bold text-revenant-cyan uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
                         {item.category || "Без категории"}
                       </span>
+                      {item.amount > 1 && (
+                        <span className="px-2.5 py-1 bg-revenant-highlight/20 backdrop-blur-sm border border-revenant-highlight/30 rounded text-[10px] font-black text-white uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                          x{item.amount}
+                        </span>
+                      )}
                     </div>
                   </div>
                   
@@ -154,7 +165,7 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                         <span className="text-xl font-black text-white">{item.price} <span className="text-revenant-cyan text-sm">₽</span></span>
                       </div>
                       <button 
-                        onClick={(e) => handlePurchase(item.id, e)}
+                        onClick={(e) => handlePurchase(item.id, 1, e)}
                         disabled={!!purchasing}
                         className="flex items-center gap-2 px-4 py-2 bg-revenant-cyan/10 text-revenant-cyan border border-revenant-cyan/20 rounded-md hover:bg-revenant-cyan hover:text-revenant-dark transition-all font-bold text-sm uppercase tracking-wider group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50"
                       >
@@ -243,24 +254,46 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                   <p className="text-ghost-light leading-relaxed whitespace-pre-wrap">{selectedItem.description || "Описание отсутствует."}</p>
                 </div>
                 
-                <div className="flex items-center justify-between pt-6 border-t border-surfaceBorder">
-                  <div className="flex flex-col">
-                    <span className="text-xs text-ghost uppercase font-bold tracking-widest mb-1">Стоимость</span>
-                    <span className="text-3xl font-black text-white">{selectedItem.price} <span className="text-revenant-cyan text-xl">₽</span></span>
+                <div className="bg-background/30 rounded-lg p-4 border border-surfaceBorder mb-8">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-bold text-ghost uppercase tracking-wider">Количество</span>
+                    <div className="flex items-center gap-3 bg-background border border-surfaceBorder rounded-md p-1">
+                      <button 
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                        className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
+                      >-</button>
+                      <span className="w-8 text-center font-black text-white">{quantity}</span>
+                      <button 
+                        onClick={() => setQuantity(Math.min(100, quantity + 1))}
+                        className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
+                      >+</button>
+                    </div>
                   </div>
-                  <button 
-                    onClick={(e) => handlePurchase(selectedItem.id, e)}
-                    disabled={!!purchasing}
-                    className="flex items-center gap-3 px-8 py-4 bg-revenant-cyan text-revenant-dark rounded-xl hover:bg-white transition-all font-black text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-revenant-cyan"
-                  >
-                    {purchasing === selectedItem.id ? (
-                      <Loader2 className="w-6 h-6 animate-spin" />
-                    ) : (
-                      <ShoppingCart className="w-6 h-6" />
-                    )}
-                    {purchasing === selectedItem.id ? "Обработка..." : "Купить сейчас"}
-                  </button>
+                  
+                  <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                    <div className="flex flex-col">
+                      <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">Итого к выдаче</span>
+                      <span className="text-sm font-black text-white">{quantity * (selectedItem.amount || 1)} шт.</span>
+                    </div>
+                    <div className="flex flex-col items-end">
+                      <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">К оплате</span>
+                      <span className="text-2xl font-black text-revenant-cyan">{selectedItem.price * quantity} ₽</span>
+                    </div>
+                  </div>
                 </div>
+                
+                <button 
+                  onClick={() => handlePurchase(selectedItem.id, quantity)}
+                  disabled={!!purchasing}
+                  className="w-full py-4 bg-revenant-cyan text-revenant-dark font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3"
+                >
+                  {purchasing === selectedItem.id ? (
+                    <Loader2 className="w-6 h-6 animate-spin" />
+                  ) : (
+                    <ShoppingCart className="w-6 h-6" />
+                  )}
+                  {purchasing === selectedItem.id ? "Обработка..." : "Подтвердить покупку"}
+                </button>
               </div>
             </motion.div>
           </div>

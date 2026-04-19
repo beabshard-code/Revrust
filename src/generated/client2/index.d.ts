@@ -2037,6 +2037,7 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -2051,6 +2052,7 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -2192,10 +2194,12 @@ export namespace Prisma {
 
   export type ItemAvgAggregateOutputType = {
     price: number | null
+    amount: number | null
   }
 
   export type ItemSumAggregateOutputType = {
     price: number | null
+    amount: number | null
   }
 
   export type ItemMinAggregateOutputType = {
@@ -2208,6 +2212,7 @@ export namespace Prisma {
     command: string | null
     category: string | null
     textStyle: string | null
+    amount: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2222,6 +2227,7 @@ export namespace Prisma {
     command: string | null
     category: string | null
     textStyle: string | null
+    amount: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2236,6 +2242,7 @@ export namespace Prisma {
     command: number
     category: number
     textStyle: number
+    amount: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2244,10 +2251,12 @@ export namespace Prisma {
 
   export type ItemAvgAggregateInputType = {
     price?: true
+    amount?: true
   }
 
   export type ItemSumAggregateInputType = {
     price?: true
+    amount?: true
   }
 
   export type ItemMinAggregateInputType = {
@@ -2260,6 +2269,7 @@ export namespace Prisma {
     command?: true
     category?: true
     textStyle?: true
+    amount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2274,6 +2284,7 @@ export namespace Prisma {
     command?: true
     category?: true
     textStyle?: true
+    amount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2288,6 +2299,7 @@ export namespace Prisma {
     command?: true
     category?: true
     textStyle?: true
+    amount?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2389,6 +2401,7 @@ export namespace Prisma {
     command: string | null
     category: string | null
     textStyle: string | null
+    amount: number
     createdAt: Date
     updatedAt: Date
     _count: ItemCountAggregateOutputType | null
@@ -2422,6 +2435,7 @@ export namespace Prisma {
     command?: boolean
     category?: boolean
     textStyle?: boolean
+    amount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     purchases?: boolean | Item$purchasesArgs<ExtArgs>
@@ -2438,6 +2452,7 @@ export namespace Prisma {
     command?: boolean
     category?: boolean
     textStyle?: boolean
+    amount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["item"]>
@@ -2452,6 +2467,7 @@ export namespace Prisma {
     command?: boolean
     category?: boolean
     textStyle?: boolean
+    amount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -2477,6 +2493,7 @@ export namespace Prisma {
       command: string | null
       category: string | null
       textStyle: string | null
+      amount: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["item"]>
@@ -2882,6 +2899,7 @@ export namespace Prisma {
     readonly command: FieldRef<"Item", 'String'>
     readonly category: FieldRef<"Item", 'String'>
     readonly textStyle: FieldRef<"Item", 'String'>
+    readonly amount: FieldRef<"Item", 'Int'>
     readonly createdAt: FieldRef<"Item", 'DateTime'>
     readonly updatedAt: FieldRef<"Item", 'DateTime'>
   }
@@ -3089,6 +3107,7 @@ export namespace Prisma {
      * The data used to create many Items.
      */
     data: ItemCreateManyInput | ItemCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -3103,6 +3122,7 @@ export namespace Prisma {
      * The data used to create many Items.
      */
     data: ItemCreateManyInput | ItemCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -3244,10 +3264,12 @@ export namespace Prisma {
 
   export type PurchaseAvgAggregateOutputType = {
     amount: number | null
+    quantity: number | null
   }
 
   export type PurchaseSumAggregateOutputType = {
     amount: number | null
+    quantity: number | null
   }
 
   export type PurchaseMinAggregateOutputType = {
@@ -3255,6 +3277,7 @@ export namespace Prisma {
     userId: string | null
     itemId: string | null
     amount: number | null
+    quantity: number | null
     status: string | null
     createdAt: Date | null
   }
@@ -3264,6 +3287,7 @@ export namespace Prisma {
     userId: string | null
     itemId: string | null
     amount: number | null
+    quantity: number | null
     status: string | null
     createdAt: Date | null
   }
@@ -3273,6 +3297,7 @@ export namespace Prisma {
     userId: number
     itemId: number
     amount: number
+    quantity: number
     status: number
     createdAt: number
     _all: number
@@ -3281,10 +3306,12 @@ export namespace Prisma {
 
   export type PurchaseAvgAggregateInputType = {
     amount?: true
+    quantity?: true
   }
 
   export type PurchaseSumAggregateInputType = {
     amount?: true
+    quantity?: true
   }
 
   export type PurchaseMinAggregateInputType = {
@@ -3292,6 +3319,7 @@ export namespace Prisma {
     userId?: true
     itemId?: true
     amount?: true
+    quantity?: true
     status?: true
     createdAt?: true
   }
@@ -3301,6 +3329,7 @@ export namespace Prisma {
     userId?: true
     itemId?: true
     amount?: true
+    quantity?: true
     status?: true
     createdAt?: true
   }
@@ -3310,6 +3339,7 @@ export namespace Prisma {
     userId?: true
     itemId?: true
     amount?: true
+    quantity?: true
     status?: true
     createdAt?: true
     _all?: true
@@ -3406,6 +3436,7 @@ export namespace Prisma {
     userId: string
     itemId: string
     amount: number
+    quantity: number
     status: string
     createdAt: Date
     _count: PurchaseCountAggregateOutputType | null
@@ -3434,6 +3465,7 @@ export namespace Prisma {
     userId?: boolean
     itemId?: boolean
     amount?: boolean
+    quantity?: boolean
     status?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3445,6 +3477,7 @@ export namespace Prisma {
     userId?: boolean
     itemId?: boolean
     amount?: boolean
+    quantity?: boolean
     status?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -3456,6 +3489,7 @@ export namespace Prisma {
     userId?: boolean
     itemId?: boolean
     amount?: boolean
+    quantity?: boolean
     status?: boolean
     createdAt?: boolean
   }
@@ -3480,6 +3514,7 @@ export namespace Prisma {
       userId: string
       itemId: string
       amount: number
+      quantity: number
       status: string
       createdAt: Date
     }, ExtArgs["result"]["purchase"]>
@@ -3881,6 +3916,7 @@ export namespace Prisma {
     readonly userId: FieldRef<"Purchase", 'String'>
     readonly itemId: FieldRef<"Purchase", 'String'>
     readonly amount: FieldRef<"Purchase", 'Float'>
+    readonly quantity: FieldRef<"Purchase", 'Int'>
     readonly status: FieldRef<"Purchase", 'String'>
     readonly createdAt: FieldRef<"Purchase", 'DateTime'>
   }
@@ -4088,6 +4124,7 @@ export namespace Prisma {
      * The data used to create many Purchases.
      */
     data: PurchaseCreateManyInput | PurchaseCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -4102,6 +4139,7 @@ export namespace Prisma {
      * The data used to create many Purchases.
      */
     data: PurchaseCreateManyInput | PurchaseCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5006,6 +5044,7 @@ export namespace Prisma {
      * The data used to create many ServerConfigs.
      */
     data: ServerConfigCreateManyInput | ServerConfigCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -5020,6 +5059,7 @@ export namespace Prisma {
      * The data used to create many ServerConfigs.
      */
     data: ServerConfigCreateManyInput | ServerConfigCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -5116,6 +5156,9 @@ export namespace Prisma {
    */
 
   export const TransactionIsolationLevel: {
+    ReadUncommitted: 'ReadUncommitted',
+    ReadCommitted: 'ReadCommitted',
+    RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
   };
 
@@ -5146,6 +5189,7 @@ export namespace Prisma {
     command: 'command',
     category: 'category',
     textStyle: 'textStyle',
+    amount: 'amount',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -5158,6 +5202,7 @@ export namespace Prisma {
     userId: 'userId',
     itemId: 'itemId',
     amount: 'amount',
+    quantity: 'quantity',
     status: 'status',
     createdAt: 'createdAt'
   };
@@ -5183,6 +5228,14 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const QueryMode: {
+    default: 'default',
+    insensitive: 'insensitive'
+  };
+
+  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -5204,9 +5257,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'String[]'
+   */
+  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -5225,9 +5292,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
   /**
    * Deep Input Types
@@ -5319,6 +5400,7 @@ export namespace Prisma {
     command?: StringNullableFilter<"Item"> | string | null
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
+    amount?: IntFilter<"Item"> | number
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
     purchases?: PurchaseListRelationFilter
@@ -5334,6 +5416,7 @@ export namespace Prisma {
     command?: SortOrderInput | SortOrder
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
+    amount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     purchases?: PurchaseOrderByRelationAggregateInput
@@ -5352,6 +5435,7 @@ export namespace Prisma {
     command?: StringNullableFilter<"Item"> | string | null
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
+    amount?: IntFilter<"Item"> | number
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
     purchases?: PurchaseListRelationFilter
@@ -5367,6 +5451,7 @@ export namespace Prisma {
     command?: SortOrderInput | SortOrder
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
+    amount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ItemCountOrderByAggregateInput
@@ -5389,6 +5474,7 @@ export namespace Prisma {
     command?: StringNullableWithAggregatesFilter<"Item"> | string | null
     category?: StringNullableWithAggregatesFilter<"Item"> | string | null
     textStyle?: StringNullableWithAggregatesFilter<"Item"> | string | null
+    amount?: IntWithAggregatesFilter<"Item"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
   }
@@ -5401,6 +5487,7 @@ export namespace Prisma {
     userId?: StringFilter<"Purchase"> | string
     itemId?: StringFilter<"Purchase"> | string
     amount?: FloatFilter<"Purchase"> | number
+    quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -5412,6 +5499,7 @@ export namespace Prisma {
     userId?: SortOrder
     itemId?: SortOrder
     amount?: SortOrder
+    quantity?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -5426,6 +5514,7 @@ export namespace Prisma {
     userId?: StringFilter<"Purchase"> | string
     itemId?: StringFilter<"Purchase"> | string
     amount?: FloatFilter<"Purchase"> | number
+    quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
@@ -5437,6 +5526,7 @@ export namespace Prisma {
     userId?: SortOrder
     itemId?: SortOrder
     amount?: SortOrder
+    quantity?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
     _count?: PurchaseCountOrderByAggregateInput
@@ -5454,6 +5544,7 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"Purchase"> | string
     itemId?: StringWithAggregatesFilter<"Purchase"> | string
     amount?: FloatWithAggregatesFilter<"Purchase"> | number
+    quantity?: IntWithAggregatesFilter<"Purchase"> | number
     status?: StringWithAggregatesFilter<"Purchase"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Purchase"> | Date | string
   }
@@ -5598,6 +5689,7 @@ export namespace Prisma {
     command?: string | null
     category?: string | null
     textStyle?: string | null
+    amount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseCreateNestedManyWithoutItemInput
@@ -5613,6 +5705,7 @@ export namespace Prisma {
     command?: string | null
     category?: string | null
     textStyle?: string | null
+    amount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseUncheckedCreateNestedManyWithoutItemInput
@@ -5628,6 +5721,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUpdateManyWithoutItemNestedInput
@@ -5643,6 +5737,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUncheckedUpdateManyWithoutItemNestedInput
@@ -5658,6 +5753,7 @@ export namespace Prisma {
     command?: string | null
     category?: string | null
     textStyle?: string | null
+    amount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5672,6 +5768,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5686,6 +5783,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5693,6 +5791,7 @@ export namespace Prisma {
   export type PurchaseCreateInput = {
     id?: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutPurchasesInput
@@ -5704,6 +5803,7 @@ export namespace Prisma {
     userId: string
     itemId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -5711,6 +5811,7 @@ export namespace Prisma {
   export type PurchaseUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
@@ -5722,6 +5823,7 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     itemId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5731,6 +5833,7 @@ export namespace Prisma {
     userId: string
     itemId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -5738,6 +5841,7 @@ export namespace Prisma {
   export type PurchaseUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5747,6 +5851,7 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     itemId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5802,8 +5907,8 @@ export namespace Prisma {
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -5811,13 +5916,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -5825,13 +5931,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -5846,8 +5953,8 @@ export namespace Prisma {
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -5913,8 +6020,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -5922,6 +6029,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -5930,8 +6038,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -5939,6 +6047,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -5947,8 +6056,8 @@ export namespace Prisma {
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -5971,8 +6080,8 @@ export namespace Prisma {
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -5981,6 +6090,17 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type ItemCountOrderByAggregateInput = {
@@ -5993,12 +6113,14 @@ export namespace Prisma {
     command?: SortOrder
     category?: SortOrder
     textStyle?: SortOrder
+    amount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ItemAvgOrderByAggregateInput = {
     price?: SortOrder
+    amount?: SortOrder
   }
 
   export type ItemMaxOrderByAggregateInput = {
@@ -6011,6 +6133,7 @@ export namespace Prisma {
     command?: SortOrder
     category?: SortOrder
     textStyle?: SortOrder
+    amount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -6025,12 +6148,30 @@ export namespace Prisma {
     command?: SortOrder
     category?: SortOrder
     textStyle?: SortOrder
+    amount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ItemSumOrderByAggregateInput = {
     price?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type UserRelationFilter = {
@@ -6048,12 +6189,14 @@ export namespace Prisma {
     userId?: SortOrder
     itemId?: SortOrder
     amount?: SortOrder
+    quantity?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
 
   export type PurchaseAvgOrderByAggregateInput = {
     amount?: SortOrder
+    quantity?: SortOrder
   }
 
   export type PurchaseMaxOrderByAggregateInput = {
@@ -6061,6 +6204,7 @@ export namespace Prisma {
     userId?: SortOrder
     itemId?: SortOrder
     amount?: SortOrder
+    quantity?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
@@ -6070,23 +6214,14 @@ export namespace Prisma {
     userId?: SortOrder
     itemId?: SortOrder
     amount?: SortOrder
+    quantity?: SortOrder
     status?: SortOrder
     createdAt?: SortOrder
   }
 
   export type PurchaseSumOrderByAggregateInput = {
     amount?: SortOrder
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+    quantity?: SortOrder
   }
 
   export type ServerConfigCountOrderByAggregateInput = {
@@ -6116,22 +6251,6 @@ export namespace Prisma {
 
   export type ServerConfigSumOrderByAggregateInput = {
     rconPort?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type PurchaseCreateNestedManyWithoutUserInput = {
@@ -6214,6 +6333,14 @@ export namespace Prisma {
     connect?: PurchaseWhereUniqueInput | PurchaseWhereUniqueInput[]
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type PurchaseUpdateManyWithoutItemNestedInput = {
     create?: XOR<PurchaseCreateWithoutItemInput, PurchaseUncheckedCreateWithoutItemInput> | PurchaseCreateWithoutItemInput[] | PurchaseUncheckedCreateWithoutItemInput[]
     connectOrCreate?: PurchaseCreateOrConnectWithoutItemInput | PurchaseCreateOrConnectWithoutItemInput[]
@@ -6270,18 +6397,10 @@ export namespace Prisma {
     update?: XOR<XOR<ItemUpdateToOneWithWhereWithoutPurchasesInput, ItemUpdateWithoutPurchasesInput>, ItemUncheckedUpdateWithoutPurchasesInput>
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6294,8 +6413,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6308,8 +6427,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -6324,8 +6443,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -6335,8 +6454,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6352,8 +6471,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -6363,8 +6482,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6380,8 +6499,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -6391,8 +6510,8 @@ export namespace Prisma {
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -6415,8 +6534,8 @@ export namespace Prisma {
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -6429,8 +6548,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -6446,6 +6565,7 @@ export namespace Prisma {
   export type PurchaseCreateWithoutUserInput = {
     id?: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
     item: ItemCreateNestedOneWithoutPurchasesInput
@@ -6455,6 +6575,7 @@ export namespace Prisma {
     id?: string
     itemId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -6466,6 +6587,7 @@ export namespace Prisma {
 
   export type PurchaseCreateManyUserInputEnvelope = {
     data: PurchaseCreateManyUserInput | PurchaseCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type PurchaseUpsertWithWhereUniqueWithoutUserInput = {
@@ -6492,6 +6614,7 @@ export namespace Prisma {
     userId?: StringFilter<"Purchase"> | string
     itemId?: StringFilter<"Purchase"> | string
     amount?: FloatFilter<"Purchase"> | number
+    quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
   }
@@ -6499,6 +6622,7 @@ export namespace Prisma {
   export type PurchaseCreateWithoutItemInput = {
     id?: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutPurchasesInput
@@ -6508,6 +6632,7 @@ export namespace Prisma {
     id?: string
     userId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -6519,6 +6644,7 @@ export namespace Prisma {
 
   export type PurchaseCreateManyItemInputEnvelope = {
     data: PurchaseCreateManyItemInput | PurchaseCreateManyItemInput[]
+    skipDuplicates?: boolean
   }
 
   export type PurchaseUpsertWithWhereUniqueWithoutItemInput = {
@@ -6574,6 +6700,7 @@ export namespace Prisma {
     command?: string | null
     category?: string | null
     textStyle?: string | null
+    amount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6588,6 +6715,7 @@ export namespace Prisma {
     command?: string | null
     category?: string | null
     textStyle?: string | null
+    amount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6651,6 +6779,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6665,6 +6794,7 @@ export namespace Prisma {
     command?: NullableStringFieldUpdateOperationsInput | string | null
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6673,6 +6803,7 @@ export namespace Prisma {
     id?: string
     itemId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -6680,6 +6811,7 @@ export namespace Prisma {
   export type PurchaseUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
@@ -6689,6 +6821,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     itemId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6697,6 +6830,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     itemId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6705,6 +6839,7 @@ export namespace Prisma {
     id?: string
     userId: string
     amount: number
+    quantity?: number
     status?: string
     createdAt?: Date | string
   }
@@ -6712,6 +6847,7 @@ export namespace Prisma {
   export type PurchaseUpdateWithoutItemInput = {
     id?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
@@ -6721,6 +6857,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6729,6 +6866,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

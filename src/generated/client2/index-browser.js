@@ -116,6 +116,9 @@ Prisma.NullTypes = {
  */
 
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -140,6 +143,7 @@ exports.Prisma.ItemScalarFieldEnum = {
   command: 'command',
   category: 'category',
   textStyle: 'textStyle',
+  amount: 'amount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -149,6 +153,7 @@ exports.Prisma.PurchaseScalarFieldEnum = {
   userId: 'userId',
   itemId: 'itemId',
   amount: 'amount',
+  quantity: 'quantity',
   status: 'status',
   createdAt: 'createdAt'
 };
@@ -163,6 +168,11 @@ exports.Prisma.ServerConfigScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
 };
 
 exports.Prisma.NullsOrder = {

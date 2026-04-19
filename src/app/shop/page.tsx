@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import ShopClient from "./ShopClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function ShopPage() {
   const items = await prisma.item.findMany();
   
