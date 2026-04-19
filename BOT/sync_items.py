@@ -1,16 +1,27 @@
 import sqlite3
 import os
 import json
+import psycopg2
+from psycopg2.extras import RealDictCursor
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "prisma", "dev.db"))
 ITEMS_JSON_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "items.json"))
+DATABASE_URL = os.getenv("DIRECT_URL") # Use DIRECT_URL for migrations/sync
 
 def export_items():
+    if not os.path.exists(DB_PATH):
+        print(f"SQLite DB not found at {DB_PATH}")
+        return
+        
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     
-    print("Exporting items to JSON...")
+    print("Exporting items from SQLite to JSON...")
     try:
         cursor.execute("SELECT * FROM Item")
         rows = cursor.fetchall()
@@ -29,60 +40,58 @@ def export_items():
     finally:
         conn.close()
 
-def import_items():
+def import_items_to_pg():
     if not os.path.exists(ITEMS_JSON_PATH):
-        print(f"File {ITEMS_JSON_PATH} not found!")
+        print(f"File {ITEMS_JSON_PATH} not found! Run export first.")
         return
         
     with open(ITEMS_JSON_PATH, "r", encoding="utf-8") as f:
         items = json.load(f)
         
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    
-    print(f"Importing {len(items)} items to DB...")
+    if not DATABASE_URL:
+        print("DATABASE_URL (DIRECT_URL) not found in .env!")
+        return
+
+    print(f"Importing {len(items)} items to PostgreSQL (Supabase)...")
     try:
+        conn = psycopg2.connect(DATABASE_URL)
+        cursor = conn.cursor()
+        
         # Clear existing items and re-insert
-        # Caution: This is a full sync, it will replace everything in the Item table
-        cursor.execute("DELETE FROM Item")
+        cursor.execute('DELETE FROM "Item"')
         
         for item in items:
-            created_at = item.get('createdAt')
-            updated_at = item.get('updatedAt')
-            
-            # Ensure Z suffix for Prisma
-            if created_at and not created_at.endswith('Z'): created_at += 'Z'
-            if updated_at and not updated_at.endswith('Z'): updated_at += 'Z'
-
             cursor.execute(
-                "INSERT INTO Item (id, name, description, price, image, fullImage, command, category, textStyle, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                'INSERT INTO "Item" (id, name, description, price, image, "fullImage", command, category, "textStyle", amount, "createdAt", "updatedAt") VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)',
                 (
                     item.get('id'),
                     item.get('name'),
                     item.get('description'),
                     item.get('price'),
                     item.get('image'),
-                    item.get('fullImage', 0),
+                    bool(item.get('fullImage', 0)),
                     item.get('command'),
                     item.get('category'),
                     item.get('textStyle', 'default'),
-                    created_at,
-                    updated_at
+                    item.get('amount', 1),
+                    item.get('createdAt'),
+                    item.get('updatedAt')
                 )
             )
         
         conn.commit()
-        print("Successfully imported items and synced database!")
+        print("Successfully imported items to Supabase!")
     except Exception as e:
-        print(f"Error during import: {e}")
+        print(f"Error during PostgreSQL import: {e}")
         conn.rollback()
     finally:
-        conn.close()
+        if 'conn' in locals(): conn.close()
 
 if __name__ == "__main__":
-    # If called without arguments, export by default
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "import":
-        import_items()
-    else:
+        import_items_to_pg()
+    elif len(sys.argv) > 1 and sys.argv[1] == "export":
         export_items()
+    else:
+        print("Usage: python sync_items.py export | import")
