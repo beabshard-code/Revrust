@@ -24,12 +24,63 @@ export function getAuthOptions(req?: any): NextAuthOptions {
     },
   };
 
+  const steamProvider = SteamProvider(request as any, {
+    // Библиотека требует непустой clientSecret, но для OpenID-входа
+    // нам достаточно steamId из callback. Если Web API ответит HTML,
+    // ниже сработает fallback и вход не сломается.
+    clientSecret: process.env.STEAM_API_KEY || "steam-openid-fallback",
+    callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback`,
+  });
+
+  steamProvider.userinfo = {
+    async request(ctx: any) {
+      const steamId = ctx?.tokens?.steamId;
+
+      if (!steamId) {
+        throw new Error("Steam ID not found in callback token");
+      }
+
+      if (process.env.STEAM_API_KEY) {
+        try {
+          const url = new URL("https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002");
+          url.searchParams.set("key", process.env.STEAM_API_KEY);
+          url.searchParams.set("steamids", steamId);
+
+          const response = await fetch(url.toString(), {
+            headers: {
+              Accept: "application/json",
+            },
+            cache: "no-store",
+          });
+
+          const raw = await response.text();
+
+          try {
+            const data = JSON.parse(raw);
+            const player = data?.response?.players?.[0];
+            if (player) {
+              return player;
+            }
+          } catch {
+            console.error("Steam profile API returned non-JSON response");
+          }
+        } catch (error) {
+          console.error("Steam profile API request failed:", error);
+        }
+      }
+
+      // Fallback: даем войти даже если Steam Web API не вернул профиль.
+      return {
+        steamid: steamId,
+        personaname: `Steam ${steamId}`,
+        avatarfull: null,
+      };
+    },
+  };
+
   return {
     providers: [
-      SteamProvider(request as any, {
-        clientSecret: process.env.STEAM_API_KEY!,
-        callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback`,
-      }),
+      steamProvider,
     ],
     secret: process.env.NEXTAUTH_SECRET || "REVENANT_RUST_SECRET_KEY_12345",
     callbacks: {
