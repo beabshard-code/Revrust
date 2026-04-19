@@ -54,15 +54,21 @@ export function getAuthOptions(req?: any): NextAuthOptions {
           });
 
           const raw = await response.text();
+          console.log("Steam API Raw Response:", raw);
 
           try {
             const data = JSON.parse(raw);
             const player = data?.response?.players?.[0];
             if (player) {
-              return player;
+              console.log("Steam API Player Data:", player);
+              return {
+                steamid: player.steamid,
+                personaname: player.personaname,
+                avatarfull: player.avatarfull,
+              };
             }
-          } catch {
-            console.error("Steam profile API returned non-JSON response");
+          } catch (e) {
+            console.error("Steam profile API JSON parse error:", e);
           }
         } catch (error) {
           console.error("Steam profile API request failed:", error);
@@ -96,9 +102,18 @@ export function getAuthOptions(req?: any): NextAuthOptions {
             user = await prisma.user.create({
               data: {
                 steamId: token.steamId,
-                username: session.user?.name || "Unknown Ghost",
+                username: session.user?.name || `Steam ${token.steamId}`,
                 avatar: session.user?.image,
                 isAdmin: ["76561199841653079", "76561198793802087"].includes(token.steamId),
+              },
+            });
+          } else {
+            // Update username and avatar if they changed or were fallback values
+            await prisma.user.update({
+              where: { id: user.id },
+              data: {
+                username: session.user?.name || user.username,
+                avatar: session.user?.image || user.avatar,
               },
             });
           }
