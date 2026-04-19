@@ -3,10 +3,15 @@ import SteamProvider from "next-auth-steam";
 import { prisma } from "./prisma";
 
 export function getAuthOptions(req?: any): NextAuthOptions {
-  // Workaround for next-auth-steam in App Router
-  const request = req || {
+  // Better host detection for Vercel/Proxy
+  const host = req?.headers?.get?.("host") || 
+               req?.headers?.host || 
+               process.env.NEXTAUTH_URL?.replace(/^https?:\/\//, "") || 
+               "localhost:3000";
+
+  const request = {
     headers: {
-      host: process.env.NEXTAUTH_URL?.replace(/^https?:\/\//, "") || "localhost:3000",
+      host,
     },
   };
 
@@ -14,7 +19,7 @@ export function getAuthOptions(req?: any): NextAuthOptions {
     providers: [
       SteamProvider(request as any, {
         clientSecret: process.env.STEAM_API_KEY!,
-        callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback`,
+        callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/callback/steam`,
       }),
     ],
     secret: process.env.NEXTAUTH_SECRET || "REVENANT_RUST_SECRET_KEY_12345",
