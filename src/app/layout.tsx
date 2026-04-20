@@ -52,7 +52,7 @@ export default function RootLayout({
             </main>
             <footer className="border-t border-surfaceBorder bg-surface py-12 mt-auto">
               <div className="container mx-auto px-4">
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                   <div className="flex flex-col items-center md:items-start">
                     <div className="flex items-center gap-4 mb-4">
                       <img src="https://s.fotora.ru/79043ab932fc5eb5.png" alt="Logo" className="w-12 h-12 grayscale opacity-50" />
@@ -66,24 +66,41 @@ export default function RootLayout({
                     </p>
                   </div>
 
+                  <div className="flex flex-col items-center gap-4">
+                    <p className="text-ghost-light text-xs uppercase font-black tracking-widest mb-2">Информация</p>
+                    <nav className="flex flex-col items-center gap-3">
+                      <a href="/privacy" className="text-sm text-ghost-light/60 hover:text-revenant-cyan transition-colors uppercase tracking-wider font-bold">Политика конфиденциальности</a>
+                      <a href="/terms" className="text-sm text-ghost-light/60 hover:text-revenant-cyan transition-colors uppercase tracking-wider font-bold">Пользовательское соглашение</a>
+                      <a href="/rules" className="text-sm text-ghost-light/60 hover:text-revenant-cyan transition-colors uppercase tracking-wider font-bold">Правила проекта</a>
+                    </nav>
+                  </div>
+
                   <div className="flex flex-col items-center md:items-end gap-4">
                     <p className="text-ghost-light text-xs uppercase font-black tracking-widest mb-2">Наши соцсети</p>
-                    <div className="flex items-center gap-4">
+                    <div className="grid grid-cols-2 gap-3 w-full max-w-[300px]">
                       <a 
                         href="https://t.me/RevenantRust" 
                         target="_blank" 
-                        className="flex items-center gap-2 px-5 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
                       >
                         <Zap className="w-4 h-4 text-revenant-cyan" />
-                        <span className="text-sm font-bold uppercase tracking-wider">Канал</span>
+                        <span className="text-xs font-bold uppercase tracking-wider">Канал</span>
                       </a>
                       <a 
                         href="https://t.me/RevenantRustBot" 
                         target="_blank" 
-                        className="flex items-center gap-2 px-5 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
                       >
                         <MessageCircle className="w-4 h-4 text-revenant-cyan" />
-                        <span className="text-sm font-bold uppercase tracking-wider">Бот</span>
+                        <span className="text-xs font-bold uppercase tracking-wider">Бот</span>
+                      </a>
+                      <a 
+                        href="https://t.me/Rev3nantReborn" 
+                        target="_blank" 
+                        className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
+                      >
+                        <MessageCircle className="w-4 h-4 text-revenant-cyan" />
+                        <span className="text-xs font-bold uppercase tracking-wider">Поддержка @Rev3nantReborn</span>
                       </a>
                     </div>
                   </div>
