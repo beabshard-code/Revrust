@@ -45,17 +45,34 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
 
   // Dynamically generate categories based on items
   const categories = useMemo(() => {
-    const cats = new Set(initialItems.map(item => item.category).filter(Boolean));
-    return ["Все", ...Array.from(cats)];
+    const cats = Array.from(new Set(initialItems.map(item => item.category).filter(Boolean)));
+    // Sort categories alphabetically, but put "VIP" first
+    cats.sort((a, b) => {
+      if (a === "VIP") return -1;
+      if (b === "VIP") return 1;
+      return a.localeCompare(b);
+    });
+    return ["Все", ...cats];
   }, [initialItems]);
 
   const filteredItems = useMemo(() => {
-    return initialItems.filter(item => {
+    const filtered = initialItems.filter(item => {
       const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesCategory = selectedCategory === "Все" || item.category === selectedCategory;
       return matchesSearch && matchesCategory;
     });
+
+    // If "All" is selected, sort items to put VIP first
+    if (selectedCategory === "Все") {
+      return [...filtered].sort((a, b) => {
+        if (a.category === "VIP" && b.category !== "VIP") return -1;
+        if (a.category !== "VIP" && b.category === "VIP") return 1;
+        return 0; // Maintain relative order for others
+      });
+    }
+
+    return filtered;
   }, [initialItems, searchQuery, selectedCategory]);
 
   return (

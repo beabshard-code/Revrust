@@ -65,12 +65,12 @@ export default function AddItemForm({ editItem, onCancel }: { editItem?: any, on
             <label className="text-[10px] text-ghost-light/40 uppercase font-black tracking-widest block mb-2">Категория</label>
             <select 
               name="category"
-              defaultValue={editItem?.category || "Ресурсы"}
+              defaultValue={editItem?.category || "VIP"}
               className="w-full bg-revenant-blue/50 border border-revenant-accent p-3 text-white text-sm outline-none focus:border-revenant-highlight transition-all"
             >
+              <option value="VIP">VIP</option>
               <option value="Ресурсы">Ресурсы</option>
               <option value="Оружие">Оружие</option>
-              <option value="VIP">VIP</option>
               <option value="Рейд">Рейд</option>
               <option value="Разное">Разное</option>
             </select>
