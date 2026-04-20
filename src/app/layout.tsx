@@ -100,7 +100,7 @@ export default function RootLayout({
                         className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
                       >
                         <MessageCircle className="w-4 h-4 text-revenant-cyan" />
-                        <span className="text-xs font-bold uppercase tracking-wider">Поддержка @Rev3nantReborn</span>
+                        <span className="text-xs font-bold uppercase tracking-wider">Поддержка</span>
                       </a>
                     </div>
                   </div>
