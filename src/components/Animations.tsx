@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-export const FadeIn = ({ children, delay = 0, direction = "up", distance = 20 }: { children: React.ReactNode, delay?: number, direction?: "up" | "down" | "left" | "right", distance?: number }) => {
+export const FadeIn = ({ children, delay = 0, direction = "up", distance = 20, className = "" }: { children: React.ReactNode, delay?: number, direction?: "up" | "down" | "left" | "right", distance?: number, className?: string }) => {
   const directions = {
     up: { y: distance },
     down: { y: -distance },
@@ -12,6 +12,7 @@ export const FadeIn = ({ children, delay = 0, direction = "up", distance = 20 }:
 
   return (
     <motion.div
+      className={className}
       initial={{ 
         opacity: 0, 
         ...directions[direction] 
