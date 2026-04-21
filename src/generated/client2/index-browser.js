@@ -158,6 +158,17 @@ exports.Prisma.PurchaseScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.TransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  status: 'status',
+  method: 'method',
+  externalId: 'externalId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ServerConfigScalarFieldEnum = {
   id: 'id',
   rconHost: 'rconHost',
@@ -185,6 +196,7 @@ exports.Prisma.ModelName = {
   User: 'User',
   Item: 'Item',
   Purchase: 'Purchase',
+  Transaction: 'Transaction',
   ServerConfig: 'ServerConfig'
 };
 

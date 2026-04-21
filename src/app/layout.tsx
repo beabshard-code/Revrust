@@ -8,6 +8,7 @@ import { Toaster } from "react-hot-toast";
 import CustomCursor from "@/components/CustomCursor";
 import { MessageCircle, Zap } from "lucide-react";
 import { PageTransition } from "@/components/Animations";
+import TopUpModal from "@/components/TopUpModal";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
@@ -43,6 +44,7 @@ export default function RootLayout({
         <Providers>
           <CustomCursor />
           <ParticlesBackground />
+          <TopUpModal />
           <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-grow overflow-x-hidden">

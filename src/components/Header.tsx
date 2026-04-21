@@ -2,7 +2,7 @@
 
 import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
-import { LogIn, LogOut, ShieldAlert, User, Wallet } from "lucide-react";
+import { LogIn, LogOut, ShieldAlert, User, Wallet, Plus } from "lucide-react";
 
 export function Header() {
   const { data: session, status } = useSession();
@@ -36,9 +36,15 @@ export function Header() {
             <div className="flex items-center gap-4">
               <div className="hidden md:flex flex-col items-end">
                 <span className="text-sm font-bold text-white">{session.user.name}</span>
-                <span className="text-xs text-revenant-cyan font-mono flex items-center gap-1">
+                <button 
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-topup-modal'))}
+                  className="text-xs text-revenant-cyan font-mono flex items-center gap-1 hover:text-white transition-colors group/balance"
+                >
                   <Wallet className="w-3 h-3" /> {(session.user as any).balance || 0} ₽
-                </span>
+                  <div className="ml-1 p-0.5 bg-revenant-cyan/10 rounded group-hover/balance:bg-revenant-cyan/20 transition-colors">
+                    <Plus className="w-2.5 h-2.5" />
+                  </div>
+                </button>
               </div>
               <div className="relative group">
                 <img src={session.user.image || ""} alt="Avatar" className="w-10 h-10 rounded-md border border-surfaceBorder cursor-pointer" />

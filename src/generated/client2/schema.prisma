@@ -13,15 +13,16 @@ datasource db {
 }
 
 model User {
-  id        String     @id @default(cuid())
-  steamId   String     @unique
-  username  String?
-  avatar    String?
-  balance   Float      @default(0)
-  isAdmin   Boolean    @default(false)
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
-  purchases Purchase[]
+  id           String        @id @default(cuid())
+  steamId      String        @unique
+  username     String?
+  avatar       String?
+  balance      Float         @default(0)
+  isAdmin      Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  purchases    Purchase[]
+  transactions Transaction[]
 }
 
 model Item {
@@ -50,6 +51,18 @@ model Purchase {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
   item      Item     @relation(fields: [itemId], references: [id])
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  userId     String
+  amount     Float
+  status     String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  method     String? // SBP, CRYPTO
+  externalId String?  @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id])
 }
 
 model ServerConfig {
