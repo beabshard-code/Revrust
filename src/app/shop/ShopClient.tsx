@@ -174,10 +174,10 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
   }, [initialItems, searchQuery, selectedCategory]);
 
   return (
+    <>
     <div className="shop-client-wrapper">
-      {/* Header */}
       <div className="flex flex-col gap-8">
-      {/* Daily Case Section */}
+        {/* Daily Case Section */}
       <FadeIn>
         <div className="bg-surface border border-surfaceBorder rounded-2xl overflow-hidden relative">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-revenant-cyan to-transparent opacity-50" />
@@ -348,7 +348,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
       {filteredItems.length > 0 ? (
         <StaggerContainer staggerChildren={0.05}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredItems.map((item: any, index: number) => (
+            {filteredItems.map((item: any) => (
               <FadeIn key={item.id} direction="up" distance={10}>
                 <div 
                   onClick={() => handleOpenItem(item)}
@@ -447,16 +447,16 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="bg-surface border border-surfaceBorder rounded-2xl w-full max-w-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+              transition={{ duration: 0.3 }}
+              className="bg-surface border border-surfaceBorder rounded-2xl w-full max-w-4xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)] flex flex-col md:flex-row max-h-[90vh]"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative h-64 bg-background flex items-center justify-center overflow-hidden border-b border-surfaceBorder">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.2)_0%,rgba(5,9,20,1)_100%)]" />
+              <div className="relative h-96 bg-background flex items-center justify-center md:w-2/5 shrink-0 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.1)_0%,rgba(5,9,20,1)_100%)]" />
                 
                 {selectedItem.fullImage && (
                   <div 
-                    className="absolute inset-0 opacity-40 blur-lg scale-110"
+                    className="absolute inset-0 opacity-40 blur-xl scale-110"
                     style={{
                       backgroundImage: `url(${selectedItem.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"})`,
                       backgroundSize: 'cover',
@@ -469,26 +469,22 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   src={selectedItem.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"} 
                   alt={selectedItem.name} 
                   className={
-                    "relative z-10 drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] " + 
-                    (selectedItem.fullImage ? "w-full h-full object-contain" : "w-64 h-64 object-contain hover:scale-110 transition-transform duration-500")
+                    "relative z-10 " + 
+                    (selectedItem.fullImage ? "w-full h-full object-contain" : "w-4/5 h-4/5 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]")
                   } 
                 />
                 
-                <button 
-                  onClick={() => setSelectedItem(null)}
-                  className="absolute top-4 right-4 z-20 p-2 bg-surface/50 hover:bg-surface border border-surfaceBorder rounded-full text-ghost hover:text-white transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-
-                <div className="absolute top-4 left-4 z-20">
-                  <span className="px-3 py-1.5 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded text-xs font-bold text-revenant-cyan uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                    {selectedItem.category || "Без категории"}
-                  </span>
+                <div className="absolute top-4 right-4 z-20">
+                  <button 
+                    onClick={() => setSelectedItem(null)}
+                    className="p-2 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded-full text-ghost hover:text-white transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
               </div>
               
-              <div className="p-8">
+              <div className="p-8 flex-grow overflow-y-auto custom-scrollbar">
                 <h2 className={`text-3xl font-black mb-4 text-style-${selectedItem.textStyle || 'default'}`}>{selectedItem.name}</h2>
                 <div className="prose prose-invert max-w-none mb-8">
                   <p className="text-ghost-light leading-relaxed whitespace-pre-wrap">{selectedItem.description || "Описание отсутствует."}</p>
@@ -571,7 +567,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   ) : (
                     <ShoppingCart className="w-6 h-6" />
                   )}
-                  {purchasing === selectedItem.id ? "Обработка..." : "Подтвердить покупку"}
+                  {purchasing === selectedItem.id ? "Обработка..." : "Оплатить и получить"}
                 </button>
               </div>
             </motion.div>
@@ -783,5 +779,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
         )}
       </AnimatePresence>
     </div>
+  </div>
+  </>
   );
 }
