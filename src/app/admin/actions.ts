@@ -112,3 +112,29 @@ export async function deleteItem(id: string) {
     return { success: false, error: "Не удалось удалить товар: " + (error?.message || "Неизвестная ошибка") };
   }
 }
+
+export async function toggleAdminInfiniteCases() {
+  const session: any = await getServerSession(getAuthOptions());
+
+  if (!session?.user?.isAdmin) {
+    return;
+  }
+
+  try {
+    const current = await prisma.siteSetting.upsert({
+      where: { id: "global" },
+      update: {},
+      create: { id: "global" },
+    });
+
+    const updated = await prisma.siteSetting.update({
+      where: { id: "global" },
+      data: { adminInfiniteCases: !current.adminInfiniteCases },
+    });
+
+    revalidatePath("/admin");
+    revalidatePath("/shop");
+  } catch (error: any) {
+    console.error("Failed to toggle admin infinite cases:", error);
+  }
+}

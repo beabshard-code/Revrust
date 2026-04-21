@@ -183,6 +183,13 @@ exports.Prisma.TransactionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SiteSettingScalarFieldEnum = {
+  id: 'id',
+  adminInfiniteCases: 'adminInfiniteCases',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ServerConfigScalarFieldEnum = {
   id: 'id',
   rconHost: 'rconHost',
@@ -223,6 +230,7 @@ exports.Prisma.ModelName = {
   Item: 'Item',
   Purchase: 'Purchase',
   Transaction: 'Transaction',
+  SiteSetting: 'SiteSetting',
   ServerConfig: 'ServerConfig'
 };
 

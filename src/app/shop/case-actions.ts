@@ -11,11 +11,16 @@ export async function openDailyCase() {
   if (!session?.user) return { success: false, error: "Войдите, чтобы открыть кейс" };
 
   try {
-    const user = await prisma.user.findUnique({ where: { steamId: session.user.steamId } });
+    const [user, siteSetting] = await Promise.all([
+      prisma.user.findUnique({ where: { steamId: session.user.steamId } }),
+      prisma.siteSetting.findUnique({ where: { id: "global" } }),
+    ]);
     if (!user) return { success: false, error: "Пользователь не найден" };
 
+    const isUnlimitedAdmin = Boolean(session.user.isAdmin && siteSetting?.adminInfiniteCases);
+
     const now = new Date();
-    if (user.lastCaseOpen) {
+    if (!isUnlimitedAdmin && user.lastCaseOpen) {
       const diff = now.getTime() - user.lastCaseOpen.getTime();
       const hoursLeft = 24 - diff / (1000 * 60 * 60);
       if (hoursLeft > 0) {
@@ -41,10 +46,12 @@ export async function openDailyCase() {
 
     // Create drop record and update cooldown
     const drop = await prisma.$transaction(async (tx) => {
-      await tx.user.update({
-        where: { id: user.id },
-        data: { lastCaseOpen: now }
-      });
+      if (!isUnlimitedAdmin) {
+        await tx.user.update({
+          where: { id: user.id },
+          data: { lastCaseOpen: now }
+        });
+      }
 
       return await tx.caseDrop.create({
         data: {
@@ -143,8 +150,16 @@ export async function getUserCaseStatus() {
     const session: any = await getServerSession(getAuthOptions());
     if (!session?.user) return { canOpen: false };
 
-    const user = await prisma.user.findUnique({ where: { steamId: session.user.steamId } });
+    const [user, siteSetting] = await Promise.all([
+      prisma.user.findUnique({ where: { steamId: session.user.steamId } }),
+      prisma.siteSetting.findUnique({ where: { id: "global" } }),
+    ]);
     if (!user) return { canOpen: false };
+
+    const isUnlimitedAdmin = Boolean(session.user.isAdmin && siteSetting?.adminInfiniteCases);
+    if (isUnlimitedAdmin) {
+      return { canOpen: true, hoursLeft: 0, isUnlimited: true };
+    }
 
     if (!user.lastCaseOpen) return { canOpen: true };
 
@@ -154,6 +169,7 @@ export async function getUserCaseStatus() {
 
     return { 
         canOpen: hoursLeft <= 0,
-        hoursLeft: Math.max(0, Math.ceil(hoursLeft))
+        hoursLeft: Math.max(0, Math.ceil(hoursLeft)),
+        isUnlimited: false,
     };
 }

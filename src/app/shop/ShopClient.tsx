@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
-import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye, Gift, Coins, Trophy } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye, Gift, Coins, Trophy, Sparkles, Clock3, ShieldCheck } from "lucide-react";
 import { purchaseItem } from "./actions";
 import { openDailyCase, handleDropAction } from "./case-actions";
-import { RARITIES } from "./constants";
+import { RARITIES, CASE_ITEMS } from "./constants";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { FadeIn, StaggerContainer } from "@/components/Animations";
@@ -39,10 +39,59 @@ const MAGMA_KIT_CONTENTS = {
   ]
 };
 
+const REEL_CARD_WIDTH = 160;
+const REEL_CARD_GAP = 16;
+const REEL_SPIN_DURATION_MS = 6800;
+const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "COMMON"];
+
+const shuffleItems = <T,>(items: T[]) => {
+  const cloned = [...items];
+
+  for (let index = cloned.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [cloned[index], cloned[randomIndex]] = [cloned[randomIndex], cloned[index]];
+  }
+
+  return cloned;
+};
+
+const buildCaseReel = (winner: any) => {
+  const pool = shuffleItems(
+    CASE_ITEMS.filter((item) => item.name !== winner.name || item.rarity !== winner.rarity)
+  );
+
+  const leadItems = Array.from({ length: 28 }, (_, index) => {
+    const item = pool[index % pool.length];
+    return {
+      ...item,
+      reelId: `lead-${index}-${item.name}-${item.rarity}`,
+    };
+  });
+
+  const winnerCard = {
+    ...winner,
+    reelId: `winner-${winner.name}-${winner.rarity}-${Date.now()}`,
+    isWinner: true,
+  };
+
+  const tailPool = shuffleItems(pool);
+  const tailItems = Array.from({ length: 10 }, (_, index) => {
+    const item = tailPool[index % tailPool.length];
+    return {
+      ...item,
+      reelId: `tail-${index}-${item.name}-${item.rarity}`,
+    };
+  });
+
+  return [...leadItems, winnerCard, ...tailItems];
+};
+
+const formatChance = (value: number) => `${value >= 10 ? value.toFixed(0) : value.toFixed(1)}%`;
+
 interface ShopClientProps {
   initialItems: any[];
   recentDrops: any[];
-  caseStatus: { canOpen: boolean; hoursLeft?: number };
+  caseStatus: { canOpen: boolean; hoursLeft?: number; isUnlimited?: boolean };
 }
 
 export default function ShopClient({ initialItems, recentDrops, caseStatus }: ShopClientProps) {
@@ -59,12 +108,39 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
 
   // Case States
+  const [showCasePreview, setShowCasePreview] = useState(false);
   const [isOpeningCase, setIsOpeningCase] = useState(false);
   const [caseDrop, setCaseDrop] = useState<any>(null);
   const [showCaseResult, setShowCaseResult] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [winningItem, setWinningItem] = useState<any>(null);
-  const spinRef = useRef<HTMLDivElement>(null);
+  const [reelItems, setReelItems] = useState<any[]>([]);
+  const [reelTranslateX, setReelTranslateX] = useState(0);
+  const [dropActionLoading, setDropActionLoading] = useState<"claim" | "recycle" | null>(null);
+
+  const caseDropItems = useMemo(
+    () =>
+      [...CASE_ITEMS].sort(
+        (a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity)
+      ),
+    []
+  );
+
+  const rarityChances = useMemo(() => {
+    const totalWeight = Object.values(RARITIES).reduce((sum, rarity) => sum + rarity.weight, 0);
+    return RARITY_ORDER.map((rarityKey) => {
+      const rarity = (RARITIES as any)[rarityKey];
+      const itemCount = CASE_ITEMS.filter((item) => item.rarity === rarityKey).length;
+
+      return {
+        key: rarityKey,
+        label: rarity.label,
+        color: rarity.color,
+        chance: (rarity.weight / totalWeight) * 100,
+        itemCount,
+      };
+    });
+  }, []);
 
   const handleOpenDailyCase = async () => {
     if (isOpeningCase) return;
@@ -73,15 +149,27 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
     try {
       const result = await openDailyCase();
       if (result.success) {
+        const preparedReel = buildCaseReel(result.item);
+        const winnerIndex = preparedReel.findIndex((item) => item.isWinner);
+        const viewportWidth =
+          typeof window !== "undefined" ? Math.min(window.innerWidth - 48, 1100) : 960;
+        const nextTranslateX = Math.max(
+          0,
+          winnerIndex * (REEL_CARD_WIDTH + REEL_CARD_GAP) - viewportWidth / 2 + REEL_CARD_WIDTH / 2
+        );
+
         setWinningItem(result.item);
         setCaseDrop(result.drop);
+        setShowCasePreview(false);
+        setShowCaseResult(false);
+        setReelItems(preparedReel);
+        setReelTranslateX(nextTranslateX);
         setSpinning(true);
-        // Spin animation is handled in JSX via framer-motion or CSS
         setTimeout(() => {
           setSpinning(false);
           setShowCaseResult(true);
           router.refresh();
-        }, 5000); // 5s spin
+        }, REEL_SPIN_DURATION_MS);
       } else {
         toast.error(result.error || "Не удалось открыть кейс");
         setIsOpeningCase(false);
@@ -94,6 +182,8 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
 
   const handleDropDecision = async (action: "claim" | "recycle") => {
     if (!caseDrop) return;
+    setDropActionLoading(action);
+
     try {
       const result = await handleDropAction(caseDrop.id, action);
       if (result.success) {
@@ -101,12 +191,16 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
         setShowCaseResult(false);
         setIsOpeningCase(false);
         setCaseDrop(null);
+        setWinningItem(null);
+        setReelItems([]);
         router.refresh();
       } else {
         toast.error(result.error || "Ошибка действия");
       }
     } catch (error) {
       toast.error("Произошла ошибка");
+    } finally {
+      setDropActionLoading(null);
     }
   };
 
@@ -185,11 +279,12 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
           
           <div className="p-8 flex flex-col md:flex-row items-center gap-8 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.05)_0%,rgba(5,9,20,1)_100%)]">
             <div className="relative shrink-0 group">
-              <div className="absolute inset-0 bg-revenant-cyan/20 blur-3xl rounded-full group-hover:bg-revenant-cyan/40 transition-all duration-500" />
+              <div className="absolute inset-0 bg-revenant-cyan/20 blur-3xl rounded-[2rem] group-hover:bg-revenant-cyan/40 transition-all duration-500" />
+              <div className="absolute inset-0 rounded-[2rem] border border-white/10 bg-white/5 shadow-[inset_0_0_40px_rgba(255,255,255,0.04)]" />
               <img 
                 src="https://i.ibb.co/GQPHtRHr/deleteus-image-14.png" 
                 alt="Daily Case" 
-                className={`w-48 h-48 object-contain relative z-10 drop-shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:scale-105 transition-transform duration-500 ${isOpeningCase ? 'animate-pulse' : ''}`}
+                className={`w-48 h-48 object-cover rounded-[2rem] relative z-10 border border-white/10 drop-shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:scale-[1.03] transition-transform duration-500 ${isOpeningCase ? 'animate-pulse' : ''}`}
               />
             </div>
             
@@ -203,10 +298,32 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                 Заходи каждый день и забирай случайный предмет! <br/>
                 <span className="text-white font-bold italic">Building Skin, Skin, MAGMA KIT</span> и ресурсы ждут тебя.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 justify-center md:justify-start mb-6">
+                <div className="px-4 py-2 rounded-xl border border-white/10 bg-background/50 text-xs font-bold text-ghost-light">
+                  {caseStatus.isUnlimited ? (
+                    <span className="inline-flex items-center gap-2 text-yellow-300">
+                      <ShieldCheck className="w-4 h-4" />
+                      Админ-режим: безлимитные открытия
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-2">
+                      <Clock3 className="w-4 h-4 text-revenant-cyan" />
+                      Кулдаун: 24 часа
+                    </span>
+                  )}
+                </div>
+                <div className="px-4 py-2 rounded-xl border border-white/10 bg-background/50 text-xs font-bold text-ghost-light">
+                  <span className="inline-flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-revenant-cyan" />
+                    21 предмет с разной редкостью
+                  </span>
+                </div>
+              </div>
               
               <div className="flex flex-wrap items-center gap-4 justify-center md:justify-start">
                 <button 
-                  onClick={handleOpenDailyCase}
+                  onClick={() => setShowCasePreview(true)}
                   disabled={!caseStatus.canOpen || isOpeningCase}
                   className={`px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all active:scale-95 flex items-center gap-3 ${
                     caseStatus.canOpen 
@@ -217,10 +334,18 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   {isOpeningCase ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
                   ) : caseStatus.canOpen ? (
-                    <>Открыть сейчас <Trophy className="w-5 h-5" /></>
+                    <>Открыть кейс <Trophy className="w-5 h-5" /></>
                   ) : (
                     <>Доступно через {caseStatus.hoursLeft}ч.</>
                   )}
+                </button>
+
+                <button
+                  onClick={() => setShowCasePreview(true)}
+                  className="px-6 py-4 rounded-xl font-black uppercase tracking-widest transition-all active:scale-95 flex items-center gap-3 border border-white/10 bg-background/60 text-white hover:border-revenant-cyan/40 hover:text-revenant-cyan"
+                >
+                  <Eye className="w-5 h-5" />
+                  Возможный дроп
                 </button>
                 
                 {!caseStatus.canOpen && !isOpeningCase && (
@@ -232,14 +357,14 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
             </div>
 
             {/* Recent Drops List */}
-            <div className="w-full md:w-64 bg-background/50 border border-surfaceBorder rounded-xl p-4 self-stretch flex flex-col">
+            <div className="w-full md:w-72 bg-background/50 border border-surfaceBorder rounded-2xl p-4 self-stretch flex flex-col shadow-[0_12px_30px_rgba(0,0,0,0.25)]">
               <h3 className="text-[10px] font-black text-ghost uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-500" /> Последние выпадения
               </h3>
               <div className="flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-2 max-h-[160px]">
                 {recentDrops.length > 0 ? recentDrops.map((drop, idx) => (
-                  <div key={idx} className="flex items-center gap-3 group">
-                    <img src={drop.user.avatar || ""} className="w-8 h-8 rounded-full border border-white/10" alt="Avatar" />
+                  <div key={idx} className="flex items-center gap-3 group rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2">
+                    <img src={drop.user.avatar || ""} className="w-9 h-9 rounded-full border border-white/10" alt="Avatar" />
                     <div className="flex flex-col min-w-0">
                       <span className="text-[10px] font-bold text-white truncate">{drop.user.username}</span>
                       <span className="text-[9px] font-black uppercase truncate" style={{ color: (RARITIES as any)[drop.rarity]?.color || '#fff' }}>
@@ -261,41 +386,89 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-8 overflow-hidden"
+                className="absolute inset-0 z-50 bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.12)_0%,rgba(0,0,0,0.96)_55%)] flex flex-col items-center justify-center p-4 md:p-8 overflow-hidden"
               >
-                <div className="relative w-full max-w-4xl h-48 bg-surface/50 border-y border-revenant-cyan/20 flex items-center overflow-hidden">
-                  <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-revenant-cyan z-20 shadow-[0_0_15px_rgba(6,182,212,0.8)]" />
-                  
+                <div className="mb-6 text-center">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-revenant-cyan/20 bg-revenant-cyan/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.35em] text-revenant-cyan">
+                    <Sparkles className="h-4 w-4" />
+                    Открытие кейса
+                  </div>
+                  <h3 className="mt-4 text-2xl md:text-4xl font-black uppercase tracking-tight text-white">
+                    Лента замедляется до дропа
+                  </h3>
+                  <p className="mt-2 text-sm text-ghost-light">
+                    Сначала быстро, затем плавное торможение прямо на выигранном предмете.
+                  </p>
+                </div>
+
+                <div className="relative w-full max-w-[1100px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/50 px-3 py-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+                  <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-[2px] -translate-x-1/2 bg-revenant-cyan shadow-[0_0_25px_rgba(6,182,212,0.9)]" />
+                  <div className="pointer-events-none absolute left-1/2 top-2 z-20 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/80 px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan">
+                    ПРИЗ
+                  </div>
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-black via-black/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-black via-black/80 to-transparent" />
+
                   <motion.div 
-                    initial={{ x: "0%" }}
-                    animate={{ x: "-80%" }}
-                    transition={{ duration: 5, ease: [0.12, 0, 0.39, 0] }}
-                    className="flex gap-4 px-4 h-full items-center"
+                    initial={{ x: 0 }}
+                    animate={{ x: -reelTranslateX }}
+                    transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.08, 0.95, 0.2, 1] }}
+                    className="flex items-stretch gap-4 px-8"
                   >
-                    {[...Array(50)].map((_, i) => {
-                      // Generate random items for the reel
-                      const keys = Object.keys(RARITIES);
-                      const randRarity = keys[Math.floor(Math.random() * keys.length)];
+                    {reelItems.map((item) => {
+                      const rarity = (RARITIES as any)[item.rarity];
+
                       return (
-                        <div key={i} className="w-32 h-32 shrink-0 bg-background border border-surfaceBorder rounded-2xl flex items-center justify-center p-4 relative group">
-                          <div className="absolute inset-0 opacity-10 blur-xl" style={{ backgroundColor: (RARITIES as any)[randRarity].color }} />
-                          <img src="https://files.facepunch.com/rust/item/rifle.ak_512.png" className="w-full h-full object-contain grayscale opacity-50" alt="Reel" />
+                        <div
+                          key={item.reelId}
+                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-background/90 p-4 ${
+                            item.isWinner
+                              ? "scale-105 border-white/40 shadow-[0_0_35px_rgba(255,255,255,0.18)]"
+                              : "border-white/10"
+                          }`}
+                          style={{ width: `${REEL_CARD_WIDTH}px` }}
+                        >
+                          <div
+                            className="absolute inset-0 opacity-20 blur-2xl"
+                            style={{ backgroundColor: rarity.color }}
+                          />
+                          <div
+                            className="absolute inset-x-0 top-0 h-1"
+                            style={{ backgroundColor: rarity.color }}
+                          />
+                          <div className="relative z-10 flex h-full flex-col items-center justify-between gap-4">
+                            <span
+                              className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em]"
+                              style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
+                            >
+                              {rarity.label}
+                            </span>
+                            <img
+                              src={item.image}
+                              className="h-24 w-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+                              alt={item.name}
+                            />
+                            <div className="text-center">
+                              <div className="line-clamp-2 min-h-[2.5rem] text-sm font-black text-white">
+                                {item.name}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       );
                     })}
-                    {/* The winner item at the end (roughly) */}
-                    <div className="w-40 h-40 shrink-0 bg-surface border-2 border-revenant-cyan rounded-2xl flex items-center justify-center p-6 relative z-10 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-                      <div className="absolute inset-0 opacity-30 blur-2xl" style={{ backgroundColor: (RARITIES as any)[winningItem?.rarity]?.color || '#06b6d4' }} />
-                      <img src={winningItem?.image} className="w-full h-full object-contain relative z-10" alt="Winner" />
-                    </div>
-                    {[...Array(10)].map((_, i) => (
-                       <div key={i+100} className="w-32 h-32 shrink-0 bg-background border border-surfaceBorder rounded-2xl flex items-center justify-center p-4 opacity-30">
-                        <img src="https://files.facepunch.com/rust/item/rifle.ak_512.png" className="w-full h-full object-contain grayscale" alt="Reel" />
-                       </div>
-                    ))}
                   </motion.div>
                 </div>
-                <div className="mt-8 text-revenant-cyan font-black uppercase tracking-[0.4em] animate-pulse">Удача улыбается тебе...</div>
+                <div className="mt-6 text-center">
+                  <div className="text-revenant-cyan font-black uppercase tracking-[0.35em] animate-pulse">
+                    Удача уже почти определилась
+                  </div>
+                  {winningItem && (
+                    <div className="mt-2 text-xs uppercase tracking-[0.2em] text-ghost">
+                      Выпадет: <span className="font-black text-white">{winningItem.name}</span>
+                    </div>
+                  )}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -439,6 +612,182 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
           </button>
         </div>
       )}
+
+      {/* Daily Case Preview Modal */}
+      <AnimatePresence>
+        {showCasePreview && (
+          <div
+            className="fixed inset-0 z-[55] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            onClick={() => !isOpeningCase && setShowCasePreview(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 24 }}
+              transition={{ duration: 0.25 }}
+              className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-surface shadow-[0_40px_120px_rgba(0,0,0,0.75)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-revenant-cyan to-transparent opacity-70" />
+
+              <div className="grid gap-0 lg:grid-cols-[340px_minmax(0,1fr)]">
+                <div className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.16)_0%,rgba(5,9,20,1)_75%)] p-6 lg:border-b-0 lg:border-r">
+                  <button
+                    onClick={() => setShowCasePreview(false)}
+                    className="absolute right-4 top-4 rounded-full border border-white/10 bg-black/40 p-2 text-ghost transition-colors hover:text-white"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-revenant-cyan/20 bg-revenant-cyan/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan">
+                    <Gift className="h-4 w-4" />
+                    Просмотр кейса
+                  </div>
+
+                  <div className="relative mx-auto mb-6 w-fit">
+                    <div className="absolute inset-0 rounded-[2rem] bg-revenant-cyan/20 blur-3xl" />
+                    <img
+                      src="https://i.ibb.co/GQPHtRHr/deleteus-image-14.png"
+                      alt="Daily Case"
+                      className="relative z-10 h-56 w-56 rounded-[2rem] border border-white/10 object-cover shadow-[0_20px_60px_rgba(6,182,212,0.15)]"
+                    />
+                  </div>
+
+                  <h3 className="text-3xl font-black uppercase tracking-tight text-white">Ежедневный кейс</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ghost-light">
+                    Перед открытием можно посмотреть редкости, шансы и весь пул предметов. После подтверждения запускается длинная рулетка с плавным замедлением.
+                  </p>
+
+                  <div className="mt-6 space-y-3">
+                    {rarityChances.map((rarity) => (
+                      <div
+                        key={rarity.key}
+                        className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <div>
+                            <div
+                              className="text-xs font-black uppercase tracking-[0.25em]"
+                              style={{ color: rarity.color }}
+                            >
+                              {rarity.label}
+                            </div>
+                            <div className="mt-1 text-[11px] uppercase tracking-[0.18em] text-ghost">
+                              {rarity.itemCount} предметов в пуле
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-xl font-black text-white">{formatChance(rarity.chance)}</div>
+                            <div className="text-[10px] uppercase tracking-[0.2em] text-ghost">шанс редкости</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={handleOpenDailyCase}
+                    disabled={!caseStatus.canOpen || isOpeningCase}
+                    className={`mt-6 flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm font-black uppercase tracking-[0.25em] transition-all ${
+                      caseStatus.canOpen
+                        ? "bg-revenant-cyan text-revenant-dark hover:shadow-[0_0_30px_rgba(6,182,212,0.45)]"
+                        : "cursor-not-allowed border border-white/10 bg-white/[0.06] text-ghost"
+                    }`}
+                  >
+                    {isOpeningCase ? (
+                      <>
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                        Открываем
+                      </>
+                    ) : caseStatus.canOpen ? (
+                      <>
+                        <Trophy className="h-5 w-5" />
+                        Открыть кейс
+                      </>
+                    ) : (
+                      <>
+                        <Clock3 className="h-5 w-5" />
+                        Доступно через {caseStatus.hoursLeft}ч.
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex min-h-0 flex-col">
+                  <div className="border-b border-white/10 px-6 py-5">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h4 className="text-xl font-black uppercase tracking-[0.18em] text-white">
+                          Возможный дроп
+                        </h4>
+                        <p className="mt-1 text-sm text-ghost">
+                          Реальные предметы, которые могут выпасть из кейса.
+                        </p>
+                      </div>
+                      <div className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[10px] font-black uppercase tracking-[0.28em] text-ghost-light">
+                        {caseDropItems.length} предметов
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-6 sm:grid-cols-2 xl:grid-cols-3">
+                    {caseDropItems.map((item) => {
+                      const rarity = (RARITIES as any)[item.rarity];
+
+                      return (
+                        <div
+                          key={`${item.name}-${item.rarity}`}
+                          className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
+                        >
+                          <div
+                            className="absolute inset-0 opacity-10 blur-3xl transition-opacity group-hover:opacity-20"
+                            style={{ backgroundColor: rarity.color }}
+                          />
+                          <div
+                            className="absolute inset-x-0 top-0 h-1"
+                            style={{ backgroundColor: rarity.color }}
+                          />
+                          <div className="relative z-10 flex h-full flex-col">
+                            <div className="mb-4 flex items-start justify-between gap-4">
+                              <span
+                                className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em]"
+                                style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
+                              >
+                                {rarity.label}
+                              </span>
+                              <span className="text-right text-[10px] font-bold uppercase tracking-[0.18em] text-ghost">
+                                {formatChance(
+                                  rarityChances.find((entry) => entry.key === item.rarity)!.chance /
+                                    rarityChances.find((entry) => entry.key === item.rarity)!.itemCount
+                                )} на предмет
+                              </span>
+                            </div>
+
+                            <div className="mb-5 flex items-center justify-center rounded-[1.4rem] border border-white/5 bg-black/25 p-4">
+                              <img
+                                src={item.image}
+                                alt={item.name}
+                                className="h-28 w-28 object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.5)]"
+                              />
+                            </div>
+
+                            <div className="mt-auto">
+                              <h5 className="line-clamp-2 text-lg font-black text-white">{item.name}</h5>
+                              <div className="mt-2 text-xs uppercase tracking-[0.18em] text-ghost">
+                                Переработка: <span className="font-black text-white">+{item.recycleValue} ₽</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Item Details Modal */}
       <AnimatePresence>
@@ -728,35 +1077,60 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
               initial={{ opacity: 0, scale: 0.9, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 40 }}
-              className="bg-surface border border-surfaceBorder rounded-3xl w-full max-w-lg overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] relative"
+              className="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 bg-surface shadow-[0_0_100px_rgba(0,0,0,1)]"
             >
-              <div className="absolute top-0 left-0 w-full h-2" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+              <div className="absolute top-0 left-0 h-1 w-full" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+              <div
+                className="absolute inset-0 opacity-15 blur-3xl"
+                style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }}
+              />
               
-              <div className="p-8 text-center">
-                <div className="mb-2">
-                  <span className="px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border" style={{ color: (RARITIES as any)[winningItem.rarity].color, borderColor: (RARITIES as any)[winningItem.rarity].color + '40' }}>
+              <div className="relative p-8 text-center">
+                <div className="mb-3">
+                  <span className="rounded-full border px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: (RARITIES as any)[winningItem.rarity].color, borderColor: (RARITIES as any)[winningItem.rarity].color + '40' }}>
                     {(RARITIES as any)[winningItem.rarity].label}
                   </span>
                 </div>
                 
-                <h3 className="text-3xl font-black text-white mb-8 uppercase italic tracking-tighter">Твой выигрыш!</h3>
-                
-                <div className="relative w-48 h-48 mx-auto mb-8 group">
-                  <div className="absolute inset-0 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
-                  <img src={winningItem.image} alt={winningItem.name} className="w-full h-full object-contain relative z-10 drop-shadow-2xl scale-110" />
-                </div>
-                
-                <h4 className="text-2xl font-black text-white mb-2">{winningItem.name}</h4>
-                <p className="text-ghost-light mb-8 text-sm leading-relaxed">
-                  Что ты хочешь сделать с этим предметом?
+                <h3 className="mb-2 text-3xl font-black uppercase italic tracking-tighter text-white">Твой выигрыш!</h3>
+                <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-ghost-light">
+                  Рулетка остановилась на предмете ниже. Можешь сразу забрать его в инвентарь или переработать в баланс сайта.
                 </p>
                 
+                <div className="relative mx-auto mb-8 w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 p-6">
+                  <div className="absolute inset-0 opacity-25 blur-3xl" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+                  <div className="relative z-10 flex flex-col items-center">
+                    <div className="relative mb-6 h-48 w-48">
+                      <div className="absolute inset-0 rounded-full blur-3xl opacity-30" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+                      <img src={winningItem.image} alt={winningItem.name} className="relative z-10 h-full w-full object-contain drop-shadow-2xl scale-110" />
+                    </div>
+                    <h4 className="text-2xl font-black text-white">{winningItem.name}</h4>
+                    <div className="mt-4 grid w-full grid-cols-2 gap-3">
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left">
+                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-ghost">Редкость</div>
+                        <div className="mt-2 text-sm font-black" style={{ color: (RARITIES as any)[winningItem.rarity].color }}>
+                          {(RARITIES as any)[winningItem.rarity].label}
+                        </div>
+                      </div>
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left">
+                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-ghost">Переработка</div>
+                        <div className="mt-2 text-sm font-black text-white">+{winningItem.recycleValue} ₽</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <button 
                     onClick={() => handleDropDecision("recycle")}
-                    className="flex flex-col items-center gap-2 p-4 bg-background/50 border border-surfaceBorder rounded-2xl hover:border-revenant-cyan/50 hover:bg-revenant-cyan/5 transition-all group"
+                    disabled={!!dropActionLoading}
+                    className="group flex flex-col items-center gap-2 rounded-2xl border border-surfaceBorder bg-background/50 p-4 transition-all hover:border-revenant-cyan/50 hover:bg-revenant-cyan/5 disabled:opacity-60"
                   >
-                    <Coins className="w-6 h-6 text-revenant-cyan group-hover:scale-110 transition-transform" />
+                    {dropActionLoading === "recycle" ? (
+                      <Loader2 className="h-6 w-6 animate-spin text-revenant-cyan" />
+                    ) : (
+                      <Coins className="h-6 w-6 text-revenant-cyan transition-transform group-hover:scale-110" />
+                    )}
                     <div className="flex flex-col">
                       <span className="text-[10px] font-black text-ghost uppercase tracking-widest">Распылить</span>
                       <span className="text-lg font-black text-white">+{winningItem.recycleValue}₽</span>
@@ -765,9 +1139,14 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   
                   <button 
                     onClick={() => handleDropDecision("claim")}
-                    className="flex flex-col items-center gap-2 p-4 bg-revenant-cyan border border-revenant-cyan rounded-2xl hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all group"
+                    disabled={!!dropActionLoading}
+                    className="group flex flex-col items-center gap-2 rounded-2xl border border-revenant-cyan bg-revenant-cyan p-4 transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] disabled:opacity-60"
                   >
-                    <PackageOpen className="w-6 h-6 text-revenant-dark group-hover:scale-110 transition-transform" />
+                    {dropActionLoading === "claim" ? (
+                      <Loader2 className="h-6 w-6 animate-spin text-revenant-dark" />
+                    ) : (
+                      <PackageOpen className="h-6 w-6 text-revenant-dark transition-transform group-hover:scale-110" />
+                    )}
                     <div className="flex flex-col">
                       <span className="text-[10px] font-black text-revenant-dark/60 uppercase tracking-widest">Забрать</span>
                       <span className="text-lg font-black text-revenant-dark">В инвентарь</span>

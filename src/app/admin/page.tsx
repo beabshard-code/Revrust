@@ -6,6 +6,7 @@ import { Terminal, Users, ShoppingCart, Activity, ShieldCheck, Database, Zap, Se
 import UserList from "./UserList";
 import AddItemForm from "./AddItemForm";
 import ItemList from "./ItemList";
+import { toggleAdminInfiniteCases } from "./actions";
 
 export default async function AdminPage() {
   const session: any = await getServerSession(getAuthOptions());
@@ -26,6 +27,10 @@ export default async function AdminPage() {
     take: 8,
     orderBy: { createdAt: "desc" },
     include: { user: true, item: true },
+  });
+
+  const siteSetting = await prisma.siteSetting.findUnique({
+    where: { id: "global" },
   });
 
   return (
@@ -143,6 +148,31 @@ export default async function AdminPage() {
 
         {/* Right Column - Sidebar tools */}
         <aside className="lg:col-span-4 space-y-12">
+          <div className="bg-revenant-accent/20 border border-revenant-accent/50 p-8">
+            <h2 className="text-2xl font-black text-white mb-6 uppercase tracking-[0.2em] flex items-center gap-3">
+              <Settings className="w-6 h-6 text-revenant-highlight" />
+              Кейсы
+            </h2>
+            <div className="border border-revenant-accent/50 bg-black/20 p-5 space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-white font-black uppercase tracking-wider">Бесконечные кейсы</p>
+                  <p className="text-ghost-light/60 text-xs mt-2 leading-relaxed">
+                    Снимает кулдаун только для администраторов. Обычные игроки открывают кейс как и раньше.
+                  </p>
+                </div>
+                <span className={`px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em] border ${siteSetting?.adminInfiniteCases ? "border-green-500/40 text-green-400" : "border-red-500/40 text-red-400"}`}>
+                  {siteSetting?.adminInfiniteCases ? "Вкл" : "Выкл"}
+                </span>
+              </div>
+              <form action={toggleAdminInfiniteCases}>
+                <button className={`w-full px-5 py-4 font-black text-xs uppercase tracking-[0.25em] transition-all ${siteSetting?.adminInfiniteCases ? "bg-red-500/10 border border-red-500/30 text-red-300 hover:bg-red-500/20" : "bg-revenant-highlight text-revenant-blue hover:bg-white"}`}>
+                  {siteSetting?.adminInfiniteCases ? "Выключить Безлимит" : "Включить Безлимит"}
+                </button>
+              </form>
+            </div>
+          </div>
+
           {/* RCON Console */}
           <div className="bg-revenant-accent/20 border border-revenant-accent/50 p-8 flex flex-col h-full">
             <h2 className="text-2xl font-black text-white mb-8 uppercase tracking-[0.2em] flex items-center gap-3">
@@ -181,5 +211,4 @@ export default async function AdminPage() {
     </div>
   );
 }
-
 
