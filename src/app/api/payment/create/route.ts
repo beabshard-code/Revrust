@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { getAuthOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import crypto from "crypto";
 
 export async function POST(req: Request) {
   try {
@@ -22,7 +21,7 @@ export async function POST(req: Request) {
       data: {
         userId: session.user.id,
         amount: parseFloat(amount),
-        method: method, // SBP or CRYPTO
+        method: method === 2 ? "SBP" : "CRYPTO", // Map ID to string for our DB
         status: "PENDING",
       },
     });
@@ -30,27 +29,49 @@ export async function POST(req: Request) {
     const merchantId = process.env.PAYMENT_MERCHANT_ID;
     const apiKey = process.env.PAYMENT_API_KEY;
     const apiUrl = process.env.PAYMENT_API_URL;
+    const siteUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
 
-    // Payment Gateway Logic (Mocking the request to the payment provider)
-    // In a real scenario, we would send a request to the provider's API
-    // Example: const response = await fetch(`${apiUrl}/create`, { ... })
-    
-    // For now, we simulate the payment URL. 
-    // Usually, you'd send: merchant_id, amount, order_id (transaction.id), currency, sign
-    const sign = crypto
-      .createHash("sha256")
-      .update(`${merchantId}:${amount}:RUB:${transaction.id}:${apiKey}`)
-      .digest("hex");
-
-    // This URL depends on the specific payment provider's documentation.
-    // Given the URL provided in the search, we'll construct a plausible checkout link.
-    const checkoutUrl = `https://dev.bpcbt.com/payment/checkout?merchant_id=${merchantId}&amount=${amount}&order_id=${transaction.id}&currency=RUB&sign=${sign}&method=${method}`;
-
-    return NextResponse.json({ 
-      success: true, 
-      url: checkoutUrl,
-      transactionId: transaction.id 
+    // Platega API Request
+    const response = await fetch(apiUrl!, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-MerchantId": merchantId!,
+        "X-Secret": apiKey!,
+      },
+      body: JSON.stringify({
+        paymentMethod: method, // 2 for SBP, 13 for Crypto
+        paymentDetails: {
+          amount: parseFloat(amount),
+          currency: "RUB"
+        },
+        description: `Пополнение баланса RevenantRust - ${session.user.name}`,
+        return: `${siteUrl}/profile?status=success`,
+        failedUrl: `${siteUrl}/profile?status=fail`,
+        payload: transaction.id // Pass our transaction ID to identify it in callback
+      }),
     });
+
+    const data = await response.json();
+
+    if (data.redirect) {
+      // Update transaction with external ID if provided
+      if (data.transactionId) {
+        await prisma.transaction.update({
+          where: { id: transaction.id },
+          data: { externalId: data.transactionId }
+        });
+      }
+
+      return NextResponse.json({ 
+        success: true, 
+        url: data.redirect,
+        transactionId: transaction.id 
+      });
+    } else {
+      console.error("Platega API error:", data);
+      return NextResponse.json({ error: "Ошибка платежного шлюза: " + (data.title || "Не удалось создать платеж") }, { status: 400 });
+    }
 
   } catch (error: any) {
     console.error("Payment creation error:", error);

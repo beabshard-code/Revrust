@@ -1,52 +1,59 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import crypto from "crypto";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { order_id, amount, merchant_id, sign, status } = body;
+    // Platega sends X-MerchantId and X-Secret in headers for security
+    const xMerchantId = req.headers.get("X-MerchantId");
+    const xSecret = req.headers.get("X-Secret");
 
+    const merchantId = process.env.PAYMENT_MERCHANT_ID;
     const apiKey = process.env.PAYMENT_API_KEY;
 
-    // Verify Signature
-    // Signature: md5(merchant_id:amount:order_id:api_key) - common for RU payment providers
-    const mySign = crypto
-      .createHash("md5")
-      .update(`${merchant_id}:${amount}:${order_id}:${apiKey}`)
-      .digest("hex");
-
-    if (sign !== mySign) {
-      console.error("Invalid payment signature:", { sign, mySign });
-      // In production, you'd want to check this carefully.
-      // return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+    // Verify headers
+    if (xMerchantId !== merchantId || xSecret !== apiKey) {
+      console.error("Invalid Platega callback headers");
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (status !== "PAID" && status !== "SUCCESS" && status !== "1") {
-      console.log("Payment status not success:", status);
+    const body = await req.json();
+    const { payload, status, paymentDetails, transactionId } = body;
+
+    // Success status in Platega is CONFIRMED
+    if (status !== "CONFIRMED") {
+      console.log(`Payment status for ${transactionId} is ${status}, skipping update.`);
       return NextResponse.json({ status: "ok" });
     }
 
-    // Process payment
+    // Process payment using our internal transaction ID passed in 'payload'
     const transaction = await prisma.transaction.findUnique({
-      where: { id: order_id },
+      where: { id: payload },
       include: { user: true }
     });
 
     if (!transaction) {
-      console.error("Transaction not found:", order_id);
+      console.error("Transaction not found for payload:", payload);
       return NextResponse.json({ error: "Transaction not found" }, { status: 404 });
     }
 
     if (transaction.status === "COMPLETED") {
-      console.log("Transaction already completed:", order_id);
+      console.log("Transaction already completed:", payload);
       return NextResponse.json({ status: "ok" });
+    }
+
+    // Extract amount from paymentDetails (format like "100.5 RUB")
+    let amountValue = transaction.amount;
+    if (paymentDetails && typeof paymentDetails === "string") {
+      const parts = paymentDetails.split(" ");
+      if (parts.length > 0) {
+        amountValue = parseFloat(parts[0]);
+      }
     }
 
     // Update transaction and user balance
     await prisma.$transaction([
       prisma.transaction.update({
-        where: { id: order_id },
+        where: { id: payload },
         data: { 
           status: "COMPLETED",
           updatedAt: new Date()
@@ -55,17 +62,17 @@ export async function POST(req: Request) {
       prisma.user.update({
         where: { id: transaction.userId },
         data: { 
-          balance: { increment: parseFloat(amount) }
+          balance: { increment: amountValue }
         }
       })
     ]);
 
-    console.log(`Successfully credited ${amount} ₽ to user ${transaction.userId}`);
+    console.log(`Successfully credited ${amountValue} ₽ to user ${transaction.userId} via Platega`);
 
     return NextResponse.json({ status: "ok" });
 
   } catch (error: any) {
-    console.error("Payment callback error:", error);
+    console.error("Platega callback error:", error);
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
 }

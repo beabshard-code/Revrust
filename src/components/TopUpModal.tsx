@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 export default function TopUpModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [amount, setAmount] = useState<string>("");
-  const [method, setMethod] = useState<"SBP" | "CRYPTO">("SBP");
+  const [method, setMethod] = useState<2 | 13>(2);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -109,29 +109,29 @@ export default function TopUpModal() {
               <label className="text-[10px] text-ghost uppercase font-black tracking-widest block mb-3">Способ оплаты</label>
               <div className="grid grid-cols-2 gap-4">
                 <button 
-                  onClick={() => setMethod("SBP")}
+                  onClick={() => setMethod(2)}
                   className={`relative p-4 rounded-xl border transition-all flex flex-col items-center gap-2 group ${
-                    method === "SBP" 
+                    method === 2 
                       ? "bg-revenant-cyan/10 border-revenant-cyan shadow-[0_0_20px_rgba(6,182,212,0.1)]" 
                       : "bg-background border-surfaceBorder hover:border-ghost/30"
                   }`}
                 >
-                  <CreditCard className={`w-6 h-6 ${method === "SBP" ? "text-revenant-cyan" : "text-ghost group-hover:text-white"}`} />
-                  <span className={`text-xs font-black uppercase tracking-wider ${method === "SBP" ? "text-white" : "text-ghost"}`}>СБП / Карты</span>
-                  {method === "SBP" && <motion.div layoutId="activeMethod" className="absolute -top-1 -right-1 w-3 h-3 bg-revenant-cyan rounded-full" />}
+                  <CreditCard className={`w-6 h-6 ${method === 2 ? "text-revenant-cyan" : "text-ghost group-hover:text-white"}`} />
+                  <span className={`text-xs font-black uppercase tracking-wider ${method === 2 ? "text-white" : "text-ghost"}`}>СБП / Карты</span>
+                  {method === 2 && <motion.div layoutId="activeMethod" className="absolute -top-1 -right-1 w-3 h-3 bg-revenant-cyan rounded-full" />}
                 </button>
 
                 <button 
-                  onClick={() => setMethod("CRYPTO")}
+                  onClick={() => setMethod(13)}
                   className={`relative p-4 rounded-xl border transition-all flex flex-col items-center gap-2 group ${
-                    method === "CRYPTO" 
+                    method === 13 
                       ? "bg-revenant-cyan/10 border-revenant-cyan shadow-[0_0_20px_rgba(6,182,212,0.1)]" 
                       : "bg-background border-surfaceBorder hover:border-ghost/30"
                   }`}
                 >
-                  <Bitcoin className={`w-6 h-6 ${method === "CRYPTO" ? "text-revenant-cyan" : "text-ghost group-hover:text-white"}`} />
-                  <span className={`text-xs font-black uppercase tracking-wider ${method === "CRYPTO" ? "text-white" : "text-ghost"}`}>Криптовалюта</span>
-                  {method === "CRYPTO" && <motion.div layoutId="activeMethod" className="absolute -top-1 -right-1 w-3 h-3 bg-revenant-cyan rounded-full" />}
+                  <Bitcoin className={`w-6 h-6 ${method === 13 ? "text-revenant-cyan" : "text-ghost group-hover:text-white"}`} />
+                  <span className={`text-xs font-black uppercase tracking-wider ${method === 13 ? "text-white" : "text-ghost"}`}>Криптовалюта</span>
+                  {method === 13 && <motion.div layoutId="activeMethod" className="absolute -top-1 -right-1 w-3 h-3 bg-revenant-cyan rounded-full" />}
                 </button>
               </div>
             </div>
