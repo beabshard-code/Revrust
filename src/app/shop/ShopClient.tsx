@@ -1,12 +1,41 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info } from "lucide-react";
+import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye } from "lucide-react";
 import { purchaseItem } from "./actions";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { FadeIn, StaggerContainer } from "@/components/Animations";
 import { motion, AnimatePresence } from "framer-motion";
+
+const MAGMA_KIT_CONTENTS = {
+  mainItems: [
+    { name: "Штурмовая винтовка (ammo.rifle)", amount: 256, image: "https://files.facepunch.com/rust/item/ammo.rifle_512.png" },
+    { name: "Штурмовая винтовка (ammo.rifle)", amount: 256, image: "https://files.facepunch.com/rust/item/ammo.rifle_512.png" },
+    { name: "Чистый чай макс. здоровья", amount: 1, image: "https://files.facepunch.com/rust/item/maxhealthtea.pure_512.png" },
+    { name: "Тыква", amount: 20, image: "https://files.facepunch.com/rust/item/pumpkin_512.png" },
+    { name: "Ледоруб", amount: 1, image: "https://rustlabs.com/img/skins/180/933760454.png" },
+    { name: "Самодельный топор", amount: 1, image: "https://files.facepunch.com/rust/item/axe.salvaged_512.png" }
+  ],
+  wearItems: [
+    { name: "Худи", amount: 1, image: "https://rustlabs.com/img/skins/180/2387700898.png" },
+    { name: "Штаны", amount: 1, image: "https://rustlabs.com/img/skins/180/2387704141.png" },
+    { name: "МВК Маска", amount: 1, image: "https://rustlabs.com/img/skins/180/2738065427.png" },
+    { name: "Дорожные перчатки", amount: 1, image: "https://rustlabs.com/img/skins/180/2545323768.png" },
+    { name: "Юбка из знаков", amount: 1, image: "https://rustlabs.com/img/skins/180/2925980057.png" },
+    { name: "МВК Нагрудник", amount: 1, image: "https://rustlabs.com/img/skins/180/2738066370.png" },
+    { name: "Ботинки", amount: 1, image: "https://rustlabs.com/img/skins/180/2075527039.png" },
+    { name: "Рюкзак", amount: 1, image: "https://files.facepunch.com/rust/item/kriegbackpack_512.png" }
+  ],
+  beltItems: [
+    { name: "Assault Rifle", amount: 1, image: "https://rustlabs.com/img/skins/180/3653506669.png" },
+    { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
+    { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
+    { name: "Большая аптечка", amount: 2, image: "https://files.facepunch.com/rust/item/largemedkit_512.png" },
+    { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
+    { name: "Снайперская винтовка L96", amount: 1, image: "https://rustlabs.com/img/skins/180/3294946513.png" }
+  ]
+};
 
 export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   const router = useRouter();
@@ -18,6 +47,7 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   // States for modals
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showKitViewer, setShowKitViewer] = useState(false);
 
   const handleOpenItem = (item: any) => {
     setSelectedItem(item);
@@ -270,6 +300,16 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                 <div className="prose prose-invert max-w-none mb-8">
                   <p className="text-ghost-light leading-relaxed whitespace-pre-wrap">{selectedItem.description || "Описание отсутствует."}</p>
                 </div>
+
+                {selectedItem.name === "MAGMA KIT" && (
+                  <button 
+                    onClick={() => setShowKitViewer(true)}
+                    className="w-full py-3 mb-8 bg-surface border border-revenant-cyan/50 text-revenant-cyan font-bold uppercase tracking-widest rounded-xl hover:bg-revenant-cyan/10 transition-all flex items-center justify-center gap-3"
+                  >
+                    <Eye className="w-5 h-5" />
+                    Посмотреть содержимое кита
+                  </button>
+                )}
                 
                 <div className="bg-background/30 rounded-lg p-4 border border-surfaceBorder mb-8">
                   <div className="flex items-center justify-between mb-4">
@@ -368,6 +408,93 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                   <PackageOpen className="w-4 h-4" />
                   В инвентарь
                 </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Kit Viewer Modal */}
+      <AnimatePresence>
+        {showKitViewer && (
+          <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md" onClick={() => setShowKitViewer(false)}>
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.3 }}
+              className="bg-surface border border-surfaceBorder rounded-2xl w-full max-w-4xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)] flex flex-col max-h-[90vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6 border-b border-surfaceBorder flex justify-between items-center bg-background/50">
+                <div className="flex items-center gap-3">
+                  <PackageOpen className="w-6 h-6 text-revenant-cyan" />
+                  <h3 className="text-2xl font-black text-white uppercase tracking-widest text-style-magma">Содержимое MAGMA KIT</h3>
+                </div>
+                <button 
+                  onClick={() => setShowKitViewer(false)}
+                  className="p-2 bg-surface hover:bg-white/10 border border-surfaceBorder rounded-full text-ghost hover:text-white transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              
+              <div className="p-6 overflow-y-auto custom-scrollbar flex-grow bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.05)_0%,rgba(5,9,20,1)_100%)]">
+                
+                {/* Main Items */}
+                <div className="mb-8">
+                  <h4 className="text-ghost text-sm font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-surfaceBorder pb-2">
+                    <div className="w-2 h-2 rounded-full bg-revenant-cyan" /> Основной инвентарь
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                    {MAGMA_KIT_CONTENTS.mainItems.map((item, idx) => (
+                      <div key={idx} className="bg-background/80 border border-surfaceBorder rounded-lg p-3 flex flex-col items-center justify-center relative group hover:border-revenant-cyan/50 transition-colors h-28">
+                        <img src={item.image} alt={item.name} className="w-16 h-16 object-contain drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
+                        <span className="absolute bottom-2 right-2 text-xs font-black text-white drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">x{item.amount}</span>
+                        <div className="absolute opacity-0 group-hover:opacity-100 bottom-full mb-2 bg-surface border border-surfaceBorder px-2 py-1 rounded text-[10px] whitespace-nowrap text-white pointer-events-none transition-opacity z-10 shadow-lg">
+                          {item.name}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Wear Items */}
+                <div className="mb-8">
+                  <h4 className="text-ghost text-sm font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-surfaceBorder pb-2">
+                    <div className="w-2 h-2 rounded-full bg-purple-500" /> Одежда
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                    {MAGMA_KIT_CONTENTS.wearItems.map((item, idx) => (
+                      <div key={idx} className="bg-background/80 border border-surfaceBorder rounded-lg p-3 flex flex-col items-center justify-center relative group hover:border-purple-500/50 transition-colors h-28">
+                        <img src={item.image} alt={item.name} className="w-16 h-16 object-contain drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
+                        <span className="absolute bottom-2 right-2 text-xs font-black text-white drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">x{item.amount}</span>
+                        <div className="absolute opacity-0 group-hover:opacity-100 bottom-full mb-2 bg-surface border border-surfaceBorder px-2 py-1 rounded text-[10px] whitespace-nowrap text-white pointer-events-none transition-opacity z-10 shadow-lg">
+                          {item.name}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Belt Items */}
+                <div>
+                  <h4 className="text-ghost text-sm font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-surfaceBorder pb-2">
+                    <div className="w-2 h-2 rounded-full bg-green-500" /> Быстрые слоты
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                    {MAGMA_KIT_CONTENTS.beltItems.map((item, idx) => (
+                      <div key={idx} className="bg-background/80 border border-surfaceBorder rounded-lg p-3 flex flex-col items-center justify-center relative group hover:border-green-500/50 transition-colors h-28">
+                        <img src={item.image} alt={item.name} className="w-16 h-16 object-contain drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
+                        <span className="absolute bottom-2 right-2 text-xs font-black text-white drop-shadow-[0_2px_2px_rgba(0,0,0,1)]">x{item.amount}</span>
+                        <div className="absolute opacity-0 group-hover:opacity-100 bottom-full mb-2 bg-surface border border-surfaceBorder px-2 py-1 rounded text-[10px] whitespace-nowrap text-white pointer-events-none transition-opacity z-10 shadow-lg">
+                          {item.name}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
               </div>
             </motion.div>
           </div>

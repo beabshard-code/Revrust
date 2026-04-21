@@ -98,25 +98,31 @@ export async function claimItem(purchaseId: string) {
     // Run RCON command if exists
     if (purchase.item.command) {
       try {
-        // Handle quantity in command: giveto steamid item quantity*baseAmount
-        let command = purchase.item.command.replace("{{steamid}}", purchase.user.steamId);
+        // Split command by semicolon if multiple commands are provided
+        const rawCommands = purchase.item.command.split(";");
         
-        // If the command ends with a number (like giveto ID item 1), we replace that number with quantity * baseAmount
-        const totalQuantity = purchase.quantity * (purchase.item.amount || 1);
-        
-        // Simple regex to replace the last number in the command if it's a 'giveto' style command
-        if (command.includes("giveto") || command.includes("give")) {
-          const parts = command.split(" ");
-          if (!isNaN(Number(parts[parts.length - 1]))) {
-            parts[parts.length - 1] = totalQuantity.toString();
-            command = parts.join(" ");
-          } else {
-            // If it's something like "give ID item.kit 7d", we might not want to just replace the last part
-            // But for resources/ammo it works. Let's be safer and only replace if it's a plain number.
+        for (let rawCommand of rawCommands) {
+          rawCommand = rawCommand.trim();
+          if (!rawCommand) continue;
+
+          let command = rawCommand.replace("{{steamid}}", purchase.user.steamId);
+          
+          // Handle quantity in command: giveto steamid item quantity*baseAmount
+          const totalQuantity = purchase.quantity * (purchase.item.amount || 1);
+          
+          // Simple regex to replace the last number in the command if it's a 'giveto' style command
+          if (command.includes("giveto") || command.includes("give")) {
+            const parts = command.split(" ");
+            const lastPart = parts[parts.length - 1];
+            if (!isNaN(Number(lastPart))) {
+              parts[parts.length - 1] = totalQuantity.toString();
+              command = parts.join(" ");
+            }
           }
+          
+          console.log(`Sending RCON command: ${command}`);
+          await rcon.send(command);
         }
-        
-        await rcon.send(command);
       } catch (rconError) {
         console.error("RCON error during claim:", rconError);
         return { success: false, error: "Сервер недоступен. Попробуйте забрать позже." };

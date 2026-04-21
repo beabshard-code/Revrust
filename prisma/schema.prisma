@@ -36,6 +36,7 @@ model Item {
   category    String?    @default("Common")
   textStyle   String?    @default("default") // Style of item name text
   amount      Int        @default(1) // Base amount (stack size) per purchase
+  metadata    Json?      // Additional info (e.g., kit contents)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime @updatedAt
   purchases   Purchase[]

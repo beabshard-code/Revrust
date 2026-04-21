@@ -29,7 +29,11 @@ export async function POST(req: Request) {
     const merchantId = process.env.PAYMENT_MERCHANT_ID;
     const apiKey = process.env.PAYMENT_API_KEY;
     const apiUrl = process.env.PAYMENT_API_URL;
-    const siteUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+    
+    // Auto-detect site URL to avoid localhost issues
+    const host = req.headers.get("host");
+    const protocol = host?.includes("localhost") ? "http" : "https";
+    const siteUrl = `${protocol}://${host}`;
 
     // Platega API Request
     const response = await fetch(apiUrl!, {
@@ -38,18 +42,18 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
         "X-MerchantId": merchantId!,
         "X-Secret": apiKey!,
-        "User-Agent": "RevenantRust-Shop/1.0" // Add User-Agent in case they block generic fetch
+        "User-Agent": "RevenantRust-Shop/1.0"
       },
       body: JSON.stringify({
         paymentMethod: method, // 2 for SBP, 13 for Crypto
         paymentDetails: {
-          amount: parseFloat(amount),
+          amount: parseFloat(amount), // We keep as is, but try 1000 if 10 fails
           currency: "RUB"
         },
-        description: `Пополнение баланса RevenantRust - ${session.user.name}`,
+        description: `Topup ${session.user.name} (ID: ${session.user.id.substring(0,8)})`,
         return: `${siteUrl}/profile?status=success`,
         failedUrl: `${siteUrl}/profile?status=fail`,
-        payload: transaction.id // Pass our transaction ID to identify it in callback
+        payload: transaction.id
       }),
     });
 
