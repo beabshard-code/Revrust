@@ -1,30 +1,31 @@
 export const RARITIES = {
-  LEGENDARY: { label: "Легендарный", color: "#EAB308", weight: 1 }, // Yellow
-  MYTHIC: { label: "Мифический", color: "#EF4444", weight: 3 },    // Red
-  EPIC: { label: "Эпический", color: "#A855F7", weight: 10 },     // Purple
-  RARE: { label: "Редкий", color: "#22C55E", weight: 25 },        // Green
-  COMMON: { label: "Обычный", color: "#3B82F6", weight: 61 },     // Blue
+  LEGENDARY: { label: "Легендарный", color: "#EAB308", weight: 1 }, // 0.5%
+  MYTHIC: { label: "Мифический", color: "#EF4444", weight: 2 },    // 1.0%
+  EPIC: { label: "Эпический", color: "#A855F7", weight: 5 },       // 2.5%
+  RARE: { label: "Редкий", color: "#22C55E", weight: 15 },         // 7.5%
+  COMMON: { label: "Обычный", color: "#3B82F6", weight: 50 },      // 25%
+  EMPTY: { label: "Пусто", color: "#4B5563", weight: 127 },        // 63.5% (Total 200)
 };
 
 export const CASE_ITEMS = [
-  // Legendary (Chance: ~1%)
+  // Legendary
   { name: "Building Skin - Навсегда", rarity: "LEGENDARY", image: "https://i.ibb.co/1Gj4ytYX/deleteus-image-12.png", recycleValue: 400, command: "grantperm {{steamid}} buildingskins.use" },
   { name: "MAGMA KIT - 7D", rarity: "LEGENDARY", image: "https://s.fotora.ru/9fc3c4e35590d30d.png", recycleValue: 275, command: "grantperm {{steamid}} kits.MAGMA 7d" },
   { name: "Сера (100000 штук)", rarity: "LEGENDARY", image: "https://files.facepunch.com/rust/item/sulfur_512.png", recycleValue: 1000, command: "giveto {{steamid}} sulfur 100000" },
 
-  // Mythic (Chance: ~3%)
+  // Mythic
   { name: "Building Skin - 30D", rarity: "MYTHIC", image: "https://i.ibb.co/1Gj4ytYX/deleteus-image-12.png", recycleValue: 225, command: "grantperm {{steamid}} buildingskins.use 30d" },
   { name: "Skin - 30D", rarity: "MYTHIC", image: "https://i.ibb.co/zVN1p4vS/deleteus-image-13.png", recycleValue: 175, command: "grantperm {{steamid}} xskinmenu.use 30d" },
   { name: "Винтовка L96", rarity: "MYTHIC", image: "https://files.facepunch.com/rust/item/rifle.l96_512.png", recycleValue: 125, command: "giveto {{steamid}} rifle.l96 1" },
 
-  // Epic (Chance: ~10%)
+  // Epic
   { name: "Building Skin - 14D", rarity: "EPIC", image: "https://i.ibb.co/1Gj4ytYX/deleteus-image-12.png", recycleValue: 150, command: "grantperm {{steamid}} buildingskins.use 14d" },
   { name: "Skin - 14D", rarity: "EPIC", image: "https://i.ibb.co/zVN1p4vS/deleteus-image-13.png", recycleValue: 125, command: "grantperm {{steamid}} xskinmenu.use 14d" },
   { name: "Штурмовая винтовка", rarity: "EPIC", image: "https://rustwiki.su/images/9/9e/Tempered_AK47.png", recycleValue: 85, command: "giveto {{steamid}} rifle.ak 1" },
   { name: "Болтовая винтовка", rarity: "EPIC", image: "https://files.facepunch.com/rust/item/rifle.bolt_512.png", recycleValue: 62, command: "giveto {{steamid}} rifle.bolt 1" },
   { name: "Ракетница", rarity: "EPIC", image: "https://rustexplore.com/images/rocket.launcher.webp", recycleValue: 37, command: "giveto {{steamid}} launcher.rocket 1" },
 
-  // Rare (Chance: ~25%)
+  // Rare
   { name: "Building Skin - 7D", rarity: "RARE", image: "https://i.ibb.co/1Gj4ytYX/deleteus-image-12.png", recycleValue: 100, command: "grantperm {{steamid}} buildingskins.use 7d" },
   { name: "Skin - 7D", rarity: "RARE", image: "https://i.ibb.co/zVN1p4vS/deleteus-image-13.png", recycleValue: 75, command: "grantperm {{steamid}} xskinmenu.use 7d" },
   { name: "MP5A4", rarity: "RARE", image: "https://files.facepunch.com/rust/item/smg.mp5_512.png", recycleValue: 47, command: "giveto {{steamid}} smg.mp5 1" },
@@ -32,7 +33,7 @@ export const CASE_ITEMS = [
   { name: "Прицел 16х", rarity: "RARE", image: "https://rustexplore.com/images/weapon.mod.8x.scope.webp", recycleValue: 62, command: "giveto {{steamid}} weapon.mod.scoped16x 1" },
   { name: "Красная ключ-карта", rarity: "RARE", image: "https://files.facepunch.com/rust/item/keycard_red_512.png", recycleValue: 62, command: "giveto {{steamid}} keycard_red 1" },
 
-  // Common (Chance: ~61%)
+  // Common
   { name: "Уголь (1000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/charcoal_512.png", recycleValue: 50, command: "giveto {{steamid}} charcoal 1000" },
   { name: "Ткань (500 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/cloth_512.png", recycleValue: 37, command: "giveto {{steamid}} cloth 500" },
   { name: "МВК (100 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/metal.refined_512.png", recycleValue: 75, command: "giveto {{steamid}} metal.refined 100" },
@@ -42,4 +43,7 @@ export const CASE_ITEMS = [
   { name: "Камень (5000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/stones_512.png", recycleValue: 75, command: "giveto {{steamid}} stones 5000" },
   { name: "Топливо низкого качества (500 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/lowgradefuel_512.png", recycleValue: 25, command: "giveto {{steamid}} lowgradefuel 500" },
   { name: "Сера (1000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/sulfur_512.png", recycleValue: 70, command: "giveto {{steamid}} sulfur 1000" },
+
+  // Empty / Trash
+  { name: "Черная дыра", rarity: "EMPTY", image: "https://files.facepunch.com/rust/item/coal_512.png", recycleValue: 0, command: "" },
 ];

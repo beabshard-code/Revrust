@@ -39,10 +39,10 @@ const MAGMA_KIT_CONTENTS = {
   ]
 };
 
-const REEL_CARD_WIDTH = 160;
+const REEL_CARD_WIDTH = 180;
 const REEL_CARD_GAP = 16;
 const REEL_SPIN_DURATION_MS = 6800;
-const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "COMMON"];
+const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "COMMON", "EMPTY"];
 
 const shuffleItems = <T,>(items: T[]) => {
   const cloned = [...items];
@@ -414,13 +414,13 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   </p>
                 </div>
 
-                <div className="relative w-full max-w-[1100px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/50 px-3 py-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+                <div className="relative w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/50 px-3 py-10 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
                   <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-[2px] -translate-x-1/2 bg-revenant-cyan shadow-[0_0_25px_rgba(6,182,212,0.9)]" />
-                  <div className="pointer-events-none absolute left-1/2 top-2 z-20 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/80 px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan">
+                  <div className="pointer-events-none absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/80 px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan">
                     ПРИЗ
                   </div>
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-black via-black/80 to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-black via-black/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-black via-black/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-black via-black/80 to-transparent" />
 
                   <motion.div 
                     initial={{ x: 0 }}
@@ -434,12 +434,12 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                       return (
                         <div
                           key={item.reelId}
-                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-background/90 p-4 ${
+                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-background/90 p-4 flex flex-col ${
                             item.isWinner
-                              ? "scale-105 border-white/40 shadow-[0_0_35px_rgba(255,255,255,0.18)]"
+                              ? "scale-[1.02] border-white/40 shadow-[0_0_35px_rgba(255,255,255,0.18)]"
                               : "border-white/10"
                           }`}
-                          style={{ width: `${REEL_CARD_WIDTH}px`, minHeight: "220px" }}
+                          style={{ width: `${REEL_CARD_WIDTH}px`, height: "240px" }}
                         >
                           <div
                             className="absolute inset-0 opacity-20 blur-2xl"
@@ -449,22 +449,22 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                             className="absolute inset-x-0 top-0 h-1"
                             style={{ backgroundColor: rarity.color }}
                           />
-                          <div className="relative z-10 flex h-full flex-col items-center justify-between gap-4">
+                          <div className="relative z-10 flex h-full flex-col items-center gap-2 pt-2">
                             <span
                               className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em]"
                               style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
                             >
                               {rarity.label}
                             </span>
-                            <div className="flex h-28 w-full items-center justify-center">
+                            <div className="flex flex-1 w-full items-center justify-center min-h-0 py-2">
                               <img
                                 src={item.image}
-                                className="h-24 w-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+                                className="max-h-[90px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
                                 alt={item.name}
                               />
                             </div>
-                            <div className="text-center">
-                              <div className="line-clamp-2 min-h-[2.5rem] text-sm font-black text-white">
+                            <div className="text-center mt-auto w-full">
+                              <div className="line-clamp-2 text-sm font-black text-white leading-tight">
                                 {item.name}
                               </div>
                             </div>
