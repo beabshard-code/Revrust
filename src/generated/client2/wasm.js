@@ -129,8 +129,20 @@ exports.Prisma.UserScalarFieldEnum = {
   avatar: 'avatar',
   balance: 'balance',
   isAdmin: 'isAdmin',
+  lastCaseOpen: 'lastCaseOpen',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CaseDropScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  itemName: 'itemName',
+  rarity: 'rarity',
+  imageUrl: 'imageUrl',
+  claimed: 'claimed',
+  recycled: 'recycled',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.ItemScalarFieldEnum = {
@@ -207,6 +219,7 @@ exports.Prisma.JsonNullValueFilter = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  CaseDrop: 'CaseDrop',
   Item: 'Item',
   Purchase: 'Purchase',
   Transaction: 'Transaction',

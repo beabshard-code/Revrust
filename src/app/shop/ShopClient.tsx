@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye } from "lucide-react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
+import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye, Gift, Coins, Trophy } from "lucide-react";
 import { purchaseItem } from "./actions";
+import { openDailyCase, handleDropAction, RARITIES } from "./case-actions";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { FadeIn, StaggerContainer } from "@/components/Animations";
@@ -37,7 +38,13 @@ const MAGMA_KIT_CONTENTS = {
   ]
 };
 
-export default function ShopClient({ initialItems }: { initialItems: any[] }) {
+interface ShopClientProps {
+  initialItems: any[];
+  recentDrops: any[];
+  caseStatus: { canOpen: boolean; hoursLeft?: number };
+}
+
+export default function ShopClient({ initialItems, recentDrops, caseStatus }: ShopClientProps) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Все");
@@ -49,6 +56,58 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showKitViewer, setShowKitViewer] = useState(false);
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
+
+  // Case States
+  const [isOpeningCase, setIsOpeningCase] = useState(false);
+  const [caseDrop, setCaseDrop] = useState<any>(null);
+  const [showCaseResult, setShowCaseResult] = useState(false);
+  const [spinning, setSpinning] = useState(false);
+  const [winningItem, setWinningItem] = useState<any>(null);
+  const spinRef = useRef<HTMLDivElement>(null);
+
+  const handleOpenDailyCase = async () => {
+    if (isOpeningCase) return;
+    setIsOpeningCase(true);
+    
+    try {
+      const result = await openDailyCase();
+      if (result.success) {
+        setWinningItem(result.item);
+        setCaseDrop(result.drop);
+        setSpinning(true);
+        // Spin animation is handled in JSX via framer-motion or CSS
+        setTimeout(() => {
+          setSpinning(false);
+          setShowCaseResult(true);
+          router.refresh();
+        }, 5000); // 5s spin
+      } else {
+        toast.error(result.error || "Не удалось открыть кейс");
+        setIsOpeningCase(false);
+      }
+    } catch (error) {
+      toast.error("Ошибка при открытии кейса");
+      setIsOpeningCase(false);
+    }
+  };
+
+  const handleDropDecision = async (action: "claim" | "recycle") => {
+    if (!caseDrop) return;
+    try {
+      const result = await handleDropAction(caseDrop.id, action);
+      if (result.success) {
+        toast.success(action === "claim" ? "Предмет добавлен в инвентарь!" : "Предмет распылен, баланс пополнен!");
+        setShowCaseResult(false);
+        setIsOpeningCase(false);
+        setCaseDrop(null);
+        router.refresh();
+      } else {
+        toast.error(result.error || "Ошибка действия");
+      }
+    } catch (error) {
+      toast.error("Произошла ошибка");
+    }
+  };
 
   const handleOpenItem = (item: any) => {
     setSelectedItem(item);
@@ -98,21 +157,150 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
       return matchesSearch && matchesCategory;
     });
 
-    // If "All" is selected, sort items to put VIP first
-    if (selectedCategory === "Все") {
-      return [...filtered].sort((a, b) => {
-        if (a.category === "VIP" && b.category !== "VIP") return -1;
-        if (a.category !== "VIP" && b.category === "VIP") return 1;
-        return 0; // Maintain relative order for others
-      });
-    }
+    // Sort: VIP first, then everything else, but Skin and Building Skin last
+    return [...filtered].sort((a, b) => {
+      const isAVip = a.category === "VIP";
+      const isBVip = b.category === "VIP";
+      if (isAVip && !isBVip) return -1;
+      if (!isAVip && isBVip) return 1;
 
-    return filtered;
+      const isALast = a.name === "Skin" || a.name === "Building Skin";
+      const isBLast = b.name === "Skin" || b.name === "Building Skin";
+      if (isALast && !isBLast) return 1;
+      if (!isALast && isBLast) return -1;
+
+      return 0; // Maintain relative order for others
+    });
   }, [initialItems, searchQuery, selectedCategory]);
 
   return (
     <div className="shop-client-wrapper">
       {/* Header */}
+      <div className="flex flex-col gap-8">
+      {/* Daily Case Section */}
+      <FadeIn>
+        <div className="bg-surface border border-surfaceBorder rounded-2xl overflow-hidden relative">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-revenant-cyan to-transparent opacity-50" />
+          
+          <div className="p-8 flex flex-col md:flex-row items-center gap-8 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.05)_0%,rgba(5,9,20,1)_100%)]">
+            <div className="relative shrink-0 group">
+              <div className="absolute inset-0 bg-revenant-cyan/20 blur-3xl rounded-full group-hover:bg-revenant-cyan/40 transition-all duration-500" />
+              <img 
+                src="https://i.ibb.co/GQPHtRHr/deleteus-image-14.png" 
+                alt="Daily Case" 
+                className={`w-48 h-48 object-contain relative z-10 drop-shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:scale-105 transition-transform duration-500 ${isOpeningCase ? 'animate-pulse' : ''}`}
+              />
+            </div>
+            
+            <div className="flex-grow text-center md:text-left">
+              <div className="flex items-center gap-3 mb-2 justify-center md:justify-start">
+                <Gift className="w-5 h-5 text-revenant-cyan" />
+                <span className="text-xs font-black text-revenant-cyan uppercase tracking-[0.2em]">Бесплатная награда</span>
+              </div>
+              <h2 className="text-4xl font-black text-white mb-4 uppercase tracking-tighter italic">Ежедневный кейс</h2>
+              <p className="text-ghost-light max-w-lg mb-6 leading-relaxed">
+                Заходи каждый день и забирай случайный предмет! <br/>
+                <span className="text-white font-bold italic">Building Skin, Skin, MAGMA KIT</span> и ресурсы ждут тебя.
+              </p>
+              
+              <div className="flex flex-wrap items-center gap-4 justify-center md:justify-start">
+                <button 
+                  onClick={handleOpenDailyCase}
+                  disabled={!caseStatus.canOpen || isOpeningCase}
+                  className={`px-8 py-4 rounded-xl font-black uppercase tracking-widest transition-all active:scale-95 flex items-center gap-3 ${
+                    caseStatus.canOpen 
+                      ? "bg-revenant-cyan text-revenant-dark hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]" 
+                      : "bg-surface border border-surfaceBorder text-ghost cursor-not-allowed"
+                  }`}
+                >
+                  {isOpeningCase ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : caseStatus.canOpen ? (
+                    <>Открыть сейчас <Trophy className="w-5 h-5" /></>
+                  ) : (
+                    <>Доступно через {caseStatus.hoursLeft}ч.</>
+                  )}
+                </button>
+                
+                {!caseStatus.canOpen && !isOpeningCase && (
+                  <div className="text-xs font-bold text-ghost italic bg-background/50 px-4 py-2 rounded-lg border border-surfaceBorder">
+                    Ты уже открывал кейс сегодня. Приходи завтра!
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Recent Drops List */}
+            <div className="w-full md:w-64 bg-background/50 border border-surfaceBorder rounded-xl p-4 self-stretch flex flex-col">
+              <h3 className="text-[10px] font-black text-ghost uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-500" /> Последние выпадения
+              </h3>
+              <div className="flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-2 max-h-[160px]">
+                {recentDrops.length > 0 ? recentDrops.map((drop, idx) => (
+                  <div key={idx} className="flex items-center gap-3 group">
+                    <img src={drop.user.avatar || ""} className="w-8 h-8 rounded-full border border-white/10" alt="Avatar" />
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-[10px] font-bold text-white truncate">{drop.user.username}</span>
+                      <span className="text-[9px] font-black uppercase truncate" style={{ color: (RARITIES as any)[drop.rarity]?.color || '#fff' }}>
+                        {drop.itemName}
+                      </span>
+                    </div>
+                  </div>
+                )) : (
+                  <div className="text-[10px] text-ghost italic text-center py-4">Список пуст</div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Spin Overlay */}
+          <AnimatePresence>
+            {isOpeningCase && spinning && (
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-8 overflow-hidden"
+              >
+                <div className="relative w-full max-w-4xl h-48 bg-surface/50 border-y border-revenant-cyan/20 flex items-center overflow-hidden">
+                  <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-revenant-cyan z-20 shadow-[0_0_15px_rgba(6,182,212,0.8)]" />
+                  
+                  <motion.div 
+                    initial={{ x: "0%" }}
+                    animate={{ x: "-80%" }}
+                    transition={{ duration: 5, ease: [0.12, 0, 0.39, 0] }}
+                    className="flex gap-4 px-4 h-full items-center"
+                  >
+                    {[...Array(50)].map((_, i) => {
+                      // Generate random items for the reel
+                      const keys = Object.keys(RARITIES);
+                      const randRarity = keys[Math.floor(Math.random() * keys.length)];
+                      return (
+                        <div key={i} className="w-32 h-32 shrink-0 bg-background border border-surfaceBorder rounded-2xl flex items-center justify-center p-4 relative group">
+                          <div className="absolute inset-0 opacity-10 blur-xl" style={{ backgroundColor: (RARITIES as any)[randRarity].color }} />
+                          <img src="https://files.facepunch.com/rust/item/rifle.ak_512.png" className="w-full h-full object-contain grayscale opacity-50" alt="Reel" />
+                        </div>
+                      );
+                    })}
+                    {/* The winner item at the end (roughly) */}
+                    <div className="w-40 h-40 shrink-0 bg-surface border-2 border-revenant-cyan rounded-2xl flex items-center justify-center p-6 relative z-10 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
+                      <div className="absolute inset-0 opacity-30 blur-2xl" style={{ backgroundColor: (RARITIES as any)[winningItem?.rarity]?.color || '#06b6d4' }} />
+                      <img src={winningItem?.image} className="w-full h-full object-contain relative z-10" alt="Winner" />
+                    </div>
+                    {[...Array(10)].map((_, i) => (
+                       <div key={i+100} className="w-32 h-32 shrink-0 bg-background border border-surfaceBorder rounded-2xl flex items-center justify-center p-4 opacity-30">
+                        <img src="https://files.facepunch.com/rust/item/rifle.ak_512.png" className="w-full h-full object-contain grayscale" alt="Reel" />
+                       </div>
+                    ))}
+                  </motion.div>
+                </div>
+                <div className="mt-8 text-revenant-cyan font-black uppercase tracking-[0.4em] animate-pulse">Удача улыбается тебе...</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </FadeIn>
+
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
         <div>
           <h1 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter mb-2 flex items-center gap-3">
@@ -529,6 +717,66 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                   </div>
                 </div>
                 
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Daily Case Result Modal */}
+      <AnimatePresence>
+        {showCaseResult && winningItem && (
+          <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 40 }}
+              className="bg-surface border border-surfaceBorder rounded-3xl w-full max-w-lg overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] relative"
+            >
+              <div className="absolute top-0 left-0 w-full h-2" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+              
+              <div className="p-8 text-center">
+                <div className="mb-2">
+                  <span className="px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border" style={{ color: (RARITIES as any)[winningItem.rarity].color, borderColor: (RARITIES as any)[winningItem.rarity].color + '40' }}>
+                    {(RARITIES as any)[winningItem.rarity].label}
+                  </span>
+                </div>
+                
+                <h3 className="text-3xl font-black text-white mb-8 uppercase italic tracking-tighter">Твой выигрыш!</h3>
+                
+                <div className="relative w-48 h-48 mx-auto mb-8 group">
+                  <div className="absolute inset-0 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+                  <img src={winningItem.image} alt={winningItem.name} className="w-full h-full object-contain relative z-10 drop-shadow-2xl scale-110" />
+                </div>
+                
+                <h4 className="text-2xl font-black text-white mb-2">{winningItem.name}</h4>
+                <p className="text-ghost-light mb-8 text-sm leading-relaxed">
+                  Что ты хочешь сделать с этим предметом?
+                </p>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <button 
+                    onClick={() => handleDropDecision("recycle")}
+                    className="flex flex-col items-center gap-2 p-4 bg-background/50 border border-surfaceBorder rounded-2xl hover:border-revenant-cyan/50 hover:bg-revenant-cyan/5 transition-all group"
+                  >
+                    <Coins className="w-6 h-6 text-revenant-cyan group-hover:scale-110 transition-transform" />
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black text-ghost uppercase tracking-widest">Распылить</span>
+                      <span className="text-lg font-black text-white">+{winningItem.recycleValue}₽</span>
+                    </div>
+                  </button>
+                  
+                  <button 
+                    onClick={() => handleDropDecision("claim")}
+                    className="flex flex-col items-center gap-2 p-4 bg-revenant-cyan border border-revenant-cyan rounded-2xl hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all group"
+                  >
+                    <PackageOpen className="w-6 h-6 text-revenant-dark group-hover:scale-110 transition-transform" />
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-black text-revenant-dark/60 uppercase tracking-widest">Забрать</span>
+                      <span className="text-lg font-black text-revenant-dark">В инвентарь</span>
+                    </div>
+                  </button>
+                </div>
               </div>
             </motion.div>
           </div>

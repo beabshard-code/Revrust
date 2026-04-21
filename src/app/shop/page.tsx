@@ -1,10 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import ShopClient from "./ShopClient";
+import { getRecentDrops, getUserCaseStatus } from "./case-actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function ShopPage() {
-  const items = await prisma.item.findMany();
+  const [items, recentDrops, caseStatus] = await Promise.all([
+    prisma.item.findMany(),
+    getRecentDrops(),
+    getUserCaseStatus()
+  ]);
   
   const defaultItems = [
     { id: "1", name: "Привилегия GHOST", price: 499, description: "Доступ к китам, скинам и приоритетному входу. Выделенный цвет в чате.", category: "VIP", image: "https://files.facepunch.com/rust/item/hoodie.glowing.skull_512.png" },
@@ -18,7 +23,11 @@ export default async function ShopPage() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <ShopClient initialItems={displayItems} />
+      <ShopClient 
+        initialItems={displayItems} 
+        recentDrops={recentDrops as any} 
+        caseStatus={caseStatus}
+      />
     </div>
   );
 }

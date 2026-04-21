@@ -19,10 +19,24 @@ model User {
   avatar       String?
   balance      Float         @default(0)
   isAdmin      Boolean       @default(false)
+  lastCaseOpen DateTime? // For daily case cooldown
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   purchases    Purchase[]
   transactions Transaction[]
+  caseDrops    CaseDrop[]
+}
+
+model CaseDrop {
+  id        String   @id @default(cuid())
+  userId    String
+  itemName  String
+  rarity    String // LEGENDARY, MYTHIC, EPIC, RARE, COMMON
+  imageUrl  String?
+  claimed   Boolean  @default(false)
+  recycled  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Item {

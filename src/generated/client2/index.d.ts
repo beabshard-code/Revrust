@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model CaseDrop
+ * 
+ */
+export type CaseDrop = $Result.DefaultSelection<Prisma.$CaseDropPayload>
+/**
  * Model Item
  * 
  */
@@ -171,6 +176,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs>;
+
+  /**
+   * `prisma.caseDrop`: Exposes CRUD operations for the **CaseDrop** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CaseDrops
+    * const caseDrops = await prisma.caseDrop.findMany()
+    * ```
+    */
+  get caseDrop(): Prisma.CaseDropDelegate<ExtArgs>;
 
   /**
    * `prisma.item`: Exposes CRUD operations for the **Item** model.
@@ -653,6 +668,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    CaseDrop: 'CaseDrop',
     Item: 'Item',
     Purchase: 'Purchase',
     Transaction: 'Transaction',
@@ -672,7 +688,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "item" | "purchase" | "transaction" | "serverConfig"
+      modelProps: "user" | "caseDrop" | "item" | "purchase" | "transaction" | "serverConfig"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -743,6 +759,76 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      CaseDrop: {
+        payload: Prisma.$CaseDropPayload<ExtArgs>
+        fields: Prisma.CaseDropFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CaseDropFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CaseDropFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          findFirst: {
+            args: Prisma.CaseDropFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CaseDropFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          findMany: {
+            args: Prisma.CaseDropFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>[]
+          }
+          create: {
+            args: Prisma.CaseDropCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          createMany: {
+            args: Prisma.CaseDropCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CaseDropCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>[]
+          }
+          delete: {
+            args: Prisma.CaseDropDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          update: {
+            args: Prisma.CaseDropUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          deleteMany: {
+            args: Prisma.CaseDropDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CaseDropUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CaseDropUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CaseDropPayload>
+          }
+          aggregate: {
+            args: Prisma.CaseDropAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCaseDrop>
+          }
+          groupBy: {
+            args: Prisma.CaseDropGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CaseDropGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CaseDropCountArgs<ExtArgs>
+            result: $Utils.Optional<CaseDropCountAggregateOutputType> | number
           }
         }
       }
@@ -1189,11 +1275,13 @@ export namespace Prisma {
   export type UserCountOutputType = {
     purchases: number
     transactions: number
+    caseDrops: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     purchases?: boolean | UserCountOutputTypeCountPurchasesArgs
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
+    caseDrops?: boolean | UserCountOutputTypeCountCaseDropsArgs
   }
 
   // Custom InputTypes
@@ -1219,6 +1307,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TransactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCaseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CaseDropWhereInput
   }
 
 
@@ -1284,6 +1379,7 @@ export namespace Prisma {
     avatar: string | null
     balance: number | null
     isAdmin: boolean | null
+    lastCaseOpen: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -1295,6 +1391,7 @@ export namespace Prisma {
     avatar: string | null
     balance: number | null
     isAdmin: boolean | null
+    lastCaseOpen: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -1306,6 +1403,7 @@ export namespace Prisma {
     avatar: number
     balance: number
     isAdmin: number
+    lastCaseOpen: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -1327,6 +1425,7 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
+    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1338,6 +1437,7 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
+    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1349,6 +1449,7 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
+    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1447,6 +1548,7 @@ export namespace Prisma {
     avatar: string | null
     balance: number
     isAdmin: boolean
+    lastCaseOpen: Date | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -1477,10 +1579,12 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
+    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     purchases?: boolean | User$purchasesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
+    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1491,6 +1595,7 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
+    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["user"]>
@@ -1502,6 +1607,7 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
+    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -1509,6 +1615,7 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     purchases?: boolean | User$purchasesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
+    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1518,6 +1625,7 @@ export namespace Prisma {
     objects: {
       purchases: Prisma.$PurchasePayload<ExtArgs>[]
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
+      caseDrops: Prisma.$CaseDropPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -1526,6 +1634,7 @@ export namespace Prisma {
       avatar: string | null
       balance: number
       isAdmin: boolean
+      lastCaseOpen: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -1894,6 +2003,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     purchases<T extends User$purchasesArgs<ExtArgs> = {}>(args?: Subset<T, User$purchasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findMany"> | Null>
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany"> | Null>
+    caseDrops<T extends User$caseDropsArgs<ExtArgs> = {}>(args?: Subset<T, User$caseDropsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1929,6 +2039,7 @@ export namespace Prisma {
     readonly avatar: FieldRef<"User", 'String'>
     readonly balance: FieldRef<"User", 'Float'>
     readonly isAdmin: FieldRef<"User", 'Boolean'>
+    readonly lastCaseOpen: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -2285,6 +2396,26 @@ export namespace Prisma {
   }
 
   /**
+   * User.caseDrops
+   */
+  export type User$caseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    where?: CaseDropWhereInput
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    cursor?: CaseDropWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2296,6 +2427,975 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CaseDrop
+   */
+
+  export type AggregateCaseDrop = {
+    _count: CaseDropCountAggregateOutputType | null
+    _min: CaseDropMinAggregateOutputType | null
+    _max: CaseDropMaxAggregateOutputType | null
+  }
+
+  export type CaseDropMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    itemName: string | null
+    rarity: string | null
+    imageUrl: string | null
+    claimed: boolean | null
+    recycled: boolean | null
+    createdAt: Date | null
+  }
+
+  export type CaseDropMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    itemName: string | null
+    rarity: string | null
+    imageUrl: string | null
+    claimed: boolean | null
+    recycled: boolean | null
+    createdAt: Date | null
+  }
+
+  export type CaseDropCountAggregateOutputType = {
+    id: number
+    userId: number
+    itemName: number
+    rarity: number
+    imageUrl: number
+    claimed: number
+    recycled: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CaseDropMinAggregateInputType = {
+    id?: true
+    userId?: true
+    itemName?: true
+    rarity?: true
+    imageUrl?: true
+    claimed?: true
+    recycled?: true
+    createdAt?: true
+  }
+
+  export type CaseDropMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    itemName?: true
+    rarity?: true
+    imageUrl?: true
+    claimed?: true
+    recycled?: true
+    createdAt?: true
+  }
+
+  export type CaseDropCountAggregateInputType = {
+    id?: true
+    userId?: true
+    itemName?: true
+    rarity?: true
+    imageUrl?: true
+    claimed?: true
+    recycled?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CaseDropAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CaseDrop to aggregate.
+     */
+    where?: CaseDropWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CaseDrops to fetch.
+     */
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CaseDropWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CaseDrops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CaseDrops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CaseDrops
+    **/
+    _count?: true | CaseDropCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CaseDropMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CaseDropMaxAggregateInputType
+  }
+
+  export type GetCaseDropAggregateType<T extends CaseDropAggregateArgs> = {
+        [P in keyof T & keyof AggregateCaseDrop]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCaseDrop[P]>
+      : GetScalarType<T[P], AggregateCaseDrop[P]>
+  }
+
+
+
+
+  export type CaseDropGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CaseDropWhereInput
+    orderBy?: CaseDropOrderByWithAggregationInput | CaseDropOrderByWithAggregationInput[]
+    by: CaseDropScalarFieldEnum[] | CaseDropScalarFieldEnum
+    having?: CaseDropScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CaseDropCountAggregateInputType | true
+    _min?: CaseDropMinAggregateInputType
+    _max?: CaseDropMaxAggregateInputType
+  }
+
+  export type CaseDropGroupByOutputType = {
+    id: string
+    userId: string
+    itemName: string
+    rarity: string
+    imageUrl: string | null
+    claimed: boolean
+    recycled: boolean
+    createdAt: Date
+    _count: CaseDropCountAggregateOutputType | null
+    _min: CaseDropMinAggregateOutputType | null
+    _max: CaseDropMaxAggregateOutputType | null
+  }
+
+  type GetCaseDropGroupByPayload<T extends CaseDropGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CaseDropGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CaseDropGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CaseDropGroupByOutputType[P]>
+            : GetScalarType<T[P], CaseDropGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CaseDropSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    itemName?: boolean
+    rarity?: boolean
+    imageUrl?: boolean
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["caseDrop"]>
+
+  export type CaseDropSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    itemName?: boolean
+    rarity?: boolean
+    imageUrl?: boolean
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["caseDrop"]>
+
+  export type CaseDropSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    itemName?: boolean
+    rarity?: boolean
+    imageUrl?: boolean
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: boolean
+  }
+
+  export type CaseDropInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CaseDropIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CaseDropPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CaseDrop"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      itemName: string
+      rarity: string
+      imageUrl: string | null
+      claimed: boolean
+      recycled: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["caseDrop"]>
+    composites: {}
+  }
+
+  type CaseDropGetPayload<S extends boolean | null | undefined | CaseDropDefaultArgs> = $Result.GetResult<Prisma.$CaseDropPayload, S>
+
+  type CaseDropCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CaseDropFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CaseDropCountAggregateInputType | true
+    }
+
+  export interface CaseDropDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CaseDrop'], meta: { name: 'CaseDrop' } }
+    /**
+     * Find zero or one CaseDrop that matches the filter.
+     * @param {CaseDropFindUniqueArgs} args - Arguments to find a CaseDrop
+     * @example
+     * // Get one CaseDrop
+     * const caseDrop = await prisma.caseDrop.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CaseDropFindUniqueArgs>(args: SelectSubset<T, CaseDropFindUniqueArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CaseDrop that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CaseDropFindUniqueOrThrowArgs} args - Arguments to find a CaseDrop
+     * @example
+     * // Get one CaseDrop
+     * const caseDrop = await prisma.caseDrop.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CaseDropFindUniqueOrThrowArgs>(args: SelectSubset<T, CaseDropFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CaseDrop that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropFindFirstArgs} args - Arguments to find a CaseDrop
+     * @example
+     * // Get one CaseDrop
+     * const caseDrop = await prisma.caseDrop.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CaseDropFindFirstArgs>(args?: SelectSubset<T, CaseDropFindFirstArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CaseDrop that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropFindFirstOrThrowArgs} args - Arguments to find a CaseDrop
+     * @example
+     * // Get one CaseDrop
+     * const caseDrop = await prisma.caseDrop.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CaseDropFindFirstOrThrowArgs>(args?: SelectSubset<T, CaseDropFindFirstOrThrowArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CaseDrops that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CaseDrops
+     * const caseDrops = await prisma.caseDrop.findMany()
+     * 
+     * // Get first 10 CaseDrops
+     * const caseDrops = await prisma.caseDrop.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const caseDropWithIdOnly = await prisma.caseDrop.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CaseDropFindManyArgs>(args?: SelectSubset<T, CaseDropFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CaseDrop.
+     * @param {CaseDropCreateArgs} args - Arguments to create a CaseDrop.
+     * @example
+     * // Create one CaseDrop
+     * const CaseDrop = await prisma.caseDrop.create({
+     *   data: {
+     *     // ... data to create a CaseDrop
+     *   }
+     * })
+     * 
+     */
+    create<T extends CaseDropCreateArgs>(args: SelectSubset<T, CaseDropCreateArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CaseDrops.
+     * @param {CaseDropCreateManyArgs} args - Arguments to create many CaseDrops.
+     * @example
+     * // Create many CaseDrops
+     * const caseDrop = await prisma.caseDrop.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CaseDropCreateManyArgs>(args?: SelectSubset<T, CaseDropCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CaseDrops and returns the data saved in the database.
+     * @param {CaseDropCreateManyAndReturnArgs} args - Arguments to create many CaseDrops.
+     * @example
+     * // Create many CaseDrops
+     * const caseDrop = await prisma.caseDrop.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CaseDrops and only return the `id`
+     * const caseDropWithIdOnly = await prisma.caseDrop.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CaseDropCreateManyAndReturnArgs>(args?: SelectSubset<T, CaseDropCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CaseDrop.
+     * @param {CaseDropDeleteArgs} args - Arguments to delete one CaseDrop.
+     * @example
+     * // Delete one CaseDrop
+     * const CaseDrop = await prisma.caseDrop.delete({
+     *   where: {
+     *     // ... filter to delete one CaseDrop
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CaseDropDeleteArgs>(args: SelectSubset<T, CaseDropDeleteArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CaseDrop.
+     * @param {CaseDropUpdateArgs} args - Arguments to update one CaseDrop.
+     * @example
+     * // Update one CaseDrop
+     * const caseDrop = await prisma.caseDrop.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CaseDropUpdateArgs>(args: SelectSubset<T, CaseDropUpdateArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CaseDrops.
+     * @param {CaseDropDeleteManyArgs} args - Arguments to filter CaseDrops to delete.
+     * @example
+     * // Delete a few CaseDrops
+     * const { count } = await prisma.caseDrop.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CaseDropDeleteManyArgs>(args?: SelectSubset<T, CaseDropDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CaseDrops.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CaseDrops
+     * const caseDrop = await prisma.caseDrop.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CaseDropUpdateManyArgs>(args: SelectSubset<T, CaseDropUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CaseDrop.
+     * @param {CaseDropUpsertArgs} args - Arguments to update or create a CaseDrop.
+     * @example
+     * // Update or create a CaseDrop
+     * const caseDrop = await prisma.caseDrop.upsert({
+     *   create: {
+     *     // ... data to create a CaseDrop
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CaseDrop we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CaseDropUpsertArgs>(args: SelectSubset<T, CaseDropUpsertArgs<ExtArgs>>): Prisma__CaseDropClient<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CaseDrops.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropCountArgs} args - Arguments to filter CaseDrops to count.
+     * @example
+     * // Count the number of CaseDrops
+     * const count = await prisma.caseDrop.count({
+     *   where: {
+     *     // ... the filter for the CaseDrops we want to count
+     *   }
+     * })
+    **/
+    count<T extends CaseDropCountArgs>(
+      args?: Subset<T, CaseDropCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CaseDropCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CaseDrop.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CaseDropAggregateArgs>(args: Subset<T, CaseDropAggregateArgs>): Prisma.PrismaPromise<GetCaseDropAggregateType<T>>
+
+    /**
+     * Group by CaseDrop.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CaseDropGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CaseDropGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CaseDropGroupByArgs['orderBy'] }
+        : { orderBy?: CaseDropGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CaseDropGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCaseDropGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CaseDrop model
+   */
+  readonly fields: CaseDropFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CaseDrop.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CaseDropClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CaseDrop model
+   */ 
+  interface CaseDropFieldRefs {
+    readonly id: FieldRef<"CaseDrop", 'String'>
+    readonly userId: FieldRef<"CaseDrop", 'String'>
+    readonly itemName: FieldRef<"CaseDrop", 'String'>
+    readonly rarity: FieldRef<"CaseDrop", 'String'>
+    readonly imageUrl: FieldRef<"CaseDrop", 'String'>
+    readonly claimed: FieldRef<"CaseDrop", 'Boolean'>
+    readonly recycled: FieldRef<"CaseDrop", 'Boolean'>
+    readonly createdAt: FieldRef<"CaseDrop", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CaseDrop findUnique
+   */
+  export type CaseDropFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter, which CaseDrop to fetch.
+     */
+    where: CaseDropWhereUniqueInput
+  }
+
+  /**
+   * CaseDrop findUniqueOrThrow
+   */
+  export type CaseDropFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter, which CaseDrop to fetch.
+     */
+    where: CaseDropWhereUniqueInput
+  }
+
+  /**
+   * CaseDrop findFirst
+   */
+  export type CaseDropFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter, which CaseDrop to fetch.
+     */
+    where?: CaseDropWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CaseDrops to fetch.
+     */
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CaseDrops.
+     */
+    cursor?: CaseDropWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CaseDrops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CaseDrops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CaseDrops.
+     */
+    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
+  }
+
+  /**
+   * CaseDrop findFirstOrThrow
+   */
+  export type CaseDropFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter, which CaseDrop to fetch.
+     */
+    where?: CaseDropWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CaseDrops to fetch.
+     */
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CaseDrops.
+     */
+    cursor?: CaseDropWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CaseDrops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CaseDrops.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CaseDrops.
+     */
+    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
+  }
+
+  /**
+   * CaseDrop findMany
+   */
+  export type CaseDropFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter, which CaseDrops to fetch.
+     */
+    where?: CaseDropWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CaseDrops to fetch.
+     */
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CaseDrops.
+     */
+    cursor?: CaseDropWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CaseDrops from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CaseDrops.
+     */
+    skip?: number
+    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
+  }
+
+  /**
+   * CaseDrop create
+   */
+  export type CaseDropCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CaseDrop.
+     */
+    data: XOR<CaseDropCreateInput, CaseDropUncheckedCreateInput>
+  }
+
+  /**
+   * CaseDrop createMany
+   */
+  export type CaseDropCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CaseDrops.
+     */
+    data: CaseDropCreateManyInput | CaseDropCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CaseDrop createManyAndReturn
+   */
+  export type CaseDropCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CaseDrops.
+     */
+    data: CaseDropCreateManyInput | CaseDropCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CaseDrop update
+   */
+  export type CaseDropUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CaseDrop.
+     */
+    data: XOR<CaseDropUpdateInput, CaseDropUncheckedUpdateInput>
+    /**
+     * Choose, which CaseDrop to update.
+     */
+    where: CaseDropWhereUniqueInput
+  }
+
+  /**
+   * CaseDrop updateMany
+   */
+  export type CaseDropUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CaseDrops.
+     */
+    data: XOR<CaseDropUpdateManyMutationInput, CaseDropUncheckedUpdateManyInput>
+    /**
+     * Filter which CaseDrops to update
+     */
+    where?: CaseDropWhereInput
+  }
+
+  /**
+   * CaseDrop upsert
+   */
+  export type CaseDropUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CaseDrop to update in case it exists.
+     */
+    where: CaseDropWhereUniqueInput
+    /**
+     * In case the CaseDrop found by the `where` argument doesn't exist, create a new CaseDrop with this data.
+     */
+    create: XOR<CaseDropCreateInput, CaseDropUncheckedCreateInput>
+    /**
+     * In case the CaseDrop was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CaseDropUpdateInput, CaseDropUncheckedUpdateInput>
+  }
+
+  /**
+   * CaseDrop delete
+   */
+  export type CaseDropDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    /**
+     * Filter which CaseDrop to delete.
+     */
+    where: CaseDropWhereUniqueInput
+  }
+
+  /**
+   * CaseDrop deleteMany
+   */
+  export type CaseDropDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CaseDrops to delete
+     */
+    where?: CaseDropWhereInput
+  }
+
+  /**
+   * CaseDrop without action
+   */
+  export type CaseDropDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
   }
 
 
@@ -6314,11 +7414,26 @@ export namespace Prisma {
     avatar: 'avatar',
     balance: 'balance',
     isAdmin: 'isAdmin',
+    lastCaseOpen: 'lastCaseOpen',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const CaseDropScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    itemName: 'itemName',
+    rarity: 'rarity',
+    imageUrl: 'imageUrl',
+    claimed: 'claimed',
+    recycled: 'recycled',
+    createdAt: 'createdAt'
+  };
+
+  export type CaseDropScalarFieldEnum = (typeof CaseDropScalarFieldEnum)[keyof typeof CaseDropScalarFieldEnum]
 
 
   export const ItemScalarFieldEnum: {
@@ -6507,10 +7622,12 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     balance?: FloatFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
+    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     purchases?: PurchaseListRelationFilter
     transactions?: TransactionListRelationFilter
+    caseDrops?: CaseDropListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -6520,10 +7637,12 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
+    lastCaseOpen?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     purchases?: PurchaseOrderByRelationAggregateInput
     transactions?: TransactionOrderByRelationAggregateInput
+    caseDrops?: CaseDropOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -6536,10 +7655,12 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     balance?: FloatFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
+    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     purchases?: PurchaseListRelationFilter
     transactions?: TransactionListRelationFilter
+    caseDrops?: CaseDropListRelationFilter
   }, "id" | "steamId">
 
   export type UserOrderByWithAggregationInput = {
@@ -6549,6 +7670,7 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
+    lastCaseOpen?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -6568,8 +7690,79 @@ export namespace Prisma {
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     balance?: FloatWithAggregatesFilter<"User"> | number
     isAdmin?: BoolWithAggregatesFilter<"User"> | boolean
+    lastCaseOpen?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type CaseDropWhereInput = {
+    AND?: CaseDropWhereInput | CaseDropWhereInput[]
+    OR?: CaseDropWhereInput[]
+    NOT?: CaseDropWhereInput | CaseDropWhereInput[]
+    id?: StringFilter<"CaseDrop"> | string
+    userId?: StringFilter<"CaseDrop"> | string
+    itemName?: StringFilter<"CaseDrop"> | string
+    rarity?: StringFilter<"CaseDrop"> | string
+    imageUrl?: StringNullableFilter<"CaseDrop"> | string | null
+    claimed?: BoolFilter<"CaseDrop"> | boolean
+    recycled?: BoolFilter<"CaseDrop"> | boolean
+    createdAt?: DateTimeFilter<"CaseDrop"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type CaseDropOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    itemName?: SortOrder
+    rarity?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    claimed?: SortOrder
+    recycled?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CaseDropWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CaseDropWhereInput | CaseDropWhereInput[]
+    OR?: CaseDropWhereInput[]
+    NOT?: CaseDropWhereInput | CaseDropWhereInput[]
+    userId?: StringFilter<"CaseDrop"> | string
+    itemName?: StringFilter<"CaseDrop"> | string
+    rarity?: StringFilter<"CaseDrop"> | string
+    imageUrl?: StringNullableFilter<"CaseDrop"> | string | null
+    claimed?: BoolFilter<"CaseDrop"> | boolean
+    recycled?: BoolFilter<"CaseDrop"> | boolean
+    createdAt?: DateTimeFilter<"CaseDrop"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CaseDropOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    itemName?: SortOrder
+    rarity?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    claimed?: SortOrder
+    recycled?: SortOrder
+    createdAt?: SortOrder
+    _count?: CaseDropCountOrderByAggregateInput
+    _max?: CaseDropMaxOrderByAggregateInput
+    _min?: CaseDropMinOrderByAggregateInput
+  }
+
+  export type CaseDropScalarWhereWithAggregatesInput = {
+    AND?: CaseDropScalarWhereWithAggregatesInput | CaseDropScalarWhereWithAggregatesInput[]
+    OR?: CaseDropScalarWhereWithAggregatesInput[]
+    NOT?: CaseDropScalarWhereWithAggregatesInput | CaseDropScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CaseDrop"> | string
+    userId?: StringWithAggregatesFilter<"CaseDrop"> | string
+    itemName?: StringWithAggregatesFilter<"CaseDrop"> | string
+    rarity?: StringWithAggregatesFilter<"CaseDrop"> | string
+    imageUrl?: StringNullableWithAggregatesFilter<"CaseDrop"> | string | null
+    claimed?: BoolWithAggregatesFilter<"CaseDrop"> | boolean
+    recycled?: BoolWithAggregatesFilter<"CaseDrop"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"CaseDrop"> | Date | string
   }
 
   export type ItemWhereInput = {
@@ -6872,10 +8065,12 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -6885,10 +8080,12 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -6898,10 +8095,12 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6911,10 +8110,12 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -6924,6 +8125,7 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6935,6 +8137,7 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6946,8 +8149,85 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CaseDropCreateInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCaseDropsInput
+  }
+
+  export type CaseDropUncheckedCreateInput = {
+    id?: string
+    userId: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCaseDropsNestedInput
+  }
+
+  export type CaseDropUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CaseDropCreateManyInput = {
+    id?: string
+    userId: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CaseDropUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ItemCreateInput = {
@@ -7312,6 +8592,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -7335,6 +8626,12 @@ export namespace Prisma {
     none?: TransactionWhereInput
   }
 
+  export type CaseDropListRelationFilter = {
+    every?: CaseDropWhereInput
+    some?: CaseDropWhereInput
+    none?: CaseDropWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -7348,6 +8645,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type CaseDropOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     steamId?: SortOrder
@@ -7355,6 +8656,7 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
+    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7370,6 +8672,7 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
+    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7381,6 +8684,7 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
+    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7449,6 +8753,20 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -7461,6 +8779,44 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type UserRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type CaseDropCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    itemName?: SortOrder
+    rarity?: SortOrder
+    imageUrl?: SortOrder
+    claimed?: SortOrder
+    recycled?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CaseDropMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    itemName?: SortOrder
+    rarity?: SortOrder
+    imageUrl?: SortOrder
+    claimed?: SortOrder
+    recycled?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CaseDropMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    itemName?: SortOrder
+    rarity?: SortOrder
+    imageUrl?: SortOrder
+    claimed?: SortOrder
+    recycled?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -7591,11 +8947,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
-  }
-
-  export type UserRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type ItemRelationFilter = {
@@ -7730,6 +9081,13 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
   }
 
+  export type CaseDropCreateNestedManyWithoutUserInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+  }
+
   export type PurchaseUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<PurchaseCreateWithoutUserInput, PurchaseUncheckedCreateWithoutUserInput> | PurchaseCreateWithoutUserInput[] | PurchaseUncheckedCreateWithoutUserInput[]
     connectOrCreate?: PurchaseCreateOrConnectWithoutUserInput | PurchaseCreateOrConnectWithoutUserInput[]
@@ -7742,6 +9100,13 @@ export namespace Prisma {
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
     createMany?: TransactionCreateManyUserInputEnvelope
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+  }
+
+  export type CaseDropUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -7762,6 +9127,10 @@ export namespace Prisma {
 
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -7796,6 +9165,20 @@ export namespace Prisma {
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
   }
 
+  export type CaseDropUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    upsert?: CaseDropUpsertWithWhereUniqueWithoutUserInput | CaseDropUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    set?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    disconnect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    delete?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    update?: CaseDropUpdateWithWhereUniqueWithoutUserInput | CaseDropUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CaseDropUpdateManyWithWhereWithoutUserInput | CaseDropUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+  }
+
   export type PurchaseUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<PurchaseCreateWithoutUserInput, PurchaseUncheckedCreateWithoutUserInput> | PurchaseCreateWithoutUserInput[] | PurchaseUncheckedCreateWithoutUserInput[]
     connectOrCreate?: PurchaseCreateOrConnectWithoutUserInput | PurchaseCreateOrConnectWithoutUserInput[]
@@ -7822,6 +9205,34 @@ export namespace Prisma {
     update?: TransactionUpdateWithWhereUniqueWithoutUserInput | TransactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TransactionUpdateManyWithWhereWithoutUserInput | TransactionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
+  }
+
+  export type CaseDropUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    upsert?: CaseDropUpsertWithWhereUniqueWithoutUserInput | CaseDropUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    set?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    disconnect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    delete?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    update?: CaseDropUpdateWithWhereUniqueWithoutUserInput | CaseDropUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CaseDropUpdateManyWithWhereWithoutUserInput | CaseDropUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutCaseDropsInput = {
+    create?: XOR<UserCreateWithoutCaseDropsInput, UserUncheckedCreateWithoutCaseDropsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCaseDropsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutCaseDropsNestedInput = {
+    create?: XOR<UserCreateWithoutCaseDropsInput, UserUncheckedCreateWithoutCaseDropsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCaseDropsInput
+    upsert?: UserUpsertWithoutCaseDropsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCaseDropsInput, UserUpdateWithoutCaseDropsInput>, UserUncheckedUpdateWithoutCaseDropsInput>
   }
 
   export type PurchaseCreateNestedManyWithoutItemInput = {
@@ -7960,6 +9371,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -8049,6 +9471,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -8163,6 +9599,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CaseDropCreateWithoutUserInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropUncheckedCreateWithoutUserInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropCreateOrConnectWithoutUserInput = {
+    where: CaseDropWhereUniqueInput
+    create: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput>
+  }
+
+  export type CaseDropCreateManyUserInputEnvelope = {
+    data: CaseDropCreateManyUserInput | CaseDropCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PurchaseUpsertWithWhereUniqueWithoutUserInput = {
     where: PurchaseWhereUniqueInput
     update: XOR<PurchaseUpdateWithoutUserInput, PurchaseUncheckedUpdateWithoutUserInput>
@@ -8223,6 +9689,108 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
   }
 
+  export type CaseDropUpsertWithWhereUniqueWithoutUserInput = {
+    where: CaseDropWhereUniqueInput
+    update: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
+    create: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput>
+  }
+
+  export type CaseDropUpdateWithWhereUniqueWithoutUserInput = {
+    where: CaseDropWhereUniqueInput
+    data: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CaseDropUpdateManyWithWhereWithoutUserInput = {
+    where: CaseDropScalarWhereInput
+    data: XOR<CaseDropUpdateManyMutationInput, CaseDropUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CaseDropScalarWhereInput = {
+    AND?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+    OR?: CaseDropScalarWhereInput[]
+    NOT?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+    id?: StringFilter<"CaseDrop"> | string
+    userId?: StringFilter<"CaseDrop"> | string
+    itemName?: StringFilter<"CaseDrop"> | string
+    rarity?: StringFilter<"CaseDrop"> | string
+    imageUrl?: StringNullableFilter<"CaseDrop"> | string | null
+    claimed?: BoolFilter<"CaseDrop"> | boolean
+    recycled?: BoolFilter<"CaseDrop"> | boolean
+    createdAt?: DateTimeFilter<"CaseDrop"> | Date | string
+  }
+
+  export type UserCreateWithoutCaseDropsInput = {
+    id?: string
+    steamId: string
+    username?: string | null
+    avatar?: string | null
+    balance?: number
+    isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    purchases?: PurchaseCreateNestedManyWithoutUserInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCaseDropsInput = {
+    id?: string
+    steamId: string
+    username?: string | null
+    avatar?: string | null
+    balance?: number
+    isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCaseDropsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCaseDropsInput, UserUncheckedCreateWithoutCaseDropsInput>
+  }
+
+  export type UserUpsertWithoutCaseDropsInput = {
+    update: XOR<UserUpdateWithoutCaseDropsInput, UserUncheckedUpdateWithoutCaseDropsInput>
+    create: XOR<UserCreateWithoutCaseDropsInput, UserUncheckedCreateWithoutCaseDropsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCaseDropsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCaseDropsInput, UserUncheckedUpdateWithoutCaseDropsInput>
+  }
+
+  export type UserUpdateWithoutCaseDropsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    steamId?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    balance?: FloatFieldUpdateOperationsInput | number
+    isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    purchases?: PurchaseUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCaseDropsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    steamId?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    balance?: FloatFieldUpdateOperationsInput | number
+    isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type PurchaseCreateWithoutItemInput = {
     id?: string
     amount: number
@@ -8276,9 +9844,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPurchasesInput = {
@@ -8288,9 +9858,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPurchasesInput = {
@@ -8353,9 +9925,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPurchasesInput = {
@@ -8365,9 +9939,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ItemUpsertWithoutPurchasesInput = {
@@ -8420,9 +9996,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -8432,9 +10010,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
+    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
+    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -8460,9 +10040,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -8472,9 +10054,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
+    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PurchaseCreateManyUserInput = {
@@ -8495,6 +10079,16 @@ export namespace Prisma {
     externalId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type CaseDropCreateManyUserInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
   }
 
   export type PurchaseUpdateWithoutUserInput = {
@@ -8557,6 +10151,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CaseDropUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CaseDropUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CaseDropUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemName?: StringFieldUpdateOperationsInput | string
+    rarity?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    claimed?: BoolFieldUpdateOperationsInput | boolean
+    recycled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PurchaseCreateManyItemInput = {
     id?: string
     userId: string
@@ -8614,6 +10238,10 @@ export namespace Prisma {
      * @deprecated Use UserDefaultArgs instead
      */
     export type UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CaseDropDefaultArgs instead
+     */
+    export type CaseDropArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CaseDropDefaultArgs<ExtArgs>
     /**
      * @deprecated Use ItemDefaultArgs instead
      */

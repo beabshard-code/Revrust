@@ -13,16 +13,30 @@ datasource db {
 }
 
 model User {
+  id               String        @id @default(cuid())
+  steamId          String        @unique
+  username         String?
+  avatar           String?
+  balance          Float         @default(0)
+  isAdmin          Boolean       @default(false)
+  lastCaseOpen     DateTime?     // For daily case cooldown
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  purchases        Purchase[]
+  transactions     Transaction[]
+  caseDrops        CaseDrop[]
+}
+
+model CaseDrop {
   id        String   @id @default(cuid())
-  steamId   String   @unique
-  username  String?
-  avatar    String?
-  balance   Float    @default(0)
-  isAdmin   Boolean  @default(false)
+  userId    String
+  itemName  String
+  rarity    String   // LEGENDARY, MYTHIC, EPIC, RARE, COMMON
+  imageUrl  String?
+  claimed   Boolean  @default(false)
+  recycled  Boolean  @default(false)
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  purchases Purchase[]
-  transactions Transaction[]
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Item {
