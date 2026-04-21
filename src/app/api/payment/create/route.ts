@@ -38,6 +38,7 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
         "X-MerchantId": merchantId!,
         "X-Secret": apiKey!,
+        "User-Agent": "RevenantRust-Shop/1.0" // Add User-Agent in case they block generic fetch
       },
       body: JSON.stringify({
         paymentMethod: method, // 2 for SBP, 13 for Crypto
@@ -52,7 +53,22 @@ export async function POST(req: Request) {
       }),
     });
 
-    const data = await response.json();
+    const contentType = response.headers.get("content-type");
+    let data;
+
+    if (contentType && contentType.includes("application/json")) {
+      data = await response.json();
+    } else {
+      const text = await response.text();
+      console.error("Platega API returned non-JSON response:", {
+        status: response.status,
+        statusText: response.statusText,
+        body: text.substring(0, 500) // Log first 500 chars
+      });
+      return NextResponse.json({ 
+        error: "Платежная система временно недоступна (ошибка " + response.status + "). Попробуйте позже." 
+      }, { status: 502 });
+    }
 
     if (data.redirect) {
       // Update transaction with external ID if provided
