@@ -439,7 +439,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                               ? "scale-105 border-white/40 shadow-[0_0_35px_rgba(255,255,255,0.18)]"
                               : "border-white/10"
                           }`}
-                          style={{ width: `${REEL_CARD_WIDTH}px` }}
+                          style={{ width: `${REEL_CARD_WIDTH}px`, minHeight: "220px" }}
                         >
                           <div
                             className="absolute inset-0 opacity-20 blur-2xl"
@@ -456,11 +456,13 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                             >
                               {rarity.label}
                             </span>
-                            <img
-                              src={item.image}
-                              className="h-24 w-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
-                              alt={item.name}
-                            />
+                            <div className="flex h-28 w-full items-center justify-center">
+                              <img
+                                src={item.image}
+                                className="h-24 w-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+                                alt={item.name}
+                              />
+                            </div>
                             <div className="text-center">
                               <div className="line-clamp-2 min-h-[2.5rem] text-sm font-black text-white">
                                 {item.name}
@@ -743,14 +745,14 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 overflow-y-auto custom-scrollbar p-6 sm:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid auto-rows-fr grid-cols-1 gap-4 overflow-y-auto custom-scrollbar p-6 sm:grid-cols-2 xl:grid-cols-3">
                     {caseDropItems.map((item) => {
                       const rarity = (RARITIES as any)[item.rarity];
 
                       return (
                         <div
                           key={`${item.name}-${item.rarity}`}
-                          className="group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
+                          className="group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
                         >
                           <div
                             className="absolute inset-0 opacity-10 blur-3xl transition-opacity group-hover:opacity-20"
@@ -776,7 +778,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                               </span>
                             </div>
 
-                            <div className="mb-5 flex items-center justify-center rounded-[1.4rem] border border-white/5 bg-black/25 p-4">
+                            <div className="mb-5 flex h-32 items-center justify-center rounded-[1.4rem] border border-white/5 bg-black/25 p-4">
                               <img
                                 src={item.image}
                                 alt={item.name}
