@@ -745,15 +745,16 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                     </div>
                   </div>
 
-                  <div className="grid auto-rows-fr grid-cols-1 gap-4 overflow-y-auto custom-scrollbar p-6 sm:grid-cols-2 xl:grid-cols-3">
-                    {caseDropItems.map((item) => {
-                      const rarity = (RARITIES as any)[item.rarity];
+                  <div className="flex-1 overflow-y-auto custom-scrollbar p-6">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                      {caseDropItems.map((item) => {
+                        const rarity = (RARITIES as any)[item.rarity];
 
-                      return (
-                        <div
-                          key={`${item.name}-${item.rarity}`}
-                          className="group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
-                        >
+                        return (
+                          <div
+                            key={`${item.name}-${item.rarity}`}
+                            className="group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
+                          >
                           <div
                             className="absolute inset-0 opacity-10 blur-3xl transition-opacity group-hover:opacity-20"
                             style={{ backgroundColor: rarity.color }}
@@ -799,6 +800,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   </div>
                 </div>
               </div>
+            </div>
             </motion.div>
           </div>
         )}
