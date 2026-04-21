@@ -43,15 +43,16 @@ model Item {
 }
 
 model Purchase {
-  id        String   @id @default(cuid())
-  userId    String
-  itemId    String
-  amount    Float    // Total cost paid
-  quantity  Int      @default(1) // Number of stacks/items purchased
-  status    String   @default("PENDING") // PENDING, COMPLETED, FAILED
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
-  item      Item     @relation(fields: [itemId], references: [id])
+  id            String   @id @default(cuid())
+  userId        String
+  itemId        String
+  amount        Float // Total cost paid
+  quantity      Int      @default(1) // Number of stacks/items purchased
+  status        String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  customCommand String?  // Specific command for this purchase (variants)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+  item          Item     @relation(fields: [itemId], references: [id])
 }
 
 model Transaction {

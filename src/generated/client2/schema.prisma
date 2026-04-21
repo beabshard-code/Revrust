@@ -3,7 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "."
+  output   = "../src/generated/client2"
 }
 
 datasource db {
@@ -36,7 +36,7 @@ model Item {
   category    String?    @default("Common")
   textStyle   String?    @default("default") // Style of item name text
   amount      Int        @default(1) // Base amount (stack size) per purchase
-  metadata    Json? // Additional data (e.g., variants)
+  metadata    Json? // Additional info (e.g., kit contents)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   purchases   Purchase[]

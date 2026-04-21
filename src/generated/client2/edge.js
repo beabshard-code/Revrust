@@ -191,7 +191,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "e:\\RevenantRust\\Site\\src\\generated\\client2",
+      "value": "E:\\RevenantRust\\Site\\src\\generated\\client2",
       "fromEnvVar": null
     },
     "config": {
@@ -205,14 +205,14 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "e:\\RevenantRust\\Site\\src\\generated\\client2\\schema.prisma",
+    "sourceFilePath": "E:\\RevenantRust\\Site\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null,
     "schemaEnvPath": "../../../.env"
   },
-  "relativePath": "",
+  "relativePath": "../../../prisma",
   "clientVersion": "5.22.0",
   "engineVersion": "605197351a3c8bdd595af2d2a9bc3025bca48ea2",
   "datasourceNames": [
@@ -228,8 +228,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \".\"\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nmodel User {\n  id           String        @id @default(cuid())\n  steamId      String        @unique\n  username     String?\n  avatar       String?\n  balance      Float         @default(0)\n  isAdmin      Boolean       @default(false)\n  createdAt    DateTime      @default(now())\n  updatedAt    DateTime      @updatedAt\n  purchases    Purchase[]\n  transactions Transaction[]\n}\n\nmodel Item {\n  id          String     @id @default(cuid())\n  name        String\n  description String?\n  price       Float\n  image       String?\n  fullImage   Boolean    @default(false)\n  command     String? // RCON command to run on purchase\n  category    String?    @default(\"Common\")\n  textStyle   String?    @default(\"default\") // Style of item name text\n  amount      Int        @default(1) // Base amount (stack size) per purchase\n  metadata    Json? // Additional data (e.g., variants)\n  createdAt   DateTime   @default(now())\n  updatedAt   DateTime   @updatedAt\n  purchases   Purchase[]\n}\n\nmodel Purchase {\n  id            String   @id @default(cuid())\n  userId        String\n  itemId        String\n  amount        Float // Total cost paid\n  quantity      Int      @default(1) // Number of stacks/items purchased\n  status        String   @default(\"PENDING\") // PENDING, COMPLETED, FAILED\n  customCommand String? // Specific command for this purchase (variants)\n  createdAt     DateTime @default(now())\n  user          User     @relation(fields: [userId], references: [id])\n  item          Item     @relation(fields: [itemId], references: [id])\n}\n\nmodel Transaction {\n  id         String   @id @default(cuid())\n  userId     String\n  amount     Float\n  status     String   @default(\"PENDING\") // PENDING, COMPLETED, FAILED\n  method     String? // SBP, CRYPTO\n  externalId String?  @unique\n  createdAt  DateTime @default(now())\n  updatedAt  DateTime @updatedAt\n  user       User     @relation(fields: [userId], references: [id])\n}\n\nmodel ServerConfig {\n  id       String @id @default(\"global\")\n  rconHost String\n  rconPort Int\n  rconPass String\n}\n",
-  "inlineSchemaHash": "3b4e28a3f3f63208a77feb8ed832c2a973e4580c427e06d5dfab5053d779b210",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/client2\"\n}\n\ndatasource db {\n  provider  = \"postgresql\"\n  url       = env(\"DATABASE_URL\")\n  directUrl = env(\"DIRECT_URL\")\n}\n\nmodel User {\n  id           String        @id @default(cuid())\n  steamId      String        @unique\n  username     String?\n  avatar       String?\n  balance      Float         @default(0)\n  isAdmin      Boolean       @default(false)\n  createdAt    DateTime      @default(now())\n  updatedAt    DateTime      @updatedAt\n  purchases    Purchase[]\n  transactions Transaction[]\n}\n\nmodel Item {\n  id          String     @id @default(cuid())\n  name        String\n  description String?\n  price       Float\n  image       String?\n  fullImage   Boolean    @default(false)\n  command     String? // RCON command to run on purchase\n  category    String?    @default(\"Common\")\n  textStyle   String?    @default(\"default\") // Style of item name text\n  amount      Int        @default(1) // Base amount (stack size) per purchase\n  metadata    Json? // Additional info (e.g., kit contents)\n  createdAt   DateTime   @default(now())\n  updatedAt   DateTime   @updatedAt\n  purchases   Purchase[]\n}\n\nmodel Purchase {\n  id            String   @id @default(cuid())\n  userId        String\n  itemId        String\n  amount        Float // Total cost paid\n  quantity      Int      @default(1) // Number of stacks/items purchased\n  status        String   @default(\"PENDING\") // PENDING, COMPLETED, FAILED\n  customCommand String? // Specific command for this purchase (variants)\n  createdAt     DateTime @default(now())\n  user          User     @relation(fields: [userId], references: [id])\n  item          Item     @relation(fields: [itemId], references: [id])\n}\n\nmodel Transaction {\n  id         String   @id @default(cuid())\n  userId     String\n  amount     Float\n  status     String   @default(\"PENDING\") // PENDING, COMPLETED, FAILED\n  method     String? // SBP, CRYPTO\n  externalId String?  @unique\n  createdAt  DateTime @default(now())\n  updatedAt  DateTime @updatedAt\n  user       User     @relation(fields: [userId], references: [id])\n}\n\nmodel ServerConfig {\n  id       String @id @default(\"global\")\n  rconHost String\n  rconPort Int\n  rconPass String\n}\n",
+  "inlineSchemaHash": "dd5c881359b45a24573c2ff3f9590a640993cd738e828803c854e86eb7f4968d",
   "copyEngine": true
 }
 config.dirname = '/'
