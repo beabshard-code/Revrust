@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye, Gift, Coins, Trophy, Sparkles, Clock3, ShieldCheck } from "lucide-react";
 import { purchaseItem } from "./actions";
 import { openDailyCase, handleDropAction } from "./case-actions";
@@ -117,6 +117,19 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
   const [reelItems, setReelItems] = useState<any[]>([]);
   const [reelTranslateX, setReelTranslateX] = useState(0);
   const [dropActionLoading, setDropActionLoading] = useState<"claim" | "recycle" | null>(null);
+
+  // Lock body scroll when any modal is open
+  useEffect(() => {
+    const isAnyModalOpen = selectedItem || showSuccessModal || showKitViewer || showCasePreview || showCaseResult;
+    if (isAnyModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [selectedItem, showSuccessModal, showKitViewer, showCasePreview, showCaseResult]);
 
   const caseDropItems = useMemo(
     () =>
@@ -630,11 +643,11 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-revenant-cyan to-transparent opacity-70" />
 
-              <div className="grid gap-0 lg:grid-cols-[340px_minmax(0,1fr)]">
-                <div className="border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.16)_0%,rgba(5,9,20,1)_75%)] p-6 lg:border-b-0 lg:border-r">
+              <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
+                <div className="w-full lg:w-[340px] border-b lg:border-b-0 lg:border-r border-white/10 bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.16)_0%,rgba(5,9,20,1)_75%)] p-6 overflow-y-auto custom-scrollbar">
                   <button
                     onClick={() => setShowCasePreview(false)}
-                    className="absolute right-4 top-4 rounded-full border border-white/10 bg-black/40 p-2 text-ghost transition-colors hover:text-white"
+                    className="absolute right-4 top-4 z-30 rounded-full border border-white/10 bg-black/40 p-2 text-ghost transition-colors hover:text-white"
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -713,8 +726,8 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   </button>
                 </div>
 
-                <div className="flex min-h-0 flex-col">
-                  <div className="border-b border-white/10 px-6 py-5">
+                <div className="flex flex-1 min-w-0 flex-col bg-surface">
+                  <div className="border-b border-white/10 px-6 py-5 shrink-0">
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <h4 className="text-xl font-black uppercase tracking-[0.18em] text-white">
@@ -730,7 +743,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                     </div>
                   </div>
 
-                  <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-6 sm:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 overflow-y-auto custom-scrollbar p-6 sm:grid-cols-2 xl:grid-cols-3">
                     {caseDropItems.map((item) => {
                       const rarity = (RARITIES as any)[item.rarity];
 
