@@ -3,7 +3,8 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { ShoppingCart, Search, Filter, Loader2, X, PackageOpen, Info, Eye, Gift, Coins, Trophy } from "lucide-react";
 import { purchaseItem } from "./actions";
-import { openDailyCase, handleDropAction, RARITIES } from "./case-actions";
+import { openDailyCase, handleDropAction } from "./case-actions";
+import { RARITIES } from "./constants";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { FadeIn, StaggerContainer } from "@/components/Animations";
