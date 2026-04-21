@@ -6,7 +6,7 @@ import { getAuthOptions } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { rcon } from "@/lib/rcon";
 
-export async function purchaseItem(itemId: string, quantity: number = 1) {
+export async function purchaseItem(itemId: string, quantity: number = 1, variantIndex?: number) {
   const session: any = await getServerSession(getAuthOptions());
 
   if (!session?.user) {
@@ -31,7 +31,20 @@ export async function purchaseItem(itemId: string, quantity: number = 1) {
       return { success: false, error: "Пользователь или товар не найдены" };
     }
 
-    const totalCost = item.price * quantity;
+    let price = item.price;
+    let customCommand = null;
+
+    // Handle variants if provided
+    if (variantIndex !== undefined && item.metadata) {
+      const metadata = item.metadata as any;
+      if (metadata.variants && metadata.variants[variantIndex]) {
+        const variant = metadata.variants[variantIndex];
+        price = variant.price;
+        customCommand = variant.command;
+      }
+    }
+
+    const totalCost = price * quantity;
 
     // 2. Check balance
     if (user.balance < totalCost) {
@@ -53,7 +66,8 @@ export async function purchaseItem(itemId: string, quantity: number = 1) {
           itemId: item.id,
           amount: totalCost,
           quantity: quantity,
-          status: "PENDING" // Now it waits for the user to claim it in-game
+          status: "PENDING",
+          customCommand: customCommand
         }
       });
 
@@ -95,11 +109,14 @@ export async function claimItem(purchaseId: string) {
       return { success: false, error: "Предмет уже выдан или недоступен" };
     }
 
+    // Use customCommand from purchase if it exists, otherwise use item.command
+    const commandToRun = purchase.customCommand || purchase.item.command;
+
     // Run RCON command if exists
-    if (purchase.item.command) {
+    if (commandToRun) {
       try {
         // Split command by semicolon if multiple commands are provided
-        const rawCommands = purchase.item.command.split(";");
+        const rawCommands = commandToRun.split(";");
         
         for (let rawCommand of rawCommands) {
           rawCommand = rawCommand.trim();

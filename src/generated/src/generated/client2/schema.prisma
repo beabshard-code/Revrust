@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client2"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  steamId      String        @unique
+  username     String?
+  avatar       String?
+  balance      Float         @default(0)
+  isAdmin      Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  purchases    Purchase[]
+  transactions Transaction[]
+}
+
+model Item {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  price       Float
+  image       String?
+  fullImage   Boolean    @default(false)
+  command     String? // RCON command to run on purchase
+  category    String?    @default("Common")
+  textStyle   String?    @default("default") // Style of item name text
+  amount      Int        @default(1) // Base amount (stack size) per purchase
+  metadata    Json? // Additional data (e.g., variants)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  purchases   Purchase[]
+}
+
+model Purchase {
+  id            String   @id @default(cuid())
+  userId        String
+  itemId        String
+  amount        Float // Total cost paid
+  quantity      Int      @default(1) // Number of stacks/items purchased
+  status        String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  customCommand String? // Specific command for this purchase (variants)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+  item          Item     @relation(fields: [itemId], references: [id])
+}
+
+model Transaction {
+  id         String   @id @default(cuid())
+  userId     String
+  amount     Float
+  status     String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  method     String? // SBP, CRYPTO
+  externalId String?  @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model ServerConfig {
+  id       String @id @default("global")
+  rconHost String
+  rconPort Int
+  rconPass String
+}

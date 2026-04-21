@@ -14,26 +14,26 @@ const MAGMA_KIT_CONTENTS = {
     { name: "Штурмовая винтовка (ammo.rifle)", amount: 256, image: "https://files.facepunch.com/rust/item/ammo.rifle_512.png" },
     { name: "Чистый чай макс. здоровья", amount: 1, image: "https://files.facepunch.com/rust/item/maxhealthtea.pure_512.png" },
     { name: "Тыква", amount: 20, image: "https://files.facepunch.com/rust/item/pumpkin_512.png" },
-    { name: "Ледоруб", amount: 1, image: "https://rustlabs.com/img/skins/180/933760454.png" },
+    { name: "Ледоруб", amount: 1, image: "https://rustexplore.com/images/icepick.salvaged.webp" },
     { name: "Самодельный топор", amount: 1, image: "https://files.facepunch.com/rust/item/axe.salvaged_512.png" }
   ],
   wearItems: [
-    { name: "Худи", amount: 1, image: "https://rustlabs.com/img/skins/180/2387700898.png" },
-    { name: "Штаны", amount: 1, image: "https://rustlabs.com/img/skins/180/2387704141.png" },
-    { name: "МВК Маска", amount: 1, image: "https://rustlabs.com/img/skins/180/2738065427.png" },
-    { name: "Дорожные перчатки", amount: 1, image: "https://rustlabs.com/img/skins/180/2545323768.png" },
-    { name: "Юбка из знаков", amount: 1, image: "https://rustlabs.com/img/skins/180/2925980057.png" },
-    { name: "МВК Нагрудник", amount: 1, image: "https://rustlabs.com/img/skins/180/2738066370.png" },
-    { name: "Ботинки", amount: 1, image: "https://rustlabs.com/img/skins/180/2075527039.png" },
-    { name: "Рюкзак", amount: 1, image: "https://files.facepunch.com/rust/item/kriegbackpack_512.png" }
+    { name: "Худи", amount: 1, image: "https://rustexplore.com/images/65/hoodie.webp" },
+    { name: "Штаны", amount: 1, image: "https://rustexplore.com/images/65/pants.webp" },
+    { name: "МВК Маска", amount: 1, image: "https://rustexplore.com/images/65/metal.facemask.webp" },
+    { name: "Дорожные перчатки", amount: 1, image: "https://rustexplore.com/images/65/roadsign.gloves.webp" },
+    { name: "Юбка из знаков", amount: 1, image: "https://rustexplore.com/images/65/roadsign.kilt.webp" },
+    { name: "МВК Нагрудник", amount: 1, image: "https://rustexplore.com/images/65/metal.plate.torso.webp" },
+    { name: "Ботинки", amount: 1, image: "https://rustexplore.com/images/65/shoes.boots.webp" },
+    { name: "Рюкзак", amount: 1, image: "https://rustexplore.com/images/65/largebackpack.webp" }
   ],
   beltItems: [
-    { name: "Assault Rifle", amount: 1, image: "https://rustlabs.com/img/skins/180/3653506669.png" },
+    { name: "Assault Rifle", amount: 1, image: "https://rustexplore.com/images/rifle.ak.webp" },
     { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
     { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
     { name: "Большая аптечка", amount: 2, image: "https://files.facepunch.com/rust/item/largemedkit_512.png" },
     { name: "Медицинский шприц", amount: 5, image: "https://files.facepunch.com/rust/item/syringe.medical_512.png" },
-    { name: "Снайперская винтовка L96", amount: 1, image: "https://rustlabs.com/img/skins/180/3294946513.png" }
+    { name: "Снайперская винтовка L96", amount: 1, image: "https://rustexplore.com/images/rifle.l96.webp" }
   ]
 };
 
@@ -48,17 +48,19 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showKitViewer, setShowKitViewer] = useState(false);
+  const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
 
   const handleOpenItem = (item: any) => {
     setSelectedItem(item);
     setQuantity(1);
+    setSelectedVariantIndex(0);
   };
 
-  const handlePurchase = async (itemId: string, qty: number = 1, e?: React.MouseEvent) => {
+  const handlePurchase = async (itemId: string, qty: number = 1, e?: React.MouseEvent, variantIdx?: number) => {
     if (e) e.stopPropagation(); // Prevent opening item details modal
     setPurchasing(itemId);
     try {
-      const result = await purchaseItem(itemId, qty);
+      const result = await purchaseItem(itemId, qty, variantIdx);
       if (result.success) {
         setSelectedItem(null);
         setShowSuccessModal(true);
@@ -76,11 +78,14 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
   // Dynamically generate categories based on items
   const categories = useMemo(() => {
     const cats = Array.from(new Set(initialItems.map(item => item.category).filter(Boolean)));
-    // Sort categories alphabetically, but put "VIP" first
+    // Sort categories: VIP first, then Услуги, then alphabetical
     cats.sort((a, b) => {
-      if (a === "VIP") return -1;
-      if (b === "VIP") return 1;
-      return a.localeCompare(b);
+      const order: Record<string, number> = { "VIP": 1, "Услуги": 2 };
+      const aOrder = order[a as string] || 99;
+      const bOrder = order[b as string] || 99;
+      
+      if (aOrder !== bOrder) return aOrder - bOrder;
+      return (a as string).localeCompare(b as string);
     });
     return ["Все", ...cats];
   }, [initialItems]);
@@ -312,35 +317,64 @@ export default function ShopClient({ initialItems }: { initialItems: any[] }) {
                 )}
                 
                 <div className="bg-background/30 rounded-lg p-4 border border-surfaceBorder mb-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold text-ghost uppercase tracking-wider">Количество</span>
-                    <div className="flex items-center gap-3 bg-background border border-surfaceBorder rounded-md p-1">
-                      <button 
-                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
-                      >-</button>
-                      <span className="w-8 text-center font-black text-white">{quantity}</span>
-                      <button 
-                        onClick={() => setQuantity(Math.min(100, quantity + 1))}
-                        className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
-                      >+</button>
+                  {selectedItem.metadata?.variants ? (
+                    <div className="mb-4">
+                      <span className="text-xs font-bold text-ghost uppercase tracking-wider mb-3 block text-center">Выберите срок</span>
+                      <div className="grid grid-cols-2 gap-2">
+                        {selectedItem.metadata.variants.map((variant: any, idx: number) => (
+                          <button
+                            key={idx}
+                            onClick={() => setSelectedVariantIndex(idx)}
+                            className={`py-2.5 px-3 rounded-lg border font-bold text-xs transition-all uppercase tracking-wider ${
+                              selectedVariantIndex === idx
+                                ? "bg-revenant-cyan/20 border-revenant-cyan text-revenant-cyan shadow-[0_0_15px_rgba(6,182,212,0.3)] scale-105"
+                                : "bg-background/50 border-surfaceBorder text-ghost hover:border-ghost/50 hover:text-white"
+                            }`}
+                          >
+                            {variant.label} — {variant.price}₽
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-xs font-bold text-ghost uppercase tracking-wider">Количество</span>
+                      <div className="flex items-center gap-3 bg-background border border-surfaceBorder rounded-md p-1">
+                        <button 
+                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                          className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
+                        >-</button>
+                        <span className="w-8 text-center font-black text-white">{quantity}</span>
+                        <button 
+                          onClick={() => setQuantity(Math.min(100, quantity + 1))}
+                          className="w-8 h-8 flex items-center justify-center rounded bg-surface border border-surfaceBorder hover:border-revenant-cyan text-white transition-all active:scale-90"
+                        >+</button>
+                      </div>
+                    </div>
+                  )}
                   
                   <div className="flex items-center justify-between pt-4 border-t border-white/5">
                     <div className="flex flex-col">
                       <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">Итого к выдаче</span>
-                      <span className="text-sm font-black text-white">{quantity * (selectedItem.amount || 1)} шт.</span>
+                      <span className="text-sm font-black text-white">
+                        {selectedItem.metadata?.variants 
+                          ? selectedItem.metadata.variants[selectedVariantIndex].label 
+                          : `${quantity * (selectedItem.amount || 1)} шт.`}
+                      </span>
                     </div>
                     <div className="flex flex-col items-end">
                       <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">К оплате</span>
-                      <span className="text-2xl font-black text-revenant-cyan">{selectedItem.price * quantity} ₽</span>
+                      <span className="text-2xl font-black text-revenant-cyan">
+                        {(selectedItem.metadata?.variants 
+                          ? selectedItem.metadata.variants[selectedVariantIndex].price 
+                          : selectedItem.price * quantity)} ₽
+                      </span>
                     </div>
                   </div>
                 </div>
                 
                 <button 
-                  onClick={() => handlePurchase(selectedItem.id, quantity)}
+                  onClick={() => handlePurchase(selectedItem.id, quantity, undefined, selectedItem.metadata?.variants ? selectedVariantIndex : undefined)}
                   disabled={!!purchasing}
                   className="w-full py-4 bg-revenant-cyan text-revenant-dark font-black uppercase tracking-[0.2em] rounded-xl hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-3"
                 >

@@ -2362,6 +2362,7 @@ export namespace Prisma {
     category: number
     textStyle: number
     amount: number
+    metadata: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2419,6 +2420,7 @@ export namespace Prisma {
     category?: true
     textStyle?: true
     amount?: true
+    metadata?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2521,6 +2523,7 @@ export namespace Prisma {
     category: string | null
     textStyle: string | null
     amount: number
+    metadata: JsonValue | null
     createdAt: Date
     updatedAt: Date
     _count: ItemCountAggregateOutputType | null
@@ -2555,6 +2558,7 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
+    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     purchases?: boolean | Item$purchasesArgs<ExtArgs>
@@ -2572,6 +2576,7 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
+    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["item"]>
@@ -2587,6 +2592,7 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
+    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -2613,6 +2619,7 @@ export namespace Prisma {
       category: string | null
       textStyle: string | null
       amount: number
+      metadata: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["item"]>
@@ -3019,6 +3026,7 @@ export namespace Prisma {
     readonly category: FieldRef<"Item", 'String'>
     readonly textStyle: FieldRef<"Item", 'String'>
     readonly amount: FieldRef<"Item", 'Int'>
+    readonly metadata: FieldRef<"Item", 'Json'>
     readonly createdAt: FieldRef<"Item", 'DateTime'>
     readonly updatedAt: FieldRef<"Item", 'DateTime'>
   }
@@ -3398,6 +3406,7 @@ export namespace Prisma {
     amount: number | null
     quantity: number | null
     status: string | null
+    customCommand: string | null
     createdAt: Date | null
   }
 
@@ -3408,6 +3417,7 @@ export namespace Prisma {
     amount: number | null
     quantity: number | null
     status: string | null
+    customCommand: string | null
     createdAt: Date | null
   }
 
@@ -3418,6 +3428,7 @@ export namespace Prisma {
     amount: number
     quantity: number
     status: number
+    customCommand: number
     createdAt: number
     _all: number
   }
@@ -3440,6 +3451,7 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
+    customCommand?: true
     createdAt?: true
   }
 
@@ -3450,6 +3462,7 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
+    customCommand?: true
     createdAt?: true
   }
 
@@ -3460,6 +3473,7 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
+    customCommand?: true
     createdAt?: true
     _all?: true
   }
@@ -3557,6 +3571,7 @@ export namespace Prisma {
     amount: number
     quantity: number
     status: string
+    customCommand: string | null
     createdAt: Date
     _count: PurchaseCountAggregateOutputType | null
     _avg: PurchaseAvgAggregateOutputType | null
@@ -3586,6 +3601,7 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
+    customCommand?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     item?: boolean | ItemDefaultArgs<ExtArgs>
@@ -3598,6 +3614,7 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
+    customCommand?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     item?: boolean | ItemDefaultArgs<ExtArgs>
@@ -3610,6 +3627,7 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
+    customCommand?: boolean
     createdAt?: boolean
   }
 
@@ -3635,6 +3653,7 @@ export namespace Prisma {
       amount: number
       quantity: number
       status: string
+      customCommand: string | null
       createdAt: Date
     }, ExtArgs["result"]["purchase"]>
     composites: {}
@@ -4037,6 +4056,7 @@ export namespace Prisma {
     readonly amount: FieldRef<"Purchase", 'Float'>
     readonly quantity: FieldRef<"Purchase", 'Int'>
     readonly status: FieldRef<"Purchase", 'String'>
+    readonly customCommand: FieldRef<"Purchase", 'String'>
     readonly createdAt: FieldRef<"Purchase", 'DateTime'>
   }
     
@@ -6312,6 +6332,7 @@ export namespace Prisma {
     category: 'category',
     textStyle: 'textStyle',
     amount: 'amount',
+    metadata: 'metadata',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -6326,6 +6347,7 @@ export namespace Prisma {
     amount: 'amount',
     quantity: 'quantity',
     status: 'status',
+    customCommand: 'customCommand',
     createdAt: 'createdAt'
   };
 
@@ -6364,6 +6386,14 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
@@ -6378,6 +6408,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -6445,6 +6484,13 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
   /**
    * Deep Input Types
@@ -6540,6 +6586,7 @@ export namespace Prisma {
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
     amount?: IntFilter<"Item"> | number
+    metadata?: JsonNullableFilter<"Item">
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
     purchases?: PurchaseListRelationFilter
@@ -6556,6 +6603,7 @@ export namespace Prisma {
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
     amount?: SortOrder
+    metadata?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     purchases?: PurchaseOrderByRelationAggregateInput
@@ -6575,6 +6623,7 @@ export namespace Prisma {
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
     amount?: IntFilter<"Item"> | number
+    metadata?: JsonNullableFilter<"Item">
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
     purchases?: PurchaseListRelationFilter
@@ -6591,6 +6640,7 @@ export namespace Prisma {
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
     amount?: SortOrder
+    metadata?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ItemCountOrderByAggregateInput
@@ -6614,6 +6664,7 @@ export namespace Prisma {
     category?: StringNullableWithAggregatesFilter<"Item"> | string | null
     textStyle?: StringNullableWithAggregatesFilter<"Item"> | string | null
     amount?: IntWithAggregatesFilter<"Item"> | number
+    metadata?: JsonNullableWithAggregatesFilter<"Item">
     createdAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
   }
@@ -6628,6 +6679,7 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     item?: XOR<ItemRelationFilter, ItemWhereInput>
@@ -6640,6 +6692,7 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    customCommand?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
     item?: ItemOrderByWithRelationInput
@@ -6655,6 +6708,7 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
     item?: XOR<ItemRelationFilter, ItemWhereInput>
@@ -6667,6 +6721,7 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    customCommand?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: PurchaseCountOrderByAggregateInput
     _avg?: PurchaseAvgOrderByAggregateInput
@@ -6685,6 +6740,7 @@ export namespace Prisma {
     amount?: FloatWithAggregatesFilter<"Purchase"> | number
     quantity?: IntWithAggregatesFilter<"Purchase"> | number
     status?: StringWithAggregatesFilter<"Purchase"> | string
+    customCommand?: StringNullableWithAggregatesFilter<"Purchase"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Purchase"> | Date | string
   }
 
@@ -6905,6 +6961,7 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseCreateNestedManyWithoutItemInput
@@ -6921,6 +6978,7 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     purchases?: PurchaseUncheckedCreateNestedManyWithoutItemInput
@@ -6937,6 +6995,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUpdateManyWithoutItemNestedInput
@@ -6953,6 +7012,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     purchases?: PurchaseUncheckedUpdateManyWithoutItemNestedInput
@@ -6969,6 +7029,7 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -6984,6 +7045,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6999,6 +7061,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7008,6 +7071,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutPurchasesInput
     item: ItemCreateNestedOneWithoutPurchasesInput
@@ -7020,6 +7084,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -7028,6 +7093,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
     item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
@@ -7040,6 +7106,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7050,6 +7117,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -7058,6 +7126,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7068,6 +7137,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7403,6 +7473,28 @@ export namespace Prisma {
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntFilter<$PrismaModel> | number
   }
+  export type JsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type ItemCountOrderByAggregateInput = {
     id?: SortOrder
@@ -7415,6 +7507,7 @@ export namespace Prisma {
     category?: SortOrder
     textStyle?: SortOrder
     amount?: SortOrder
+    metadata?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7474,6 +7567,31 @@ export namespace Prisma {
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
 
   export type UserRelationFilter = {
     is?: UserWhereInput
@@ -7492,6 +7610,7 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    customCommand?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -7507,6 +7626,7 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    customCommand?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -7517,6 +7637,7 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
+    customCommand?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -7959,12 +8080,35 @@ export namespace Prisma {
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type PurchaseCreateWithoutUserInput = {
     id?: string
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
     item: ItemCreateNestedOneWithoutPurchasesInput
   }
@@ -7975,6 +8119,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -8044,6 +8189,7 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
   }
 
@@ -8082,6 +8228,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutPurchasesInput
   }
@@ -8092,6 +8239,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -8161,6 +8309,7 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -8176,6 +8325,7 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -8242,6 +8392,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -8257,6 +8408,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -8331,6 +8483,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -8349,6 +8502,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
   }
@@ -8359,6 +8513,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8368,6 +8523,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8407,6 +8563,7 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
+    customCommand?: string | null
     createdAt?: Date | string
   }
 
@@ -8415,6 +8572,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
   }
@@ -8425,6 +8583,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8434,6 +8593,7 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

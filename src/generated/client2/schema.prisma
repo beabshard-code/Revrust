@@ -3,7 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/client2"
+  output   = "."
 }
 
 datasource db {
@@ -36,21 +36,23 @@ model Item {
   category    String?    @default("Common")
   textStyle   String?    @default("default") // Style of item name text
   amount      Int        @default(1) // Base amount (stack size) per purchase
+  metadata    Json? // Additional data (e.g., variants)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   purchases   Purchase[]
 }
 
 model Purchase {
-  id        String   @id @default(cuid())
-  userId    String
-  itemId    String
-  amount    Float // Total cost paid
-  quantity  Int      @default(1) // Number of stacks/items purchased
-  status    String   @default("PENDING") // PENDING, COMPLETED, FAILED
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
-  item      Item     @relation(fields: [itemId], references: [id])
+  id            String   @id @default(cuid())
+  userId        String
+  itemId        String
+  amount        Float // Total cost paid
+  quantity      Int      @default(1) // Number of stacks/items purchased
+  status        String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  customCommand String? // Specific command for this purchase (variants)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+  item          Item     @relation(fields: [itemId], references: [id])
 }
 
 model Transaction {

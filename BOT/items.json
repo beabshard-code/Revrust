@@ -2,7 +2,7 @@
     {
         "id": "cmnq2r2ar0000tkdl7j7d9dcc",
         "name": "MAGMA KIT",
-        "description": "После покупки, вы получаете кит на 7 дней. \r\n\r\nПримечание: Если кит был куплен или активирован сразу после вайпа, нужно будет дождаться 8 часов, пока спадёт вайпблок. ",
+        "description": "Преимущества кита MAGMA:\n• Доступ к уникальному набору предметов (оружие, броня, медикаменты, ресурсы)\n• Доступ к меню скинов на предметы (/skin)\n• Доступ к скинам на постройки (/bskin)\n• Выдается на 7 дней!\n\nПримечание: Если кит был куплен или активирован сразу после вайпа, нужно будет дождаться 8 часов, пока спадёт вайпблок.",
         "price": 550.0,
         "image": "https://s.fotora.ru/9fc3c4e35590d30d.png",
         "fullImage": 1,
@@ -12,6 +12,49 @@
         "amount": 1,
         "createdAt": "2026-04-08T16:19:06.340000Z",
         "updatedAt": "2026-04-08T22:21:18.857000Z"
+    },
+    {
+        "id": "building_skin_unified",
+        "name": "Building Skin",
+        "description": "Нету денег на DLC? А скины на постройки хочется? Ты знаешь что делать.\n\nИспользуй команду - /bskin",
+        "price": 200.0,
+        "image": "https://i.ibb.co/1Gj4ytYX/deleteus-image-12.png",
+        "fullImage": 1,
+        "command": null,
+        "category": "Услуги",
+        "textStyle": "diamond",
+        "amount": 1,
+        "metadata": {
+            "variants": [
+                { "label": "7 дней", "price": 200, "command": "grantperm {{steamid}} buildingskins.use 7d" },
+                { "label": "14 дней", "price": 300, "command": "grantperm {{steamid}} buildingskins.use 14d" },
+                { "label": "30 дней", "price": 450, "command": "grantperm {{steamid}} buildingskins.use 30d" },
+                { "label": "Навсегда", "price": 800, "command": "grantperm {{steamid}} buildingskins.use" }
+            ]
+        },
+        "createdAt": "2026-04-21T00:00:00Z",
+        "updatedAt": "2026-04-21T00:00:00Z"
+    },
+    {
+        "id": "skin_unified",
+        "name": "Skin",
+        "description": "Кастомные и принятые скины на предметы на вкус и цвет!\n\nИспользуй команду - /skin",
+        "price": 150.0,
+        "image": "https://i.ibb.co/zVN1p4vS/deleteus-image-13.png",
+        "fullImage": 1,
+        "command": null,
+        "category": "Услуги",
+        "textStyle": "gold",
+        "amount": 1,
+        "metadata": {
+            "variants": [
+                { "label": "7 дней", "price": 150, "command": "grantperm {{steamid}} xskinmenu.use 7d" },
+                { "label": "14 дней", "price": 250, "command": "grantperm {{steamid}} xskinmenu.use 14d" },
+                { "label": "30 дней", "price": 350, "command": "grantperm {{steamid}} xskinmenu.use 30d" }
+            ]
+        },
+        "createdAt": "2026-04-21T00:00:00Z",
+        "updatedAt": "2026-04-21T00:00:00Z"
     },
     {
         "id": "cmnqfys0400001376sri6x6o0",
