@@ -329,7 +329,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                 <div className="px-4 py-2 rounded-xl border border-white/10 bg-background/50 text-xs font-bold text-ghost-light">
                   <span className="inline-flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-revenant-cyan" />
-                    21 предмет с разной редкостью
+                    39+ предметов с разной редкостью
                   </span>
                 </div>
               </div>
