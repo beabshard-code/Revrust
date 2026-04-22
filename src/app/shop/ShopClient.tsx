@@ -471,12 +471,12 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                             className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border transition-all duration-700 ${
                               item.isWinner
                                 ? "border-white/40 scale-110 z-10 shadow-[0_0_80px_rgba(255,255,255,0.1)]"
-                                : "border-white/5 opacity-25 grayscale-[0.8] scale-90"
+                                : "border-white/10 opacity-60 grayscale-[0.3] scale-95"
                             } ${isEmpty ? "bg-black" : "bg-[#111827]"}`}
                           >
                             {/* Rarity Glow - Driven by rarity color */}
                             <div
-                              className={`absolute inset-0 opacity-40 blur-[50px] rounded-2xl transition-opacity duration-1000 ${item.isWinner ? 'opacity-80' : 'opacity-20'}`}
+                              className={`absolute inset-0 opacity-40 blur-[50px] rounded-2xl transition-opacity duration-1000 ${item.isWinner ? 'opacity-80' : 'opacity-35'}`}
                               style={{ backgroundColor: rarity.color }}
                             />
                             
@@ -509,10 +509,10 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                                 ) : (
                                   <img
                                     src={item.image}
-                                    className={`max-h-[130px] max-w-full object-contain transition-all duration-700 ${
+                                    className={`max-h-[130px] max-w-full object-contain transition-all duration-700 contrast-125 ${
                                       item.isWinner 
-                                        ? "drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] scale-110 contrast-125" 
-                                        : "drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
+                                        ? "drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] scale-110" 
+                                        : "drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)] opacity-90"
                                     }`}
                                     alt={item.name}
                                   />
