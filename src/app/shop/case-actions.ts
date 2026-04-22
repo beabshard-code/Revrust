@@ -42,7 +42,19 @@ export async function openDailyCase() {
     }
 
     const itemsInRarity = CASE_ITEMS.filter(i => i.rarity === selectedRarity);
-    const selectedItem = itemsInRarity[Math.floor(Math.random() * itemsInRarity.length)];
+    
+    // Get user's last drop to prevent identical consecutive drops if possible
+    const lastDrop = await prisma.caseDrop.findFirst({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    });
+
+    let selectedItem = itemsInRarity[Math.floor(Math.random() * itemsInRarity.length)];
+    
+    // If we have more than one item in this rarity, try to pick a different one than last time
+    if (itemsInRarity.length > 1 && lastDrop && selectedItem.name === lastDrop.itemName) {
+      selectedItem = itemsInRarity.filter(i => i.name !== lastDrop.itemName)[Math.floor(Math.random() * (itemsInRarity.length - 1))];
+    }
 
     // Create drop record and update cooldown
     const drop = await prisma.$transaction(async (tx) => {

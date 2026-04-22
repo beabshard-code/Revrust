@@ -39,9 +39,9 @@ const MAGMA_KIT_CONTENTS = {
   ]
 };
 
-const REEL_CARD_WIDTH = 180;
+const REEL_CARD_WIDTH = 200;
 const REEL_CARD_GAP = 16;
-const REEL_SPIN_DURATION_MS = 6800;
+const REEL_SPIN_DURATION_MS = 7500;
 const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "COMMON", "EMPTY"];
 
 const shuffleItems = <T,>(items: T[]) => {
@@ -169,8 +169,10 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
         const cardFullWidth = REEL_CARD_WIDTH + REEL_CARD_GAP;
         const viewportWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
         
-        // Calculate exact center position
-        const nextTranslateX = (winnerIndex * cardFullWidth) - (viewportWidth / 2) + (REEL_CARD_WIDTH / 2);
+        // Calculate exact center position with a small random offset for realism
+        // We want to land within the card (200px), avoiding the very edges
+        const randomOffset = Math.floor(Math.random() * (REEL_CARD_WIDTH - 40)) - (REEL_CARD_WIDTH / 2 - 20);
+        const nextTranslateX = (winnerIndex * cardFullWidth) - (viewportWidth / 2) + (REEL_CARD_WIDTH / 2) + randomOffset;
 
         setWinningItem(result.item);
         setCaseDrop(result.drop);
@@ -457,15 +459,15 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                         return (
                           <div
                             key={item.reelId}
-                            className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border bg-surface/90 flex flex-col items-center justify-between p-6 transition-all duration-500 ${
+                            className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border bg-[#1e293b]/90 flex flex-col items-center justify-between p-6 transition-all duration-500 ${
                               item.isWinner
-                                ? "border-white/40 scale-110 shadow-[0_0_50px_rgba(255,255,255,0.15)] z-10"
+                                ? "border-white/40 scale-110 shadow-[0_0_60px_rgba(255,255,255,0.2)] z-10"
                                 : "border-white/5 opacity-40 grayscale-[0.5] scale-90"
                             }`}
                           >
                             {/* Rarity Glow */}
                             <div
-                              className="absolute inset-0 opacity-20 blur-[40px] rounded-2xl"
+                              className="absolute inset-0 opacity-30 blur-[40px] rounded-2xl"
                               style={{ backgroundColor: rarity.color }}
                             />
                             
@@ -514,14 +516,8 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                     className="flex flex-col items-center gap-3"
                   >
                     <div className="text-revenant-cyan font-black uppercase tracking-[0.4em] text-sm animate-pulse">
-                      Удача определяется...
+                      Определяем вашу награду...
                     </div>
-                    {winningItem && (
-                      <div className="px-6 py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md">
-                        <span className="text-ghost text-xs uppercase tracking-widest mr-2">Предварительно:</span>
-                        <span className="text-white font-black uppercase tracking-wider">{winningItem.name}</span>
-                      </div>
-                    )}
                   </motion.div>
                 </div>
               </motion.div>
@@ -581,16 +577,16 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
               <FadeIn key={item.id} direction="up" distance={10}>
                 <div 
                   onClick={() => handleOpenItem(item)}
-                  className="bg-surface border border-surfaceBorder rounded-xl overflow-hidden group hover:border-revenant-cyan/50 transition-all flex flex-col hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] cursor-pointer h-full"
+                  className="bg-[#0f172a] border border-white/10 rounded-xl overflow-hidden group hover:border-revenant-cyan/50 transition-all flex flex-col hover:shadow-[0_10px_40px_rgba(6,182,212,0.15)] cursor-pointer h-full relative"
                 >
-                  <div className="relative h-48 bg-background flex items-center justify-center overflow-hidden">
+                  <div className="relative h-48 bg-[#050914] flex items-center justify-center overflow-hidden">
                     {/* Radial gradient background for item */}
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,41,59,0.8)_0%,rgba(5,9,20,1)_100%)] group-hover:bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.15)_0%,rgba(5,9,20,1)_100%)] transition-colors duration-500" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,41,59,0.9)_0%,rgba(5,9,20,1)_100%)] group-hover:bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.2)_0%,rgba(5,9,20,1)_100%)] transition-colors duration-500" />
                     
                     {/* Blurred background if fullImage is true to fill the sides elegantly */}
                     {item.fullImage && (
                       <div 
-                        className="absolute inset-0 opacity-30 blur-md scale-110 group-hover:opacity-50 transition-opacity duration-500"
+                        className="absolute inset-0 opacity-40 blur-md scale-110 group-hover:opacity-60 transition-opacity duration-500"
                         style={{
                           backgroundImage: `url(${item.image || "https://files.facepunch.com/rust/item/box.wooden.large_512.png"})`,
                           backgroundSize: 'cover',
@@ -605,38 +601,38 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                       className={
                         "relative z-10 transition-all duration-500 " + 
                         (item.fullImage 
-                          ? "w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" 
-                          : "w-4/5 h-4/5 object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)] group-hover:scale-110 group-hover:rotate-2")
+                          ? "w-full h-full object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]" 
+                          : "w-4/5 h-4/5 object-contain drop-shadow-[0_15px_20px_rgba(0,0,0,0.7)] group-hover:scale-110 group-hover:rotate-2")
                       } 
                     />
                     
                     <div className="absolute top-3 left-3 z-20 flex flex-col gap-2">
-                      <span className="px-2.5 py-1 bg-surface/80 backdrop-blur-sm border border-surfaceBorder rounded text-[10px] font-bold text-revenant-cyan uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                      <span className="px-2.5 py-1 bg-[#1e293b]/90 backdrop-blur-sm border border-white/10 rounded text-[10px] font-bold text-revenant-cyan uppercase tracking-widest shadow-lg">
                         {item.category || "Без категории"}
                       </span>
                       {item.amount > 1 && (
-                        <span className="px-2.5 py-1 bg-revenant-highlight/20 backdrop-blur-sm border border-revenant-highlight/30 rounded text-[10px] font-black text-white uppercase tracking-widest shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                        <span className="px-2.5 py-1 bg-revenant-highlight/30 backdrop-blur-sm border border-revenant-highlight/40 rounded text-[10px] font-black text-white uppercase tracking-widest shadow-lg">
                           x{item.amount}
                         </span>
                       )}
                     </div>
                   </div>
                   
-                  <div className="p-5 flex-grow flex flex-col relative z-20 bg-surface">
-                    <h3 className={`text-lg font-black mb-2 line-clamp-1 group-hover:scale-105 origin-left transition-all duration-300 text-style-${item.textStyle || 'default'}`}>{item.name}</h3>
-                    <p className="text-ghost text-xs mb-6 flex-grow line-clamp-3 leading-relaxed">
+                  <div className="p-5 flex-grow flex flex-col relative z-20 bg-[#0f172a]">
+                    <h3 className={`text-lg font-black mb-2 line-clamp-1 group-hover:scale-105 origin-left transition-all duration-300 text-style-${item.textStyle || 'default'} text-white`}>{item.name}</h3>
+                    <p className="text-slate-400 text-xs mb-6 flex-grow line-clamp-3 leading-relaxed">
                       {item.description}
                     </p>
                     
-                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-surfaceBorder">
+                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
                       <div className="flex flex-col">
-                        <span className="text-[10px] text-ghost uppercase font-bold tracking-widest">Цена</span>
+                        <span className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Цена</span>
                         <span className="text-xl font-black text-white">{item.price} <span className="text-revenant-cyan text-sm">₽</span></span>
                       </div>
                       <button 
                         onClick={(e) => handlePurchase(item.id, 1, e)}
                         disabled={!!purchasing}
-                        className="flex items-center gap-2 px-4 py-2 bg-revenant-cyan/10 text-revenant-cyan border border-revenant-cyan/20 rounded-md hover:bg-revenant-cyan hover:text-revenant-dark transition-all font-bold text-sm uppercase tracking-wider group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50"
+                        className="flex items-center gap-2 px-4 py-2 bg-revenant-cyan/20 text-revenant-cyan border border-revenant-cyan/30 rounded-md hover:bg-revenant-cyan hover:text-revenant-dark transition-all font-bold text-sm uppercase tracking-wider group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:scale-105 active:scale-95 disabled:opacity-50"
                       >
                         {purchasing === item.id ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -793,10 +789,10 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                         return (
                           <div
                             key={`${item.name}-${item.rarity}`}
-                            className="group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-background/60 p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30"
+                            className="group relative min-h-[260px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0f172a] p-5 transition-all hover:-translate-y-1 hover:border-revenant-cyan/30 hover:shadow-[0_10px_30px_rgba(6,182,212,0.1)]"
                           >
                           <div
-                            className="absolute inset-0 opacity-10 blur-3xl transition-opacity group-hover:opacity-20"
+                            className="absolute inset-0 opacity-20 blur-3xl transition-opacity group-hover:opacity-30"
                             style={{ backgroundColor: rarity.color }}
                           />
                           <div
@@ -1154,23 +1150,23 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   Рулетка остановилась на предмете ниже. Можешь сразу забрать его в инвентарь или переработать в баланс сайта.
                 </p>
                 
-                <div className="relative mx-auto mb-8 w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/10 bg-black/20 p-6">
-                  <div className="absolute inset-0 opacity-25 blur-3xl" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+                <div className="relative mx-auto mb-8 w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/20 bg-[#0f172a] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                  <div className="absolute inset-0 opacity-40 blur-3xl" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
                   <div className="relative z-10 flex flex-col items-center">
                     <div className="relative mb-6 h-48 w-48">
-                      <div className="absolute inset-0 rounded-full blur-3xl opacity-30" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
-                      <img src={winningItem.image} alt={winningItem.name} className="relative z-10 h-full w-full object-contain drop-shadow-2xl scale-110" />
+                      <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
+                      <img src={winningItem.image} alt={winningItem.name} className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] scale-110" />
                     </div>
-                    <h4 className="text-2xl font-black text-white">{winningItem.name}</h4>
+                    <h4 className="text-2xl font-black text-white drop-shadow-sm">{winningItem.name}</h4>
                     <div className="mt-4 grid w-full grid-cols-2 gap-3">
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left">
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-ghost">Редкость</div>
+                      <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
+                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Редкость</div>
                         <div className="mt-2 text-sm font-black" style={{ color: (RARITIES as any)[winningItem.rarity].color }}>
                           {(RARITIES as any)[winningItem.rarity].label}
                         </div>
                       </div>
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left">
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-ghost">Переработка</div>
+                      <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
+                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Переработка</div>
                         <div className="mt-2 text-sm font-black text-white">+{winningItem.recycleValue} ₽</div>
                       </div>
                     </div>

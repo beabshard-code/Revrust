@@ -1,10 +1,10 @@
 export const RARITIES = {
   LEGENDARY: { label: "Легендарный", color: "#EAB308", weight: 1 }, // 0.5%
-  MYTHIC: { label: "Мифический", color: "#EF4444", weight: 2 },    // 1.0%
-  EPIC: { label: "Эпический", color: "#A855F7", weight: 5 },       // 2.5%
-  RARE: { label: "Редкий", color: "#22C55E", weight: 15 },         // 7.5%
-  COMMON: { label: "Обычный", color: "#3B82F6", weight: 50 },      // 25%
-  EMPTY: { label: "Пусто", color: "#4B5563", weight: 127 },        // 63.5% (Total 200)
+  MYTHIC: { label: "Мифический", color: "#EF4444", weight: 3 },    // 1.5%
+  EPIC: { label: "Эпический", color: "#A855F7", weight: 7 },       // 3.5%
+  RARE: { label: "Редкий", color: "#22C55E", weight: 20 },         // 10.0%
+  COMMON: { label: "Обычный", color: "#3B82F6", weight: 69 },      // 34.5%
+  EMPTY: { label: "Пусто", color: "#4B5563", weight: 100 },        // 50.0% (Total 200)
 };
 
 export const CASE_ITEMS = [
