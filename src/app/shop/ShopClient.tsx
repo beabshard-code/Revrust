@@ -42,7 +42,7 @@ const MAGMA_KIT_CONTENTS = {
 const REEL_CARD_WIDTH = 200;
 const REEL_CARD_GAP = 16;
 const REEL_SPIN_DURATION_MS = 7500;
-const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "COMMON", "EMPTY"];
+const RARITY_ORDER = ["LEGENDARY", "MYTHIC", "EPIC", "RARE", "UNCOMMON", "COMMON", "EMPTY"];
 
 const shuffleItems = <T,>(items: T[]) => {
   const cloned = [...items];
@@ -846,8 +846,8 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                               </span>
                               <span className="text-right text-[10px] font-bold uppercase tracking-[0.18em] text-ghost">
                                 {formatChance(
-                                  rarityChances.find((entry) => entry.key === item.rarity)!.chance /
-                                    rarityChances.find((entry) => entry.key === item.rarity)!.itemCount
+                                  (rarityChances.find((entry) => entry.key === item.rarity)?.chance || 0) /
+                                    (rarityChances.find((entry) => entry.key === item.rarity)?.itemCount || 1)
                                 )} на предмет
                               </span>
                             </div>
