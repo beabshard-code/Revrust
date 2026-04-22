@@ -164,12 +164,13 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
       if (result.success) {
         const preparedReel = buildCaseReel(result.item);
         const winnerIndex = preparedReel.findIndex((item) => item.isWinner);
-        const viewportWidth =
-          typeof window !== "undefined" ? Math.min(window.innerWidth - 48, 1100) : 960;
-        const nextTranslateX = Math.max(
-          0,
-          winnerIndex * (REEL_CARD_WIDTH + REEL_CARD_GAP) - viewportWidth / 2 + REEL_CARD_WIDTH / 2
-        );
+        
+        // Use fixed card width for calculation
+        const cardFullWidth = REEL_CARD_WIDTH + REEL_CARD_GAP;
+        const viewportWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
+        
+        // Calculate exact center position
+        const nextTranslateX = (winnerIndex * cardFullWidth) - (viewportWidth / 2) + (REEL_CARD_WIDTH / 2);
 
         setWinningItem(result.item);
         setCaseDrop(result.drop);
@@ -399,90 +400,129 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 z-50 bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.12)_0%,rgba(0,0,0,0.96)_55%)] flex flex-col items-center justify-center p-4 md:p-8 overflow-hidden"
+                className="fixed inset-0 z-[100] bg-[#050914] flex flex-col items-center justify-center overflow-hidden"
               >
-                <div className="mb-6 text-center">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-revenant-cyan/20 bg-revenant-cyan/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.35em] text-revenant-cyan">
+                {/* Clean background with subtle glow */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.08)_0%,transparent 70%)]" />
+                
+                {/* Header Section - Isolated from the reel */}
+                <div className="relative z-10 mb-12 text-center px-4">
+                  <motion.div 
+                    initial={{ y: -20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="inline-flex items-center gap-2 rounded-full border border-revenant-cyan/20 bg-revenant-cyan/10 px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.4em] text-revenant-cyan mb-6"
+                  >
                     <Sparkles className="h-4 w-4" />
-                    Открытие кейса
-                  </div>
-                  <h3 className="mt-4 text-2xl md:text-4xl font-black uppercase tracking-tight text-white">
+                    Система открытия
+                  </motion.div>
+                  <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-4 italic">
                     Лента замедляется до дропа
                   </h3>
-                  <p className="mt-2 text-sm text-ghost-light">
+                  <p className="text-ghost-light text-base max-w-2xl mx-auto opacity-80">
                     Сначала быстро, затем плавное торможение прямо на выигранном предмете.
                   </p>
                 </div>
 
-                <div className="relative w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/60 px-3 py-12 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-                  <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-[2px] -translate-x-1/2 bg-revenant-cyan shadow-[0_0_25px_rgba(6,182,212,0.9)]" />
-                  <div className="pointer-events-none absolute left-1/2 top-4 z-40 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/90 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-                    ПРИЗ
+                {/* Main Reel Container - Guaranteed Height and Professional Look */}
+                <div className="relative w-full h-[400px] flex items-center justify-center">
+                  {/* Backdrop for the reel to separate from page background */}
+                  <div className="absolute inset-x-0 h-[320px] bg-black/40 border-y border-white/5 backdrop-blur-sm" />
+                  
+                  {/* Central Indicator (Target) */}
+                  <div className="absolute inset-y-0 left-1/2 z-40 w-[4px] -translate-x-1/2 flex flex-col items-center">
+                    <div className="h-full w-full bg-revenant-cyan shadow-[0_0_30px_rgba(6,182,212,1)]" />
+                    <div className="absolute top-0 -translate-y-full mb-2 bg-revenant-cyan text-revenant-dark px-4 py-1.5 rounded-t-lg font-black text-[12px] tracking-[0.2em] uppercase">
+                      ПРИЗ
+                    </div>
+                    <div className="absolute bottom-0 translate-y-full mt-2 bg-revenant-cyan text-revenant-dark px-4 py-1.5 rounded-b-lg font-black text-[12px] tracking-[0.2em] uppercase">
+                      ВЫПАДЕТ
+                    </div>
                   </div>
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-48 bg-gradient-to-r from-black via-black/80 to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-48 bg-gradient-to-l from-black via-black/80 to-transparent" />
 
-                  <motion.div 
-                    initial={{ x: 0 }}
-                    animate={{ x: -reelTranslateX }}
-                    transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.08, 0.95, 0.2, 1] }}
-                    className="flex items-center gap-4 px-8 min-h-[280px]"
-                  >
-                    {reelItems.map((item) => {
-                      const rarity = (RARITIES as any)[item.rarity];
+                  {/* Gradient Masks for smooth fading */}
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[25%] bg-gradient-to-r from-[#050914] via-[#050914]/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-30 w-[25%] bg-gradient-to-l from-[#050914] via-[#050914]/80 to-transparent" />
 
-                      return (
-                        <div
-                          key={item.reelId}
-                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-surface/95 p-4 flex flex-col transition-all duration-300 ${
-                            item.isWinner
-                              ? "scale-[1.05] border-white/60 shadow-[0_0_45px_rgba(255,255,255,0.25)] z-10"
-                              : "border-white/10 opacity-60 scale-95"
-                          }`}
-                          style={{ width: `${REEL_CARD_WIDTH}px`, height: "220px" }}
-                        >
+                  {/* The actual moving reel */}
+                  <div className="w-full overflow-hidden relative z-20">
+                    <motion.div 
+                      initial={{ x: 0 }}
+                      animate={{ x: -reelTranslateX }}
+                      transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.15, 0, 0.15, 1] }}
+                      className="flex items-center gap-4 px-[50vw]"
+                    >
+                      {reelItems.map((item) => {
+                        const rarity = (RARITIES as any)[item.rarity];
+
+                        return (
                           <div
-                            className="absolute inset-0 opacity-30 blur-3xl"
-                            style={{ backgroundColor: rarity.color }}
-                          />
-                          <div
-                            className="absolute inset-x-0 top-0 h-1.5"
-                            style={{ backgroundColor: rarity.color }}
-                          />
-                          <div className="relative z-10 flex h-full flex-col items-center gap-3 pt-2">
-                            <span
-                              className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em] bg-black/40"
-                              style={{ color: rarity.color, borderColor: `${rarity.color}60` }}
-                            >
-                              {rarity.label}
-                            </span>
-                            <div className="flex flex-1 w-full items-center justify-center min-h-0 py-1">
-                              <img
-                                src={item.image}
-                                className="max-h-[100px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.8)]"
-                                alt={item.name}
-                              />
-                            </div>
-                            <div className="text-center mt-auto w-full pb-1">
-                              <div className="line-clamp-2 text-[13px] font-black text-white leading-tight uppercase tracking-tight">
-                                {item.name}
+                            key={item.reelId}
+                            className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border bg-surface/90 flex flex-col items-center justify-between p-6 transition-all duration-500 ${
+                              item.isWinner
+                                ? "border-white/40 scale-110 shadow-[0_0_50px_rgba(255,255,255,0.15)] z-10"
+                                : "border-white/5 opacity-40 grayscale-[0.5] scale-90"
+                            }`}
+                          >
+                            {/* Rarity Glow */}
+                            <div
+                              className="absolute inset-0 opacity-20 blur-[40px] rounded-2xl"
+                              style={{ backgroundColor: rarity.color }}
+                            />
+                            
+                            {/* Top Rarity Bar */}
+                            <div
+                              className="absolute top-0 inset-x-0 h-1.5 rounded-t-2xl"
+                              style={{ backgroundColor: rarity.color }}
+                            />
+
+                            {/* Item Content */}
+                            <div className="relative z-10 w-full flex flex-col items-center gap-4 h-full">
+                              <span
+                                className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border bg-black/40"
+                                style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
+                              >
+                                {rarity.label}
+                              </span>
+                              
+                              <div className="flex-1 flex items-center justify-center w-full py-2">
+                                <img
+                                  src={item.image}
+                                  className="max-h-[120px] max-w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)]"
+                                  alt={item.name}
+                                />
+                              </div>
+
+                              <div className="w-full text-center">
+                                <p className="text-white font-black text-sm uppercase leading-tight line-clamp-2 tracking-tight">
+                                  {item.name}
+                                </p>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </motion.div>
-                </div>
-                <div className="mt-6 text-center">
-                  <div className="text-revenant-cyan font-black uppercase tracking-[0.35em] animate-pulse">
-                    Удача уже почти определилась
+                        );
+                      })}
+                    </motion.div>
                   </div>
-                  {winningItem && (
-                    <div className="mt-2 text-xs uppercase tracking-[0.2em] text-ghost">
-                      Выпадет: <span className="font-black text-white">{winningItem.name}</span>
+                </div>
+
+                {/* Footer Section */}
+                <div className="relative z-10 mt-12 text-center">
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                    className="flex flex-col items-center gap-3"
+                  >
+                    <div className="text-revenant-cyan font-black uppercase tracking-[0.4em] text-sm animate-pulse">
+                      Удача определяется...
                     </div>
-                  )}
+                    {winningItem && (
+                      <div className="px-6 py-2 rounded-lg bg-white/5 border border-white/10 backdrop-blur-md">
+                        <span className="text-ghost text-xs uppercase tracking-widest mr-2">Предварительно:</span>
+                        <span className="text-white font-black uppercase tracking-wider">{winningItem.name}</span>
+                      </div>
+                    )}
+                  </motion.div>
                 </div>
               </motion.div>
             )}
