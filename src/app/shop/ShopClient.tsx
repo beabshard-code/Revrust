@@ -414,19 +414,19 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   </p>
                 </div>
 
-                <div className="relative w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/50 px-3 py-10 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-                  <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-[2px] -translate-x-1/2 bg-revenant-cyan shadow-[0_0_25px_rgba(6,182,212,0.9)]" />
-                  <div className="pointer-events-none absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/80 px-4 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan">
+                <div className="relative w-full max-w-[1200px] overflow-hidden rounded-[2rem] border border-white/10 bg-black/60 px-3 py-12 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+                  <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-[2px] -translate-x-1/2 bg-revenant-cyan shadow-[0_0_25px_rgba(6,182,212,0.9)]" />
+                  <div className="pointer-events-none absolute left-1/2 top-4 z-40 -translate-x-1/2 rounded-full border border-revenant-cyan/30 bg-black/90 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.3em] text-revenant-cyan shadow-[0_0_15px_rgba(6,182,212,0.3)]">
                     ПРИЗ
                   </div>
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-black via-black/80 to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-black via-black/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-48 bg-gradient-to-r from-black via-black/80 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-48 bg-gradient-to-l from-black via-black/80 to-transparent" />
 
                   <motion.div 
                     initial={{ x: 0 }}
                     animate={{ x: -reelTranslateX }}
                     transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.08, 0.95, 0.2, 1] }}
-                    className="flex items-stretch gap-4 px-8"
+                    className="flex items-center gap-4 px-8 min-h-[280px]"
                   >
                     {reelItems.map((item) => {
                       const rarity = (RARITIES as any)[item.rarity];
@@ -434,37 +434,37 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                       return (
                         <div
                           key={item.reelId}
-                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-background/90 p-4 flex flex-col ${
+                          className={`relative shrink-0 overflow-hidden rounded-[1.6rem] border bg-surface/95 p-4 flex flex-col transition-all duration-300 ${
                             item.isWinner
-                              ? "scale-[1.02] border-white/40 shadow-[0_0_35px_rgba(255,255,255,0.18)]"
-                              : "border-white/10"
+                              ? "scale-[1.05] border-white/60 shadow-[0_0_45px_rgba(255,255,255,0.25)] z-10"
+                              : "border-white/10 opacity-60 scale-95"
                           }`}
-                          style={{ width: `${REEL_CARD_WIDTH}px`, height: "240px" }}
+                          style={{ width: `${REEL_CARD_WIDTH}px`, height: "220px" }}
                         >
                           <div
-                            className="absolute inset-0 opacity-20 blur-2xl"
+                            className="absolute inset-0 opacity-30 blur-3xl"
                             style={{ backgroundColor: rarity.color }}
                           />
                           <div
-                            className="absolute inset-x-0 top-0 h-1"
+                            className="absolute inset-x-0 top-0 h-1.5"
                             style={{ backgroundColor: rarity.color }}
                           />
-                          <div className="relative z-10 flex h-full flex-col items-center gap-2 pt-2">
+                          <div className="relative z-10 flex h-full flex-col items-center gap-3 pt-2">
                             <span
-                              className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em]"
-                              style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
+                              className="rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-[0.25em] bg-black/40"
+                              style={{ color: rarity.color, borderColor: `${rarity.color}60` }}
                             >
                               {rarity.label}
                             </span>
-                            <div className="flex flex-1 w-full items-center justify-center min-h-0 py-2">
+                            <div className="flex flex-1 w-full items-center justify-center min-h-0 py-1">
                               <img
                                 src={item.image}
-                                className="max-h-[90px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
+                                className="max-h-[100px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.8)]"
                                 alt={item.name}
                               />
                             </div>
-                            <div className="text-center mt-auto w-full">
-                              <div className="line-clamp-2 text-sm font-black text-white leading-tight">
+                            <div className="text-center mt-auto w-full pb-1">
+                              <div className="line-clamp-2 text-[13px] font-black text-white leading-tight uppercase tracking-tight">
                                 {item.name}
                               </div>
                             </div>
