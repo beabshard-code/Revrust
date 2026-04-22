@@ -51,7 +51,7 @@ export const CASE_ITEMS = [
   { name: "Камень (5000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/stones_512.png", recycleValue: 75, command: "giveto {{steamid}} stones 5000" },
   { name: "Топливо низкого качества (500 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/lowgradefuel_512.png", recycleValue: 25, command: "giveto {{steamid}} lowgradefuel 500" },
   { name: "Сера (1000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/sulfur_512.png", recycleValue: 70, command: "giveto {{steamid}} sulfur 1000" },
-  { name: "Металлический топор", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/axe.tools_512.png", recycleValue: 15, command: "giveto {{steamid}} axe.tools 1" },
+  { name: "Металлический топор", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/hatchet_512.png", recycleValue: 15, command: "giveto {{steamid}} axe.tools 1" },
   { name: "Металлическая кирка", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/pickaxe_512.png", recycleValue: 15, command: "giveto {{steamid}} pickaxe 1" },
   { name: "Жареное мясо (10 шт)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/bearmeat.cooked_512.png", recycleValue: 5, command: "giveto {{steamid}} bearmeat.cooked 10" },
   { name: "Зеленая ключ-карта", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/keycard_green_512.png", recycleValue: 15, command: "giveto {{steamid}} keycard_green 1" },
