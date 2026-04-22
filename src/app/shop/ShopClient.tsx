@@ -165,14 +165,15 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
         const preparedReel = buildCaseReel(result.item);
         const winnerIndex = preparedReel.findIndex((item) => item.isWinner);
         
-        // Use fixed card width for calculation
+        // Correct math for centering an item in a reel with px-[50vw]
         const cardFullWidth = REEL_CARD_WIDTH + REEL_CARD_GAP;
-        const viewportWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
         
-        // Calculate exact center position with a small random offset for realism
-        // We want to land within the card (200px), avoiding the very edges
-        const randomOffset = Math.floor(Math.random() * (REEL_CARD_WIDTH - 40)) - (REEL_CARD_WIDTH / 2 - 20);
-        const nextTranslateX = (winnerIndex * cardFullWidth) - (viewportWidth / 2) + (REEL_CARD_WIDTH / 2) + randomOffset;
+        // Random offset within the card (avoiding edges for visual safety)
+        const safeZone = REEL_CARD_WIDTH * 0.4; // 40% of card width for random landing
+        const randomOffset = (Math.random() - 0.5) * safeZone;
+        
+        // The formula: (index * width) + (width / 2) + randomOffset
+        const nextTranslateX = (winnerIndex * cardFullWidth) + (REEL_CARD_WIDTH / 2) + randomOffset;
 
         setWinningItem(result.item);
         setCaseDrop(result.drop);
@@ -181,11 +182,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
         setReelItems(preparedReel);
         setReelTranslateX(nextTranslateX);
         setSpinning(true);
-        setTimeout(() => {
-          setSpinning(false);
-          setShowCaseResult(true);
-          router.refresh();
-        }, REEL_SPIN_DURATION_MS);
+        // We will now use onAnimationComplete for the result modal
       } else {
         toast.error(result.error || "Не удалось открыть кейс");
         setIsOpeningCase(false);
@@ -431,71 +428,99 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   <div className="absolute inset-x-0 h-[320px] bg-black/40 border-y border-white/5 backdrop-blur-sm" />
                   
                   {/* Central Indicator (Target) */}
-                  <div className="absolute inset-y-0 left-1/2 z-40 w-[4px] -translate-x-1/2 flex flex-col items-center">
-                    <div className="h-full w-full bg-revenant-cyan shadow-[0_0_30px_rgba(6,182,212,1)]" />
-                    <div className="absolute top-0 -translate-y-full mb-2 bg-revenant-cyan text-revenant-dark px-4 py-1.5 rounded-t-lg font-black text-[12px] tracking-[0.2em] uppercase">
+                  <div className="absolute inset-y-0 left-1/2 z-50 w-[2px] -translate-x-1/2 flex flex-col items-center">
+                    <div className="h-full w-full bg-revenant-cyan shadow-[0_0_40px_rgba(6,182,212,1)]" />
+                    
+                    {/* Spotlight Glow */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-revenant-cyan/10 blur-[100px] pointer-events-none" />
+                    
+                    <div className="absolute top-0 -translate-y-full mb-4 bg-revenant-cyan text-revenant-dark px-6 py-2 rounded-t-xl font-black text-[14px] tracking-[0.3em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.4)]">
                       ПРИЗ
                     </div>
-                    <div className="absolute bottom-0 translate-y-full mt-2 bg-revenant-cyan text-revenant-dark px-4 py-1.5 rounded-b-lg font-black text-[12px] tracking-[0.2em] uppercase">
+                    <div className="absolute bottom-0 translate-y-full mt-4 bg-revenant-cyan text-revenant-dark px-6 py-2 rounded-b-xl font-black text-[14px] tracking-[0.3em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.4)]">
                       ВЫПАДЕТ
                     </div>
                   </div>
 
-                  {/* Gradient Masks for smooth fading */}
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-30 w-[25%] bg-gradient-to-r from-[#050914] via-[#050914]/80 to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 z-30 w-[25%] bg-gradient-to-l from-[#050914] via-[#050914]/80 to-transparent" />
+                  {/* Gradient Masks for smooth fading - Increased Intensity */}
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-40 w-[35%] bg-gradient-to-r from-[#050914] via-[#050914]/90 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-40 w-[35%] bg-gradient-to-l from-[#050914] via-[#050914]/90 to-transparent" />
 
                   {/* The actual moving reel */}
                   <div className="w-full overflow-hidden relative z-20">
                     <motion.div 
                       initial={{ x: 0 }}
                       animate={{ x: -reelTranslateX }}
-                      transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.15, 0, 0.15, 1] }}
+                      transition={{ duration: REEL_SPIN_DURATION_MS / 1000, ease: [0.12, 0, 0.1, 1] }}
+                      onAnimationComplete={() => {
+                        setSpinning(false);
+                        setTimeout(() => {
+                          setShowCaseResult(true);
+                          router.refresh();
+                        }, 800);
+                      }}
                       className="flex items-center gap-4 px-[50vw]"
                     >
                       {reelItems.map((item) => {
                         const rarity = (RARITIES as any)[item.rarity];
+                        const isEmpty = item.rarity === "EMPTY";
 
                         return (
                           <div
                             key={item.reelId}
-                            className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border bg-[#1e293b]/90 flex flex-col items-center justify-between p-6 transition-all duration-500 ${
+                            className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border transition-all duration-700 ${
                               item.isWinner
-                                ? "border-white/40 scale-110 shadow-[0_0_60px_rgba(255,255,255,0.2)] z-10"
-                                : "border-white/5 opacity-40 grayscale-[0.5] scale-90"
-                            }`}
+                                ? "border-white/40 scale-110 z-10 shadow-[0_0_80px_rgba(255,255,255,0.1)]"
+                                : "border-white/5 opacity-25 grayscale-[0.8] scale-90"
+                            } ${isEmpty ? "bg-black" : "bg-[#111827]"}`}
                           >
-                            {/* Rarity Glow */}
+                            {/* Rarity Glow - Driven by rarity color */}
                             <div
-                              className="absolute inset-0 opacity-30 blur-[40px] rounded-2xl"
+                              className={`absolute inset-0 opacity-40 blur-[50px] rounded-2xl transition-opacity duration-1000 ${item.isWinner ? 'opacity-80' : 'opacity-20'}`}
                               style={{ backgroundColor: rarity.color }}
                             />
                             
-                            {/* Top Rarity Bar */}
-                            <div
-                              className="absolute top-0 inset-x-0 h-1.5 rounded-t-2xl"
-                              style={{ backgroundColor: rarity.color }}
-                            />
+                            {/* Animated Inner Shine for winners */}
+                            {item.isWinner && (
+                              <motion.div 
+                                animate={{ opacity: [0.2, 0.5, 0.2] }}
+                                transition={{ duration: 2, repeat: Infinity }}
+                                className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent rounded-2xl"
+                              />
+                            )}
 
                             {/* Item Content */}
-                            <div className="relative z-10 w-full flex flex-col items-center gap-4 h-full">
+                            <div className="relative z-10 w-full flex flex-col items-center gap-4 h-full p-6">
                               <span
-                                className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border bg-black/40"
-                                style={{ color: rarity.color, borderColor: `${rarity.color}40` }}
+                                className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-colors ${item.isWinner ? 'bg-black/60' : 'bg-black/20'}`}
+                                style={{ color: rarity.color, borderColor: `${rarity.color}60` }}
                               >
                                 {rarity.label}
                               </span>
                               
-                              <div className="flex-1 flex items-center justify-center w-full py-2">
-                                <img
-                                  src={item.image}
-                                  className="max-h-[120px] max-w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)]"
-                                  alt={item.name}
-                                />
+                              <div className="flex-1 flex items-center justify-center w-full py-2 relative">
+                                {isEmpty ? (
+                                  <div className="relative">
+                                    <div className="absolute inset-0 bg-white/5 blur-2xl rounded-full animate-pulse" />
+                                    <div className="w-24 h-24 bg-gradient-to-br from-gray-800 to-black rounded-full border border-white/10 flex items-center justify-center overflow-hidden">
+                                      <div className="w-full h-full bg-[radial-gradient(circle_at_center,transparent_0%,black_100%)]" />
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <img
+                                    src={item.image}
+                                    className={`max-h-[130px] max-w-full object-contain transition-all duration-700 ${
+                                      item.isWinner 
+                                        ? "drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] scale-110 contrast-125" 
+                                        : "drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
+                                    }`}
+                                    alt={item.name}
+                                  />
+                                )}
                               </div>
 
                               <div className="w-full text-center">
-                                <p className="text-white font-black text-sm uppercase leading-tight line-clamp-2 tracking-tight">
+                                <p className={`font-black text-sm uppercase leading-tight line-clamp-2 tracking-tight transition-colors ${item.isWinner ? 'text-white' : 'text-ghost'}`}>
                                   {item.name}
                                 </p>
                               </div>
@@ -508,16 +533,28 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                 </div>
 
                 {/* Footer Section */}
-                <div className="relative z-10 mt-12 text-center">
+                <div className="relative z-10 mt-12 text-center h-20">
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5 }}
                     className="flex flex-col items-center gap-3"
                   >
-                    <div className="text-revenant-cyan font-black uppercase tracking-[0.4em] text-sm animate-pulse">
-                      Определяем вашу награду...
-                    </div>
+                    {!spinning ? (
+                       <motion.div 
+                         initial={{ y: 20, opacity: 0 }}
+                         animate={{ y: 0, opacity: 1 }}
+                         className="flex flex-col items-center gap-2"
+                       >
+                         <div className="text-white font-black uppercase tracking-[0.5em] text-lg italic">
+                           Выпал предмет!
+                         </div>
+                         <div className="w-12 h-1 bg-revenant-cyan rounded-full" />
+                       </motion.div>
+                    ) : (
+                      <div className="text-revenant-cyan font-black uppercase tracking-[0.4em] text-sm animate-pulse">
+                        Ожидайте, лента останавливается...
+                      </div>
+                    )}
                   </motion.div>
                 </div>
               </motion.div>
@@ -1145,67 +1182,98 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                   </span>
                 </div>
                 
-                <h3 className="mb-2 text-3xl font-black uppercase italic tracking-tighter text-white">Твой выигрыш!</h3>
-                <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-ghost-light">
-                  Рулетка остановилась на предмете ниже. Можешь сразу забрать его в инвентарь или переработать в баланс сайта.
-                </p>
+                {winningItem.rarity === "EMPTY" ? (
+                  <>
+                    <h3 className="mb-2 text-3xl font-black uppercase italic tracking-tighter text-white">Упс... Пусто!</h3>
+                    <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-ghost-light">
+                      В этот раз удача была не на вашей стороне. Черная дыра поглотила предмет, но завтра обязательно повезет больше!
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="mb-2 text-3xl font-black uppercase italic tracking-tighter text-white">Твой выигрыш!</h3>
+                    <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-ghost-light">
+                      Рулетка остановилась на предмете ниже. Можешь сразу забрать его в инвентарь или переработать в баланс сайта.
+                    </p>
+                  </>
+                )}
                 
-                <div className="relative mx-auto mb-8 w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/20 bg-[#0f172a] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <div className={`relative mx-auto mb-8 w-full max-w-sm overflow-hidden rounded-[2rem] border p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] ${winningItem.rarity === "EMPTY" ? 'border-white/5 bg-black' : 'border-white/20 bg-[#0f172a]'}`}>
                   <div className="absolute inset-0 opacity-40 blur-3xl" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
                   <div className="relative z-10 flex flex-col items-center">
-                    <div className="relative mb-6 h-48 w-48">
+                    <div className="relative mb-6 h-48 w-48 flex items-center justify-center">
                       <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ backgroundColor: (RARITIES as any)[winningItem.rarity].color }} />
-                      <img src={winningItem.image} alt={winningItem.name} className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] scale-110" />
+                      {winningItem.rarity === "EMPTY" ? (
+                        <div className="relative w-32 h-32 bg-gradient-to-br from-gray-800 to-black rounded-full border border-white/10 flex items-center justify-center overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+                          <div className="w-full h-full bg-[radial-gradient(circle_at_center,transparent_0%,black_100%)]" />
+                          <div className="absolute inset-0 bg-white/5 blur-xl animate-pulse" />
+                        </div>
+                      ) : (
+                        <img src={winningItem.image} alt={winningItem.name} className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] scale-110 contrast-125" />
+                      )}
                     </div>
                     <h4 className="text-2xl font-black text-white drop-shadow-sm">{winningItem.name}</h4>
-                    <div className="mt-4 grid w-full grid-cols-2 gap-3">
-                      <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Редкость</div>
-                        <div className="mt-2 text-sm font-black" style={{ color: (RARITIES as any)[winningItem.rarity].color }}>
-                          {(RARITIES as any)[winningItem.rarity].label}
+                    
+                    {winningItem.rarity !== "EMPTY" && (
+                      <div className="mt-4 grid w-full grid-cols-2 gap-3">
+                        <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
+                          <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Редкость</div>
+                          <div className="mt-2 text-sm font-black" style={{ color: (RARITIES as any)[winningItem.rarity].color }}>
+                            {(RARITIES as any)[winningItem.rarity].label}
+                          </div>
+                        </div>
+                        <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
+                          <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Переработка</div>
+                          <div className="mt-2 text-sm font-black text-white">+{winningItem.recycleValue} ₽</div>
                         </div>
                       </div>
-                      <div className="rounded-2xl border border-white/10 bg-[#1e293b] p-4 text-left">
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Переработка</div>
-                        <div className="mt-2 text-sm font-black text-white">+{winningItem.recycleValue} ₽</div>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <button 
-                    onClick={() => handleDropDecision("recycle")}
-                    disabled={!!dropActionLoading}
-                    className="group flex flex-col items-center gap-2 rounded-2xl border border-surfaceBorder bg-background/50 p-4 transition-all hover:border-revenant-cyan/50 hover:bg-revenant-cyan/5 disabled:opacity-60"
-                  >
-                    {dropActionLoading === "recycle" ? (
-                      <Loader2 className="h-6 w-6 animate-spin text-revenant-cyan" />
-                    ) : (
-                      <Coins className="h-6 w-6 text-revenant-cyan transition-transform group-hover:scale-110" />
-                    )}
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-black text-ghost uppercase tracking-widest">Распылить</span>
-                      <span className="text-lg font-black text-white">+{winningItem.recycleValue}₽</span>
-                    </div>
-                  </button>
-                  
+                {winningItem.rarity === "EMPTY" ? (
                   <button 
                     onClick={() => handleDropDecision("claim")}
                     disabled={!!dropActionLoading}
-                    className="group flex flex-col items-center gap-2 rounded-2xl border border-revenant-cyan bg-revenant-cyan p-4 transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] disabled:opacity-60"
+                    className="w-full rounded-2xl border border-white/10 bg-white/5 p-4 text-sm font-black uppercase tracking-widest text-white transition-all hover:bg-white/10 disabled:opacity-50"
                   >
-                    {dropActionLoading === "claim" ? (
-                      <Loader2 className="h-6 w-6 animate-spin text-revenant-dark" />
-                    ) : (
-                      <PackageOpen className="h-6 w-6 text-revenant-dark transition-transform group-hover:scale-110" />
-                    )}
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-black text-revenant-dark/60 uppercase tracking-widest">Забрать</span>
-                      <span className="text-lg font-black text-revenant-dark">В инвентарь</span>
-                    </div>
+                    {dropActionLoading ? <Loader2 className="mx-auto h-5 w-5 animate-spin" /> : "Попробовать завтра"}
                   </button>
-                </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-4">
+                    <button 
+                      onClick={() => handleDropDecision("recycle")}
+                      disabled={!!dropActionLoading}
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-surfaceBorder bg-background/50 p-4 transition-all hover:border-revenant-cyan/50 hover:bg-revenant-cyan/5 disabled:opacity-60"
+                    >
+                      {dropActionLoading === "recycle" ? (
+                        <Loader2 className="h-6 w-6 animate-spin text-revenant-cyan" />
+                      ) : (
+                        <Coins className="h-6 w-6 text-revenant-cyan transition-transform group-hover:scale-110" />
+                      )}
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-black text-ghost uppercase tracking-widest">Распылить</span>
+                        <span className="text-lg font-black text-white">+{winningItem.recycleValue}₽</span>
+                      </div>
+                    </button>
+                    
+                    <button 
+                      onClick={() => handleDropDecision("claim")}
+                      disabled={!!dropActionLoading}
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-revenant-cyan bg-revenant-cyan p-4 transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] disabled:opacity-60"
+                    >
+                      {dropActionLoading === "claim" ? (
+                        <Loader2 className="h-6 w-6 animate-spin text-revenant-dark" />
+                      ) : (
+                        <PackageOpen className="h-6 w-6 text-revenant-dark transition-transform group-hover:scale-110" />
+                      )}
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-black text-revenant-dark/60 uppercase tracking-widest">Забрать</span>
+                        <span className="text-lg font-black text-revenant-dark">В инвентарь</span>
+                      </div>
+                    </button>
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>
