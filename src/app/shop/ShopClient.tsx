@@ -442,9 +442,9 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                     </div>
                   </div>
 
-                  {/* Gradient Masks for smooth fading - Increased Intensity */}
-                  <div className="pointer-events-none absolute inset-y-0 left-0 z-40 w-[35%] bg-gradient-to-r from-[#050914] via-[#050914]/90 to-transparent" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 z-40 w-[35%] bg-gradient-to-l from-[#050914] via-[#050914]/90 to-transparent" />
+                  {/* Gradient Masks for smooth fading - Reduced intensity to see background items */}
+                  <div className="pointer-events-none absolute inset-y-0 left-0 z-40 w-40 bg-gradient-to-r from-[#050914]/60 to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 z-40 w-40 bg-gradient-to-l from-[#050914]/60 to-transparent" />
 
                   {/* The actual moving reel */}
                   <div className="w-full overflow-hidden relative z-20">
@@ -470,13 +470,13 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                             key={item.reelId}
                             className={`relative shrink-0 w-[200px] h-[280px] rounded-2xl border transition-all duration-700 ${
                               item.isWinner
-                                ? "border-white/40 scale-110 z-10 shadow-[0_0_80px_rgba(255,255,255,0.1)]"
-                                : "border-white/10 opacity-60 grayscale-[0.3] scale-95"
+                                ? "border-white/40 scale-110 z-10 shadow-[0_0_80px_rgba(255,255,255,0.15)]"
+                                : "border-white/10 brightness-90 scale-[0.98]"
                             } ${isEmpty ? "bg-black" : "bg-[#111827]"}`}
                           >
                             {/* Rarity Glow - Driven by rarity color */}
                             <div
-                              className={`absolute inset-0 opacity-40 blur-[50px] rounded-2xl transition-opacity duration-1000 ${item.isWinner ? 'opacity-80' : 'opacity-35'}`}
+                              className={`absolute inset-0 blur-[50px] rounded-2xl transition-opacity duration-1000 ${item.isWinner ? 'opacity-80' : 'opacity-55'}`}
                               style={{ backgroundColor: rarity.color }}
                             />
                             
@@ -492,7 +492,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                             {/* Item Content */}
                             <div className="relative z-10 w-full flex flex-col items-center gap-4 h-full p-6">
                               <span
-                                className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-colors ${item.isWinner ? 'bg-black/60' : 'bg-black/20'}`}
+                                className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-colors ${item.isWinner ? 'bg-black/60' : 'bg-black/40'}`}
                                 style={{ color: rarity.color, borderColor: `${rarity.color}60` }}
                               >
                                 {rarity.label}
@@ -512,7 +512,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                                     className={`max-h-[130px] max-w-full object-contain transition-all duration-700 contrast-125 ${
                                       item.isWinner 
                                         ? "drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] scale-110" 
-                                        : "drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)] opacity-90"
+                                        : "drop-shadow-[0_10px_20px_rgba(0,0,0,0.6)]"
                                     }`}
                                     alt={item.name}
                                   />
@@ -520,7 +520,7 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
                               </div>
 
                               <div className="w-full text-center">
-                                <p className={`font-black text-sm uppercase leading-tight line-clamp-2 tracking-tight transition-colors ${item.isWinner ? 'text-white' : 'text-ghost'}`}>
+                                <p className={`font-black text-sm uppercase leading-tight line-clamp-2 tracking-tight transition-colors ${item.isWinner ? 'text-white' : 'text-white/70'}`}>
                                   {item.name}
                                 </p>
                               </div>

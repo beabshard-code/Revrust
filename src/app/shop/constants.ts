@@ -2,8 +2,9 @@ export const RARITIES = {
   LEGENDARY: { label: "Легендарный", color: "#EAB308", weight: 1 }, // 0.5%
   MYTHIC: { label: "Мифический", color: "#EF4444", weight: 3 },    // 1.5%
   EPIC: { label: "Эпический", color: "#A855F7", weight: 7 },       // 3.5%
-  RARE: { label: "Редкий", color: "#22C55E", weight: 20 },         // 10.0%
-  COMMON: { label: "Обычный", color: "#3B82F6", weight: 69 },      // 34.5%
+  RARE: { label: "Редкий", color: "#22C55E", weight: 15 },         // 7.5%
+  UNCOMMON: { label: "Необычный", color: "#60A5FA", weight: 30 },   // 15.0%
+  COMMON: { label: "Обычный", color: "#94A3B8", weight: 44 },      // 22.0%
   EMPTY: { label: "Пусто", color: "#4B5563", weight: 100 },        // 50.0% (Total 200)
 };
 
@@ -33,6 +34,13 @@ export const CASE_ITEMS = [
   { name: "Прицел 16х", rarity: "RARE", image: "https://rustexplore.com/images/weapon.mod.8x.scope.webp", recycleValue: 62, command: "giveto {{steamid}} weapon.mod.scoped16x 1" },
   { name: "Красная ключ-карта", rarity: "RARE", image: "https://files.facepunch.com/rust/item/keycard_red_512.png", recycleValue: 62, command: "giveto {{steamid}} keycard_red 1" },
 
+  // Uncommon
+  { name: "Semi-Auto Pistol", rarity: "UNCOMMON", image: "https://files.facepunch.com/rust/item/pistol.semiauto_512.png", recycleValue: 30, command: "giveto {{steamid}} pistol.semiauto 1" },
+  { name: "Револьвер", rarity: "UNCOMMON", image: "https://files.facepunch.com/rust/item/pistol.revolver_512.png", recycleValue: 20, command: "giveto {{steamid}} pistol.revolver 1" },
+  { name: "Дробовик-обрез (Pipe)", rarity: "UNCOMMON", image: "https://files.facepunch.com/rust/item/shotgun.waterpipe_512.png", recycleValue: 15, command: "giveto {{steamid}} shotgun.waterpipe 1" },
+  { name: "Медицинский шприц (2 шт)", rarity: "UNCOMMON", image: "https://files.facepunch.com/rust/item/syringe.medical_512.png", recycleValue: 10, command: "giveto {{steamid}} syringe.medical 2" },
+  { name: "Синяя ключ-карта", rarity: "UNCOMMON", image: "https://files.facepunch.com/rust/item/keycard_blue_512.png", recycleValue: 30, command: "giveto {{steamid}} keycard_blue 1" },
+
   // Common
   { name: "Уголь (1000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/charcoal_512.png", recycleValue: 50, command: "giveto {{steamid}} charcoal 1000" },
   { name: "Ткань (500 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/cloth_512.png", recycleValue: 37, command: "giveto {{steamid}} cloth 500" },
@@ -43,6 +51,10 @@ export const CASE_ITEMS = [
   { name: "Камень (5000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/stones_512.png", recycleValue: 75, command: "giveto {{steamid}} stones 5000" },
   { name: "Топливо низкого качества (500 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/lowgradefuel_512.png", recycleValue: 25, command: "giveto {{steamid}} lowgradefuel 500" },
   { name: "Сера (1000 штук)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/sulfur_512.png", recycleValue: 70, command: "giveto {{steamid}} sulfur 1000" },
+  { name: "Металлический топор", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/axe.tools_512.png", recycleValue: 15, command: "giveto {{steamid}} axe.tools 1" },
+  { name: "Металлическая кирка", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/pickaxe_512.png", recycleValue: 15, command: "giveto {{steamid}} pickaxe 1" },
+  { name: "Жареное мясо (10 шт)", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/bearmeat.cooked_512.png", recycleValue: 5, command: "giveto {{steamid}} bearmeat.cooked 10" },
+  { name: "Зеленая ключ-карта", rarity: "COMMON", image: "https://files.facepunch.com/rust/item/keycard_green_512.png", recycleValue: 15, command: "giveto {{steamid}} keycard_green 1" },
 
   // Empty / Trash
   { name: "Черная дыра", rarity: "EMPTY", image: "https://files.facepunch.com/rust/item/coal_512.png", recycleValue: 0, command: "" },
