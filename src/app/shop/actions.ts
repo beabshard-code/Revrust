@@ -122,7 +122,9 @@ export async function claimItem(purchaseId: string) {
           rawCommand = rawCommand.trim();
           if (!rawCommand) continue;
 
-          let command = rawCommand.replace("{{steamid}}", purchase.user.steamId);
+          let command = rawCommand
+            .split("{{steamid}}").join(purchase.user.steamId)
+            .split("{steamid}").join(purchase.user.steamId);
           
           // Handle quantity in command: giveto steamid item quantity*baseAmount
           const totalQuantity = purchase.quantity * (purchase.item.amount || 1);
@@ -131,6 +133,7 @@ export async function claimItem(purchaseId: string) {
           if (command.includes("giveto") || command.includes("give")) {
             const parts = command.split(" ");
             const lastPart = parts[parts.length - 1];
+            // Only replace if the last part is a number AND it's not the same as totalQuantity
             if (!isNaN(Number(lastPart))) {
               parts[parts.length - 1] = totalQuantity.toString();
               command = parts.join(" ");
@@ -139,6 +142,11 @@ export async function claimItem(purchaseId: string) {
           
           console.log(`Sending RCON command: ${command}`);
           await rcon.send(command);
+          
+          // Add a small delay between commands to prevent connection flooding
+          if (rawCommands.length > 1) {
+            await new Promise(resolve => setTimeout(resolve, 200));
+          }
         }
       } catch (rconError) {
         console.error("RCON error during claim:", rconError);

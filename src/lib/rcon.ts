@@ -1,3 +1,5 @@
+import WebSocket from "ws";
+
 export class RconClient {
   private host: string;
   private port: number;
@@ -21,7 +23,7 @@ export class RconClient {
       
       const currentRequestId = this.requestId++;
       
-      ws.onopen = () => {
+      ws.on("open", () => {
         console.log(`Connected to WebRCON. Sending command: ${command}`);
         const payload = JSON.stringify({
           Identifier: currentRequestId,
@@ -29,12 +31,11 @@ export class RconClient {
           Name: "WebRcon"
         });
         ws.send(payload);
-      };
+      });
 
-      ws.onmessage = (event) => {
+      ws.on("message", (data) => {
         try {
-          const data = event.data;
-          const dataStr = typeof data === "string" ? data : data.toString();
+          const dataStr = data.toString();
           const response = JSON.parse(dataStr);
           if (response.Identifier === currentRequestId) {
             console.log(`RCON Response for [${command}]:`, response.Message);
@@ -44,13 +45,13 @@ export class RconClient {
         } catch (e) {
           // Игнорируем сообщения, которые не являются JSON
         }
-      };
+      });
 
-      ws.onerror = (event) => {
-        console.error("RCON Connection Error");
+      ws.on("error", (err) => {
+        console.error("RCON Connection Error:", err.message);
         ws.close();
-        reject(new Error("WebSocket Error"));
-      };
+        reject(new Error(`WebSocket Error: ${err.message}`));
+      });
 
       // Закрываем соединение по таймауту
       const timeout = setTimeout(() => {
@@ -60,9 +61,9 @@ export class RconClient {
         }
       }, 5000);
 
-      ws.onclose = () => {
+      ws.on("close", () => {
         clearTimeout(timeout);
-      };
+      });
     });
   }
 }

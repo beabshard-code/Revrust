@@ -6,7 +6,13 @@ export const dynamic = "force-dynamic";
 
 export default async function ShopPage() {
   const [items, recentDrops, caseStatus] = await Promise.all([
-    prisma.item.findMany(),
+    prisma.item.findMany({
+      where: {
+        category: {
+          not: "Drops"
+        }
+      }
+    }),
     getRecentDrops(),
     getUserCaseStatus()
   ]);

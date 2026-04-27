@@ -264,7 +264,7 @@ async def process_item_image(message: types.Message, state: FSMContext):
     await state.set_state(AdminStates.waiting_for_item_command)
     await message.answer(
         f'<b><tg-emoji emoji-id="5940433880585605708">🔨</tg-emoji> Введите RCON команду:</b>\n'
-        f'Используйте <code>{{{{steamid}}}}</code> для подстановки ID.',
+        f'Используйте <code>{{steamid}}</code> для подстановки ID.',
         parse_mode=ParseMode.HTML,
         reply_markup=get_cancel_keyboard()
     )

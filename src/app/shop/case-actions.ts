@@ -103,7 +103,8 @@ export async function handleDropAction(dropId: string, action: "claim" | "recycl
       // Find or create item in DB to match command
       let dbItem = await prisma.item.findFirst({ where: { name: drop.itemName } });
       
-      // If not in DB, create a hidden service item for it
+      // If not in DB, create a hidden service item for it. 
+      // These items have category "Drops" and are filtered out from the shop in shop/page.tsx
       if (!dbItem) {
         dbItem = await prisma.item.create({
           data: {
@@ -112,7 +113,14 @@ export async function handleDropAction(dropId: string, action: "claim" | "recycl
             command: itemInfo.command,
             category: "Drops",
             image: drop.imageUrl,
+            amount: itemInfo.amount || 1,
           }
+        });
+      } else if (dbItem.amount !== itemInfo.amount) {
+        // Update amount if it changed in constants
+        dbItem = await prisma.item.update({
+          where: { id: dbItem.id },
+          data: { amount: itemInfo.amount || 1 }
         });
       }
 
@@ -123,6 +131,7 @@ export async function handleDropAction(dropId: string, action: "claim" | "recycl
             userId: drop.userId,
             itemId: dbItem!.id,
             amount: 0,
+            quantity: 1,
             status: "PENDING",
           }
         });

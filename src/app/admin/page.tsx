@@ -20,6 +20,11 @@ export default async function AdminPage() {
   });
 
   const items = await prisma.item.findMany({
+    where: {
+      category: {
+        not: "Drops"
+      }
+    },
     orderBy: { createdAt: "desc" },
   });
 

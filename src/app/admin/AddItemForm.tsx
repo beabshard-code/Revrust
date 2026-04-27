@@ -153,7 +153,7 @@ export default function AddItemForm({ editItem, onCancel }: { editItem?: any, on
             name="command"
             type="text" 
             defaultValue={editItem?.command || ""}
-            placeholder="inventory.give {{steamid}} apple 10" 
+            placeholder="inventory.give {steamid} apple 10" 
             className="w-full bg-revenant-blue/50 border border-revenant-accent p-3 text-white text-sm font-mono outline-none focus:border-revenant-highlight transition-all" 
           />
         </div>
