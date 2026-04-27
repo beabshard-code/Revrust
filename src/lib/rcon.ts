@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import WS from "ws";
 
 export class RconClient {
   private host: string;
@@ -17,14 +17,26 @@ export class RconClient {
       // Rust использует WebRCON поверх WebSockets
       const url = `ws://${this.host}:${this.port}/${this.pass}`;
       
-      // Используем нативный глобальный WebSocket (без библиотеки 'ws'), 
-      // чтобы избежать ошибки bufferUtil.mask в Next.js
-      const ws = new WebSocket(url);
+      console.log(`Connecting to RCON: ws://${this.host}:${this.port}/****`);
+      
+      const ws = new WS(url);
       
       const currentRequestId = this.requestId++;
+      let isResolved = false;
       
+      const timeout = setTimeout(() => {
+        if (!isResolved) {
+          isResolved = true;
+          if (ws.readyState !== WS.CLOSED) {
+            ws.close();
+            console.log(`Rcon timeout for command: ${command}`);
+            resolve("Command sent (timeout waiting for response)");
+          }
+        }
+      }, 5000);
+
       ws.on("open", () => {
-        console.log(`Connected to WebRCON. Sending command: ${command}`);
+        console.log(`RCON Connected. Sending command: ${command}`);
         const payload = JSON.stringify({
           Identifier: currentRequestId,
           Message: command,
@@ -38,31 +50,35 @@ export class RconClient {
           const dataStr = data.toString();
           const response = JSON.parse(dataStr);
           if (response.Identifier === currentRequestId) {
-            console.log(`RCON Response for [${command}]:`, response.Message);
-            ws.close();
-            resolve(response.Message);
+            console.log(`RCON Response:`, response.Message);
+            if (!isResolved) {
+              isResolved = true;
+              clearTimeout(timeout);
+              ws.close();
+              resolve(response.Message);
+            }
           }
         } catch (e) {
-          // Игнорируем сообщения, которые не являются JSON
+          // Игнорируем сообщения, которые не являются JSON (например, логи сервера)
         }
       });
 
       ws.on("error", (err) => {
         console.error("RCON Connection Error:", err.message);
-        ws.close();
-        reject(new Error(`WebSocket Error: ${err.message}`));
+        if (!isResolved) {
+          isResolved = true;
+          clearTimeout(timeout);
+          ws.close();
+          reject(new Error(`RCON WebSocket Error: ${err.message}`));
+        }
       });
 
-      // Закрываем соединение по таймауту
-      const timeout = setTimeout(() => {
-        if (ws.readyState !== WebSocket.CLOSED) {
-          ws.close();
-          resolve("Command sent (timeout waiting for response)");
-        }
-      }, 5000);
-
       ws.on("close", () => {
-        clearTimeout(timeout);
+        if (!isResolved) {
+          isResolved = true;
+          clearTimeout(timeout);
+          reject(new Error("RCON Connection closed unexpectedly"));
+        }
       });
     });
   }
