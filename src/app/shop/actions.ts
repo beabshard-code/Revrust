@@ -126,21 +126,20 @@ export async function claimItem(purchaseId: string) {
             .split("{{steamid}}").join(purchase.user.steamId)
             .split("{steamid}").join(purchase.user.steamId);
           
-          // Handle quantity in command: giveto steamid item quantity*baseAmount
-          const totalQuantity = purchase.quantity * (purchase.item.amount || 1);
-          
-          // Simple regex to replace the last number in the command if it's a 'giveto' style command
-          if (command.includes("giveto") || command.includes("give")) {
+          // Обработка количества: только если это команда выдачи и количество > 1
+          if (purchase.quantity > 1 && (command.includes("giveto") || command.includes("give"))) {
             const parts = command.split(" ");
             const lastPart = parts[parts.length - 1];
-            // Only replace if the last part is a number AND it's not the same as totalQuantity
-            if (!isNaN(Number(lastPart))) {
-              parts[parts.length - 1] = totalQuantity.toString();
+            const baseAmount = parseInt(lastPart);
+            
+            if (!isNaN(baseAmount)) {
+              const totalAmount = purchase.quantity * baseAmount;
+              parts[parts.length - 1] = totalAmount.toString();
               command = parts.join(" ");
             }
           }
           
-          console.log(`Sending RCON command: ${command}`);
+          console.log(`[Shop] Executing RCON: ${command}`);
           await rcon.send(command);
           
           // Add a small delay between commands to prevent connection flooding

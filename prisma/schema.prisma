@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/client2"
@@ -13,25 +10,25 @@ datasource db {
 }
 
 model User {
-  id               String        @id @default(cuid())
-  steamId          String        @unique
-  username         String?
-  avatar           String?
-  balance          Float         @default(0)
-  isAdmin          Boolean       @default(false)
-  lastCaseOpen     DateTime?     // For daily case cooldown
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  purchases        Purchase[]
-  transactions     Transaction[]
-  caseDrops        CaseDrop[]
+  id           String        @id @default(cuid())
+  steamId      String        @unique
+  username     String?
+  avatar       String?
+  balance      Float         @default(0)
+  isAdmin      Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  lastCaseOpen DateTime?
+  caseDrops    CaseDrop[]
+  purchases    Purchase[]
+  transactions Transaction[]
 }
 
 model CaseDrop {
   id        String   @id @default(cuid())
   userId    String
   itemName  String
-  rarity    String   // LEGENDARY, MYTHIC, EPIC, RARE, COMMON
+  rarity    String
   imageUrl  String?
   claimed   Boolean  @default(false)
   recycled  Boolean  @default(false)
@@ -40,19 +37,19 @@ model CaseDrop {
 }
 
 model Item {
-  id          String   @id @default(cuid())
+  id          String     @id @default(cuid())
   name        String
   description String?
   price       Float
   image       String?
-  fullImage   Boolean  @default(false)
-  command     String? // RCON command to run on purchase
+  fullImage   Boolean    @default(false)
+  command     String?
   category    String?    @default("Common")
-  textStyle   String?    @default("default") // Style of item name text
-  amount      Int        @default(1) // Base amount (stack size) per purchase
-  metadata    Json?      // Additional info (e.g., kit contents)
+  textStyle   String?    @default("default")
+  amount      Int        @default(1)
   createdAt   DateTime   @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime   @updatedAt
+  metadata    Json?
   purchases   Purchase[]
 }
 
@@ -60,25 +57,25 @@ model Purchase {
   id            String   @id @default(cuid())
   userId        String
   itemId        String
-  amount        Float // Total cost paid
-  quantity      Int      @default(1) // Number of stacks/items purchased
-  status        String   @default("PENDING") // PENDING, COMPLETED, FAILED
-  customCommand String?  // Specific command for this purchase (variants)
+  amount        Float
+  quantity      Int      @default(1)
+  status        String   @default("PENDING")
   createdAt     DateTime @default(now())
-  user          User     @relation(fields: [userId], references: [id])
+  customCommand String?
   item          Item     @relation(fields: [itemId], references: [id])
+  user          User     @relation(fields: [userId], references: [id])
 }
 
 model Transaction {
-  id        String   @id @default(cuid())
-  userId    String
-  amount    Float
-  status    String   @default("PENDING") // PENDING, COMPLETED, FAILED
-  method    String?  // SBP, CRYPTO
-  externalId String? @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  user      User     @relation(fields: [userId], references: [id])
+  id         String   @id @default(cuid())
+  userId     String
+  amount     Float
+  status     String   @default("PENDING")
+  method     String?
+  externalId String?  @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id])
 }
 
 model SiteSetting {
@@ -89,7 +86,7 @@ model SiteSetting {
 }
 
 model ServerConfig {
-  id    String @id @default("global")
+  id       String @id @default("global")
   rconHost String
   rconPort Int
   rconPass String
