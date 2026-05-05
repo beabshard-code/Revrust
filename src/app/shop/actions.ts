@@ -126,6 +126,14 @@ export async function claimItem(purchaseId: string) {
             .split("{{steamid}}").join(purchase.user.steamId)
             .split("{steamid}").join(purchase.user.steamId);
           
+          // Fallback to steamId from session if for some reason purchase.user.steamId is missing
+          if (!command.includes(purchase.user.steamId) && (command.includes("{{steamid}}") || command.includes("{steamid}"))) {
+             console.log(`[Shop] Warning: steamId placeholder replacement failed for purchase user, trying session user`);
+             command = rawCommand
+              .split("{{steamid}}").join(session.user.steamId)
+              .split("{steamid}").join(session.user.steamId);
+          }
+          
           // Обработка количества: только если это команда выдачи и количество > 1
           if (purchase.quantity > 1 && (command.includes("giveto") || command.includes("give"))) {
             const parts = command.split(" ");

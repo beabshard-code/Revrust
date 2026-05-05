@@ -35,7 +35,7 @@ export class RconClient {
       }, 5000);
 
       ws.on("open", () => {
-        console.log(`[RCON] Connected. Sending: ${command}`);
+        console.log(`[RCON] Connected to ${this.host}. Sending: ${command}`);
         const payload = JSON.stringify({
           Identifier: currentRequestId,
           Message: command,
@@ -57,6 +57,7 @@ export class RconClient {
       ws.on("message", (data) => {
         try {
           const dataStr = data.toString();
+          console.log(`[RCON] Raw message from ${this.host}: ${dataStr.substring(0, 200)}${dataStr.length > 200 ? '...' : ''}`);
           const response = JSON.parse(dataStr);
           
           // Identifier может быть строкой или числом в зависимости от сервера
