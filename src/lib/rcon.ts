@@ -1,9 +1,10 @@
-import { Rcon } from "rcon-client";
+import { client as WebSocketClient } from "websocket";
 
 export class RconClient {
   private host: string;
   private port: number;
   private pass: string;
+  private requestId: number = 1;
 
   constructor(host: string, port: number, pass: string) {
     this.host = host;
@@ -12,35 +13,86 @@ export class RconClient {
   }
 
   async send(command: string): Promise<string> {
-    console.log(`[RCON] Connecting to ${this.host}:${this.port}...`);
-    
-    let rcon: Rcon | null = null;
-    try {
-      // Используем библиотеку rcon-client, которая работает стабильнее на Vercel
-      rcon = await Rcon.connect({
-        host: this.host,
-        port: this.port,
-        password: this.pass,
-        timeout: 10000 // 10 секунд таймаут
+    return new Promise((resolve, reject) => {
+      // Rust использует WebRcon (WebSocket)
+      const url = `ws://${this.host}:${this.port}/${this.pass}`;
+      
+      console.log(`[RCON] Connecting to ${this.host}:${this.port} via WebRcon...`);
+      
+      const client = new WebSocketClient();
+      const currentRequestId = this.requestId++;
+      let isResolved = false;
+
+      const timeout = setTimeout(() => {
+        if (!isResolved) {
+          isResolved = true;
+          console.log(`[RCON] Timeout (15s) for host: ${this.host}`);
+          reject(new Error("RCON Connection Timeout (15s)"));
+        }
+      }, 15000);
+
+      client.on("connectFailed", (error) => {
+        console.error(`[RCON] Connect Error: ${error.toString()}`);
+        if (!isResolved) {
+          isResolved = true;
+          clearTimeout(timeout);
+          reject(new Error(`RCON Connect Failed: ${error.toString()}`));
+        }
       });
 
-      console.log(`[RCON] Connected to ${this.host}. Sending: ${command}`);
-      const response = await rcon.send(command);
-      console.log(`[RCON] Response: ${response.substring(0, 200)}${response.length > 200 ? '...' : ''}`);
-      
-      return response;
-    } catch (err: any) {
-      console.error(`[RCON] Error during command execution: ${err.message}`);
-      throw err;
-    } finally {
-      if (rcon) {
-        try {
-          await rcon.end();
-        } catch (e) {
-          // Игнорируем ошибки при закрытии
-        }
-      }
-    }
+      client.on("connect", (connection) => {
+        console.log(`[RCON] Connected to ${this.host}. Sending command: ${command}`);
+
+        connection.on("error", (error) => {
+          console.error(`[RCON] Connection Error: ${error.toString()}`);
+          if (!isResolved) {
+            isResolved = true;
+            clearTimeout(timeout);
+            reject(new Error(`RCON Connection Error: ${error.toString()}`));
+          }
+        });
+
+        connection.on("close", (code, reason) => {
+          if (!isResolved) {
+            isResolved = true;
+            clearTimeout(timeout);
+            console.log(`[RCON] Connection closed: ${code} ${reason}`);
+            // Для WebRcon закрытие после отправки - норма
+            resolve("Command sent (connection closed)");
+          }
+        });
+
+        connection.on("message", (message) => {
+          if (message.type === 'utf8') {
+            try {
+              const response = JSON.parse(message.utf8Data);
+              if (String(response.Identifier) === String(currentRequestId)) {
+                console.log(`[RCON] Response for [${currentRequestId}]:`, response.Message);
+                if (!isResolved) {
+                  isResolved = true;
+                  clearTimeout(timeout);
+                  connection.close();
+                  resolve(response.Message);
+                }
+              }
+            } catch (e) {
+              // Игнорируем не JSON сообщения
+            }
+          }
+        });
+
+        // Отправка команды
+        const payload = JSON.stringify({
+          Identifier: currentRequestId,
+          Message: command,
+          Name: "WebRcon"
+        });
+
+        connection.sendUTF(payload);
+      });
+
+      client.connect(url);
+    });
   }
 }
 

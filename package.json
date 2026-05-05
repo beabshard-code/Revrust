@@ -24,12 +24,14 @@
     "react-hot-toast": "^2.6.0",
     "steam-openid": "^1.0.3",
     "tailwind-merge": "^2.6.0",
+    "websocket": "^1.0.35",
     "ws": "^8.20.0"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/websocket": "^1.0.10",
     "@types/ws": "^8.18.1",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
