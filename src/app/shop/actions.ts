@@ -155,9 +155,13 @@ export async function claimItem(purchaseId: string) {
             await new Promise(resolve => setTimeout(resolve, 200));
           }
         }
-      } catch (rconError) {
+      } catch (rconError: any) {
         console.error("RCON error during claim:", rconError);
-        return { success: false, error: "Сервер недоступен. Попробуйте забрать позже." };
+        const errorMsg = rconError?.message || "";
+        if (errorMsg.includes("Timeout")) {
+          return { success: false, error: "Сервер долго не отвечает. Проверьте, что вы в сети на сервере." };
+        }
+        return { success: false, error: "Сервер недоступен (ошибка соединения). Попробуйте забрать позже." };
       }
     }
 

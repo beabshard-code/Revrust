@@ -8,6 +8,12 @@ import { Loader2, PackageOpen } from "lucide-react";
 export default function PurchaseList({ purchases }: { purchases: any[] }) {
   const [claimingId, setClaimingId] = useState<string | null>(null);
 
+  const [isClient, setIsClient] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const handleClaim = async (purchaseId: string) => {
     setClaimingId(purchaseId);
     try {
@@ -23,6 +29,8 @@ export default function PurchaseList({ purchases }: { purchases: any[] }) {
       setClaimingId(null);
     }
   };
+
+  if (!isClient) return null;
 
   if (purchases.length === 0) {
     return (

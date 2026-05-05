@@ -28,11 +28,11 @@ export class RconClient {
           isResolved = true;
           if (ws.readyState === WS.OPEN || ws.readyState === WS.CONNECTING) {
             ws.close();
-            console.log(`[RCON] Timeout for command: ${command}`);
-            resolve("Command sent (timeout waiting for response)");
+            console.log(`[RCON] Timeout (10s) for host: ${this.host}, command: ${command}`);
+            reject(new Error("RCON Connection Timeout (10s)"));
           }
         }
-      }, 5000);
+      }, 10000);
 
       ws.on("open", () => {
         try {
