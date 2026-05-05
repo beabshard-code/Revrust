@@ -1,4 +1,4 @@
-import WS from "ws";
+import { WebSocket } from "ws";
 
 export class RconClient {
   private host: string;
@@ -19,20 +19,30 @@ export class RconClient {
       
       console.log(`[RCON] Connecting to ${this.host}:${this.port}...`);
       
-      const ws = new WS(url);
+      let ws: any;
+      try {
+        // Динамический импорт для предотвращения проблем с бандлингом на Vercel
+        const WSModule = require('ws');
+        const WSConstructor = WSModule.WebSocket || WSModule;
+        ws = new WSConstructor(url);
+      } catch (e) {
+        // Фолбек на стандартный импорт
+        ws = new WebSocket(url);
+      }
+      
       const currentRequestId = this.requestId++;
       let isResolved = false;
       
       const timeout = setTimeout(() => {
         if (!isResolved) {
           isResolved = true;
-          if (ws.readyState === WS.OPEN || ws.readyState === WS.CONNECTING) {
+          if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
             ws.close();
-            console.log(`[RCON] Timeout (10s) for host: ${this.host}, command: ${command}`);
-            reject(new Error("RCON Connection Timeout (10s)"));
+            console.log(`[RCON] Timeout (15s) for host: ${this.host}, command: ${command}`);
+            reject(new Error("RCON Connection Timeout (15s)"));
           }
         }
-      }, 10000);
+      }, 15000);
 
       ws.on("open", () => {
         try {
@@ -43,19 +53,19 @@ export class RconClient {
             Name: "WebRcon"
           });
           
-          // Отключаем маскирование для предотвращения ошибки t.mask в среде Vercel
-           // Большинство Rust серверов (WebRcon) принимают не замаскированные пакеты
-           ws.send(payload, { mask: false }, (err) => {
-             if (err) {
-               console.error(`[RCON] Send Error: ${err.message}`);
-               if (!isResolved) {
-                 isResolved = true;
-                 clearTimeout(timeout);
-                 ws.close();
-                 reject(err);
-               }
-             }
-           });
+          // Возвращаем стандартную отправку, но через WebSocket класс
+          // Маскирование ОБЯЗАТЕЛЬНО для Rust (ошибка 1002 без него)
+          ws.send(payload, (err) => {
+            if (err) {
+              console.error(`[RCON] Send Error: ${err.message}`);
+              if (!isResolved) {
+                isResolved = true;
+                clearTimeout(timeout);
+                ws.close();
+                reject(err);
+              }
+            }
+          });
         } catch (sendErr: any) {
           console.error(`[RCON] Critical Send Error: ${sendErr.message}`);
           if (!isResolved) {
@@ -89,7 +99,7 @@ export class RconClient {
       });
 
       ws.on("error", (err) => {
-        console.error(`[RCON] WebSocket Error: ${err.message}`);
+        console.error(`[RCON] WebSocket Error for ${this.host}: ${err.message}`);
         if (!isResolved) {
           isResolved = true;
           clearTimeout(timeout);
@@ -98,14 +108,20 @@ export class RconClient {
         }
       });
 
-      ws.on("close", (code, reason) => {
+      ws.on("close", (code: number, reason: Buffer) => {
         if (!isResolved) {
           isResolved = true;
           clearTimeout(timeout);
-          console.log(`[RCON] Connection closed: ${code} ${reason}`);
-          // Если мы отправили команду и соединение закрылось без ошибки, 
-          // считаем, что команда могла быть обработана
-          resolve("Connection closed after command sent");
+          const reasonStr = reason ? reason.toString() : "";
+          console.log(`[RCON] Connection closed: ${code} ${reasonStr}`);
+          
+          // Если соединение закрыто с кодом ошибки (например, 1002), отклоняем промис
+          if (code !== 1000 && code !== 1005 && code !== 1006) {
+            reject(new Error(`RCON Connection closed with error code ${code}: ${reasonStr}`));
+          } else {
+            // Если мы отправили команду и соединение закрылось штатно, считаем успешным
+            resolve("Connection closed after command sent");
+          }
         }
       });
     });
