@@ -265,17 +265,13 @@ export default function ShopClient({ initialItems, recentDrops, caseStatus }: Sh
       return matchesSearch && matchesCategory;
     });
 
-    // Sort: VIP first, then everything else, but Skin and Building Skin last
+    // Sort: VIP and Услуги first, then everything else
     return [...filtered].sort((a, b) => {
-      const isAVip = a.category === "VIP";
-      const isBVip = b.category === "VIP";
-      if (isAVip && !isBVip) return -1;
-      if (!isAVip && isBVip) return 1;
+      const priority: Record<string, number> = { "VIP": 1, "Услуги": 2 };
+      const aPriority = priority[a.category as string] || 99;
+      const bPriority = priority[b.category as string] || 99;
 
-      const isALast = a.name === "Skin" || a.name === "Building Skin";
-      const isBLast = b.name === "Skin" || b.name === "Building Skin";
-      if (isALast && !isBLast) return 1;
-      if (!isALast && isBLast) return -1;
+      if (aPriority !== bPriority) return aPriority - bPriority;
 
       return 0; // Maintain relative order for others
     });
