@@ -35,23 +35,37 @@ export class RconClient {
       }, 5000);
 
       ws.on("open", () => {
-        console.log(`[RCON] Connected to ${this.host}. Sending: ${command}`);
-        const payload = JSON.stringify({
-          Identifier: currentRequestId,
-          Message: command,
-          Name: "WebRcon"
-        });
-        ws.send(payload, (err) => {
-          if (err) {
-            console.error(`[RCON] Send Error: ${err.message}`);
-            if (!isResolved) {
-              isResolved = true;
-              clearTimeout(timeout);
-              ws.close();
-              reject(err);
+        try {
+          console.log(`[RCON] Connected to ${this.host}. Sending: ${command}`);
+          const payload = JSON.stringify({
+            Identifier: currentRequestId,
+            Message: command,
+            Name: "WebRcon"
+          });
+          
+          // Используем Buffer для предотвращения ошибок маскирования в некоторых средах
+          const bufferPayload = Buffer.from(payload);
+          
+          ws.send(bufferPayload, (err) => {
+            if (err) {
+              console.error(`[RCON] Send Error: ${err.message}`);
+              if (!isResolved) {
+                isResolved = true;
+                clearTimeout(timeout);
+                ws.close();
+                reject(err);
+              }
             }
+          });
+        } catch (sendErr: any) {
+          console.error(`[RCON] Critical Send Error: ${sendErr.message}`);
+          if (!isResolved) {
+            isResolved = true;
+            clearTimeout(timeout);
+            ws.close();
+            reject(sendErr);
           }
-        });
+        }
       });
 
       ws.on("message", (data) => {
