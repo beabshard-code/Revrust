@@ -186,7 +186,7 @@ export default async function AdminPage() {
             </h2>
             <div className="bg-black/90 p-6 rounded-sm border border-revenant-accent/50 font-mono text-[11px] text-green-400 mb-6 flex-grow min-h-[400px] shadow-inner overflow-y-auto max-h-[500px] custom-scrollbar">
               <p className="text-green-400/50 mb-2">[SYSTEM] Auth protocol initialized...</p>
-              <p className="text-green-400/50 mb-2">[SYSTEM] Connecting to 212.22.93.90:28026...</p>
+              <p className="text-green-400/50 mb-2">[SYSTEM] Connecting to 212.22.93.27:28026...</p>
               <p className="text-green-400 mb-2">[SUCCESS] Linked with RevenantRust Core.</p>
               <p className="text-white/70 mb-2">--- Server Info ---</p>
               <p className="text-white/70 mb-2">Host: REVENANT RUST | MAX 3 | WIPEBLOCK</p>

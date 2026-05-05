@@ -55,12 +55,12 @@ export default function Home() {
                 Перейти в магазин <ChevronRight className="w-5 h-5" />
               </Link>
               <div className="w-full sm:w-auto flex items-center justify-between gap-4 px-6 py-4 bg-surface border border-surfaceBorder rounded-md group">
-                <span className="text-sm font-mono text-ghost-light group-hover:text-white transition-colors">connect 212.22.93.90:28024</span>
+                <span className="text-sm font-mono text-ghost-light group-hover:text-white transition-colors">connect 212.22.93.27:28024</span>
                 <button 
                   className="text-revenant-cyan hover:text-white transition-colors"
                   title="Копировать"
                   onClick={() => {
-                    navigator.clipboard.writeText("connect 212.22.93.90:28024");
+                    navigator.clipboard.writeText("connect 212.22.93.27:28024");
                     toast.success("IP скопирован!");
                   }}
                 >

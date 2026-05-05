@@ -99,7 +99,7 @@ export class RconClient {
 }
 
 export const rcon = new RconClient(
-  process.env.RCON_HOST || "212.22.93.90",
+  process.env.RCON_HOST || "212.22.93.27",
   Number(process.env.RCON_PORT) || 28026,
-  process.env.RCON_PASS || "8m473"
+  process.env.RCON_PASS || "jy7626s4"
 );
