@@ -138,7 +138,7 @@ export default function RulesPage() {
                   Полезные ссылки
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <a href="https://t.me/RevenantRustBot" target="_blank" className="flex flex-col xl:flex-row xl:items-center justify-between p-4 bg-background border border-surfaceBorder rounded-xl hover:border-revenant-cyan/50 transition-all group gap-2 min-w-0 overflow-hidden">
+                  <a href="https://t.me/revenantrustsupport" target="_blank" className="flex flex-col xl:flex-row xl:items-center justify-between p-4 bg-background border border-surfaceBorder rounded-xl hover:border-revenant-cyan/50 transition-all group gap-2 min-w-0 overflow-hidden">
                     <div className="flex items-center gap-3 min-w-0">
                       <MessageCircle className="w-5 h-5 text-revenant-cyan shrink-0" />
                       <span className="text-sm font-bold text-white truncate">Тех. Поддержка</span>

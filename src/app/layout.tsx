@@ -97,7 +97,7 @@ export default function RootLayout({
                         <span className="text-xs font-bold uppercase tracking-wider">Бот</span>
                       </a>
                       <a 
-                        href="https://t.me/Rev3nantReborn" 
+                        href="https://t.me/revenantrustsupport" 
                         target="_blank" 
                         className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-background border border-surfaceBorder rounded-lg text-white hover:border-revenant-cyan/50 hover:text-revenant-cyan transition-all group"
                       >
