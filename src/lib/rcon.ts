@@ -55,7 +55,7 @@ export class RconClient {
           
           // Возвращаем стандартную отправку, но через WebSocket класс
           // Маскирование ОБЯЗАТЕЛЬНО для Rust (ошибка 1002 без него)
-          ws.send(payload, (err) => {
+          ws.send(payload, (err: any) => {
             if (err) {
               console.error(`[RCON] Send Error: ${err.message}`);
               if (!isResolved) {
@@ -77,7 +77,7 @@ export class RconClient {
         }
       });
 
-      ws.on("message", (data) => {
+      ws.on("message", (data: any) => {
         try {
           const dataStr = data.toString();
           console.log(`[RCON] Raw message from ${this.host}: ${dataStr.substring(0, 200)}${dataStr.length > 200 ? '...' : ''}`);
@@ -98,7 +98,7 @@ export class RconClient {
         }
       });
 
-      ws.on("error", (err) => {
+      ws.on("error", (err: any) => {
         console.error(`[RCON] WebSocket Error for ${this.host}: ${err.message}`);
         if (!isResolved) {
           isResolved = true;
