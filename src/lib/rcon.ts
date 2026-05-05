@@ -43,20 +43,19 @@ export class RconClient {
             Name: "WebRcon"
           });
           
-          // Используем Buffer для предотвращения ошибок маскирования в некоторых средах
-          const bufferPayload = Buffer.from(payload);
-          
-          ws.send(bufferPayload, (err) => {
-            if (err) {
-              console.error(`[RCON] Send Error: ${err.message}`);
-              if (!isResolved) {
-                isResolved = true;
-                clearTimeout(timeout);
-                ws.close();
-                reject(err);
-              }
-            }
-          });
+          // Отключаем маскирование для предотвращения ошибки t.mask в среде Vercel
+           // Большинство Rust серверов (WebRcon) принимают не замаскированные пакеты
+           ws.send(payload, { mask: false }, (err) => {
+             if (err) {
+               console.error(`[RCON] Send Error: ${err.message}`);
+               if (!isResolved) {
+                 isResolved = true;
+                 clearTimeout(timeout);
+                 ws.close();
+                 reject(err);
+               }
+             }
+           });
         } catch (sendErr: any) {
           console.error(`[RCON] Critical Send Error: ${sendErr.message}`);
           if (!isResolved) {
