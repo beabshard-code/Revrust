@@ -129,9 +129,9 @@ exports.Prisma.UserScalarFieldEnum = {
   avatar: 'avatar',
   balance: 'balance',
   isAdmin: 'isAdmin',
-  lastCaseOpen: 'lastCaseOpen',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  lastCaseOpen: 'lastCaseOpen'
 };
 
 exports.Prisma.CaseDropScalarFieldEnum = {
@@ -156,9 +156,9 @@ exports.Prisma.ItemScalarFieldEnum = {
   category: 'category',
   textStyle: 'textStyle',
   amount: 'amount',
-  metadata: 'metadata',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  metadata: 'metadata'
 };
 
 exports.Prisma.PurchaseScalarFieldEnum = {
@@ -168,8 +168,8 @@ exports.Prisma.PurchaseScalarFieldEnum = {
   amount: 'amount',
   quantity: 'quantity',
   status: 'status',
-  customCommand: 'customCommand',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  customCommand: 'customCommand'
 };
 
 exports.Prisma.TransactionScalarFieldEnum = {

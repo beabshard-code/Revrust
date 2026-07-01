@@ -1359,15 +1359,15 @@ export namespace Prisma {
    */
 
   export type UserCountOutputType = {
+    caseDrops: number
     purchases: number
     transactions: number
-    caseDrops: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    caseDrops?: boolean | UserCountOutputTypeCountCaseDropsArgs
     purchases?: boolean | UserCountOutputTypeCountPurchasesArgs
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
-    caseDrops?: boolean | UserCountOutputTypeCountCaseDropsArgs
   }
 
   // Custom InputTypes
@@ -1384,6 +1384,13 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountCaseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CaseDropWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountPurchasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PurchaseWhereInput
   }
@@ -1393,13 +1400,6 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TransactionWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountCaseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CaseDropWhereInput
   }
 
 
@@ -1465,9 +1465,9 @@ export namespace Prisma {
     avatar: string | null
     balance: number | null
     isAdmin: boolean | null
-    lastCaseOpen: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    lastCaseOpen: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1477,9 +1477,9 @@ export namespace Prisma {
     avatar: string | null
     balance: number | null
     isAdmin: boolean | null
-    lastCaseOpen: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    lastCaseOpen: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1489,9 +1489,9 @@ export namespace Prisma {
     avatar: number
     balance: number
     isAdmin: number
-    lastCaseOpen: number
     createdAt: number
     updatedAt: number
+    lastCaseOpen: number
     _all: number
   }
 
@@ -1511,9 +1511,9 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
-    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
+    lastCaseOpen?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1523,9 +1523,9 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
-    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
+    lastCaseOpen?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1535,9 +1535,9 @@ export namespace Prisma {
     avatar?: true
     balance?: true
     isAdmin?: true
-    lastCaseOpen?: true
     createdAt?: true
     updatedAt?: true
+    lastCaseOpen?: true
     _all?: true
   }
 
@@ -1634,9 +1634,9 @@ export namespace Prisma {
     avatar: string | null
     balance: number
     isAdmin: boolean
-    lastCaseOpen: Date | null
     createdAt: Date
     updatedAt: Date
+    lastCaseOpen: Date | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1665,12 +1665,12 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
-    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    lastCaseOpen?: boolean
+    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     purchases?: boolean | User$purchasesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
-    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1681,9 +1681,9 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
-    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    lastCaseOpen?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1693,15 +1693,15 @@ export namespace Prisma {
     avatar?: boolean
     balance?: boolean
     isAdmin?: boolean
-    lastCaseOpen?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    lastCaseOpen?: boolean
   }
 
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     purchases?: boolean | User$purchasesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
-    caseDrops?: boolean | User$caseDropsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1709,9 +1709,9 @@ export namespace Prisma {
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
+      caseDrops: Prisma.$CaseDropPayload<ExtArgs>[]
       purchases: Prisma.$PurchasePayload<ExtArgs>[]
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
-      caseDrops: Prisma.$CaseDropPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -1720,9 +1720,9 @@ export namespace Prisma {
       avatar: string | null
       balance: number
       isAdmin: boolean
-      lastCaseOpen: Date | null
       createdAt: Date
       updatedAt: Date
+      lastCaseOpen: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2087,9 +2087,9 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    caseDrops<T extends User$caseDropsArgs<ExtArgs> = {}>(args?: Subset<T, User$caseDropsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findMany"> | Null>
     purchases<T extends User$purchasesArgs<ExtArgs> = {}>(args?: Subset<T, User$purchasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findMany"> | Null>
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany"> | Null>
-    caseDrops<T extends User$caseDropsArgs<ExtArgs> = {}>(args?: Subset<T, User$caseDropsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CaseDropPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2125,9 +2125,9 @@ export namespace Prisma {
     readonly avatar: FieldRef<"User", 'String'>
     readonly balance: FieldRef<"User", 'Float'>
     readonly isAdmin: FieldRef<"User", 'Boolean'>
-    readonly lastCaseOpen: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
+    readonly lastCaseOpen: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -2442,6 +2442,26 @@ export namespace Prisma {
   }
 
   /**
+   * User.caseDrops
+   */
+  export type User$caseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CaseDrop
+     */
+    select?: CaseDropSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CaseDropInclude<ExtArgs> | null
+    where?: CaseDropWhereInput
+    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
+    cursor?: CaseDropWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
+  }
+
+  /**
    * User.purchases
    */
   export type User$purchasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2479,26 +2499,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TransactionScalarFieldEnum | TransactionScalarFieldEnum[]
-  }
-
-  /**
-   * User.caseDrops
-   */
-  export type User$caseDropsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the CaseDrop
-     */
-    select?: CaseDropSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CaseDropInclude<ExtArgs> | null
-    where?: CaseDropWhereInput
-    orderBy?: CaseDropOrderByWithRelationInput | CaseDropOrderByWithRelationInput[]
-    cursor?: CaseDropWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: CaseDropScalarFieldEnum | CaseDropScalarFieldEnum[]
   }
 
   /**
@@ -3548,9 +3548,9 @@ export namespace Prisma {
     category: number
     textStyle: number
     amount: number
-    metadata: number
     createdAt: number
     updatedAt: number
+    metadata: number
     _all: number
   }
 
@@ -3606,9 +3606,9 @@ export namespace Prisma {
     category?: true
     textStyle?: true
     amount?: true
-    metadata?: true
     createdAt?: true
     updatedAt?: true
+    metadata?: true
     _all?: true
   }
 
@@ -3709,9 +3709,9 @@ export namespace Prisma {
     category: string | null
     textStyle: string | null
     amount: number
-    metadata: JsonValue | null
     createdAt: Date
     updatedAt: Date
+    metadata: JsonValue | null
     _count: ItemCountAggregateOutputType | null
     _avg: ItemAvgAggregateOutputType | null
     _sum: ItemSumAggregateOutputType | null
@@ -3744,9 +3744,9 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
-    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    metadata?: boolean
     purchases?: boolean | Item$purchasesArgs<ExtArgs>
     _count?: boolean | ItemCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["item"]>
@@ -3762,9 +3762,9 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
-    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    metadata?: boolean
   }, ExtArgs["result"]["item"]>
 
   export type ItemSelectScalar = {
@@ -3778,9 +3778,9 @@ export namespace Prisma {
     category?: boolean
     textStyle?: boolean
     amount?: boolean
-    metadata?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    metadata?: boolean
   }
 
   export type ItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3805,9 +3805,9 @@ export namespace Prisma {
       category: string | null
       textStyle: string | null
       amount: number
-      metadata: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
+      metadata: Prisma.JsonValue | null
     }, ExtArgs["result"]["item"]>
     composites: {}
   }
@@ -4212,9 +4212,9 @@ export namespace Prisma {
     readonly category: FieldRef<"Item", 'String'>
     readonly textStyle: FieldRef<"Item", 'String'>
     readonly amount: FieldRef<"Item", 'Int'>
-    readonly metadata: FieldRef<"Item", 'Json'>
     readonly createdAt: FieldRef<"Item", 'DateTime'>
     readonly updatedAt: FieldRef<"Item", 'DateTime'>
+    readonly metadata: FieldRef<"Item", 'Json'>
   }
     
 
@@ -4592,8 +4592,8 @@ export namespace Prisma {
     amount: number | null
     quantity: number | null
     status: string | null
-    customCommand: string | null
     createdAt: Date | null
+    customCommand: string | null
   }
 
   export type PurchaseMaxAggregateOutputType = {
@@ -4603,8 +4603,8 @@ export namespace Prisma {
     amount: number | null
     quantity: number | null
     status: string | null
-    customCommand: string | null
     createdAt: Date | null
+    customCommand: string | null
   }
 
   export type PurchaseCountAggregateOutputType = {
@@ -4614,8 +4614,8 @@ export namespace Prisma {
     amount: number
     quantity: number
     status: number
-    customCommand: number
     createdAt: number
+    customCommand: number
     _all: number
   }
 
@@ -4637,8 +4637,8 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
-    customCommand?: true
     createdAt?: true
+    customCommand?: true
   }
 
   export type PurchaseMaxAggregateInputType = {
@@ -4648,8 +4648,8 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
-    customCommand?: true
     createdAt?: true
+    customCommand?: true
   }
 
   export type PurchaseCountAggregateInputType = {
@@ -4659,8 +4659,8 @@ export namespace Prisma {
     amount?: true
     quantity?: true
     status?: true
-    customCommand?: true
     createdAt?: true
+    customCommand?: true
     _all?: true
   }
 
@@ -4757,8 +4757,8 @@ export namespace Prisma {
     amount: number
     quantity: number
     status: string
-    customCommand: string | null
     createdAt: Date
+    customCommand: string | null
     _count: PurchaseCountAggregateOutputType | null
     _avg: PurchaseAvgAggregateOutputType | null
     _sum: PurchaseSumAggregateOutputType | null
@@ -4787,10 +4787,10 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
-    customCommand?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    customCommand?: boolean
     item?: boolean | ItemDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchase"]>
 
   export type PurchaseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4800,10 +4800,10 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
-    customCommand?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    customCommand?: boolean
     item?: boolean | ItemDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchase"]>
 
   export type PurchaseSelectScalar = {
@@ -4813,24 +4813,24 @@ export namespace Prisma {
     amount?: boolean
     quantity?: boolean
     status?: boolean
-    customCommand?: boolean
     createdAt?: boolean
+    customCommand?: boolean
   }
 
   export type PurchaseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     item?: boolean | ItemDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type PurchaseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     item?: boolean | ItemDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $PurchasePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Purchase"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       item: Prisma.$ItemPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4839,8 +4839,8 @@ export namespace Prisma {
       amount: number
       quantity: number
       status: string
-      customCommand: string | null
       createdAt: Date
+      customCommand: string | null
     }, ExtArgs["result"]["purchase"]>
     composites: {}
   }
@@ -5205,8 +5205,8 @@ export namespace Prisma {
    */
   export interface Prisma__PurchaseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     item<T extends ItemDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ItemDefaultArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5242,8 +5242,8 @@ export namespace Prisma {
     readonly amount: FieldRef<"Purchase", 'Float'>
     readonly quantity: FieldRef<"Purchase", 'Int'>
     readonly status: FieldRef<"Purchase", 'String'>
-    readonly customCommand: FieldRef<"Purchase", 'String'>
     readonly createdAt: FieldRef<"Purchase", 'DateTime'>
+    readonly customCommand: FieldRef<"Purchase", 'String'>
   }
     
 
@@ -8366,9 +8366,9 @@ export namespace Prisma {
     avatar: 'avatar',
     balance: 'balance',
     isAdmin: 'isAdmin',
-    lastCaseOpen: 'lastCaseOpen',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    lastCaseOpen: 'lastCaseOpen'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -8399,9 +8399,9 @@ export namespace Prisma {
     category: 'category',
     textStyle: 'textStyle',
     amount: 'amount',
-    metadata: 'metadata',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    metadata: 'metadata'
   };
 
   export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -8414,8 +8414,8 @@ export namespace Prisma {
     amount: 'amount',
     quantity: 'quantity',
     status: 'status',
-    customCommand: 'customCommand',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    customCommand: 'customCommand'
   };
 
   export type PurchaseScalarFieldEnum = (typeof PurchaseScalarFieldEnum)[keyof typeof PurchaseScalarFieldEnum]
@@ -8584,12 +8584,12 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     balance?: FloatFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
-    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
+    caseDrops?: CaseDropListRelationFilter
     purchases?: PurchaseListRelationFilter
     transactions?: TransactionListRelationFilter
-    caseDrops?: CaseDropListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -8599,12 +8599,12 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
-    lastCaseOpen?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    lastCaseOpen?: SortOrderInput | SortOrder
+    caseDrops?: CaseDropOrderByRelationAggregateInput
     purchases?: PurchaseOrderByRelationAggregateInput
     transactions?: TransactionOrderByRelationAggregateInput
-    caseDrops?: CaseDropOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -8617,12 +8617,12 @@ export namespace Prisma {
     avatar?: StringNullableFilter<"User"> | string | null
     balance?: FloatFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
-    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    lastCaseOpen?: DateTimeNullableFilter<"User"> | Date | string | null
+    caseDrops?: CaseDropListRelationFilter
     purchases?: PurchaseListRelationFilter
     transactions?: TransactionListRelationFilter
-    caseDrops?: CaseDropListRelationFilter
   }, "id" | "steamId">
 
   export type UserOrderByWithAggregationInput = {
@@ -8632,9 +8632,9 @@ export namespace Prisma {
     avatar?: SortOrderInput | SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
-    lastCaseOpen?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    lastCaseOpen?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -8652,9 +8652,9 @@ export namespace Prisma {
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     balance?: FloatWithAggregatesFilter<"User"> | number
     isAdmin?: BoolWithAggregatesFilter<"User"> | boolean
-    lastCaseOpen?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    lastCaseOpen?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   }
 
   export type CaseDropWhereInput = {
@@ -8741,9 +8741,9 @@ export namespace Prisma {
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
     amount?: IntFilter<"Item"> | number
-    metadata?: JsonNullableFilter<"Item">
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
+    metadata?: JsonNullableFilter<"Item">
     purchases?: PurchaseListRelationFilter
   }
 
@@ -8758,9 +8758,9 @@ export namespace Prisma {
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
     amount?: SortOrder
-    metadata?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
     purchases?: PurchaseOrderByRelationAggregateInput
   }
 
@@ -8778,9 +8778,9 @@ export namespace Prisma {
     category?: StringNullableFilter<"Item"> | string | null
     textStyle?: StringNullableFilter<"Item"> | string | null
     amount?: IntFilter<"Item"> | number
-    metadata?: JsonNullableFilter<"Item">
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
+    metadata?: JsonNullableFilter<"Item">
     purchases?: PurchaseListRelationFilter
   }, "id">
 
@@ -8795,9 +8795,9 @@ export namespace Prisma {
     category?: SortOrderInput | SortOrder
     textStyle?: SortOrderInput | SortOrder
     amount?: SortOrder
-    metadata?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    metadata?: SortOrderInput | SortOrder
     _count?: ItemCountOrderByAggregateInput
     _avg?: ItemAvgOrderByAggregateInput
     _max?: ItemMaxOrderByAggregateInput
@@ -8819,9 +8819,9 @@ export namespace Prisma {
     category?: StringNullableWithAggregatesFilter<"Item"> | string | null
     textStyle?: StringNullableWithAggregatesFilter<"Item"> | string | null
     amount?: IntWithAggregatesFilter<"Item"> | number
-    metadata?: JsonNullableWithAggregatesFilter<"Item">
     createdAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Item"> | Date | string
+    metadata?: JsonNullableWithAggregatesFilter<"Item">
   }
 
   export type PurchaseWhereInput = {
@@ -8834,10 +8834,10 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
-    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
-    user?: XOR<UserRelationFilter, UserWhereInput>
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
     item?: XOR<ItemRelationFilter, ItemWhereInput>
+    user?: XOR<UserRelationFilter, UserWhereInput>
   }
 
   export type PurchaseOrderByWithRelationInput = {
@@ -8847,10 +8847,10 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
-    customCommand?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    user?: UserOrderByWithRelationInput
+    customCommand?: SortOrderInput | SortOrder
     item?: ItemOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
   }
 
   export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
@@ -8863,10 +8863,10 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
-    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
-    user?: XOR<UserRelationFilter, UserWhereInput>
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
     item?: XOR<ItemRelationFilter, ItemWhereInput>
+    user?: XOR<UserRelationFilter, UserWhereInput>
   }, "id">
 
   export type PurchaseOrderByWithAggregationInput = {
@@ -8876,8 +8876,8 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
-    customCommand?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    customCommand?: SortOrderInput | SortOrder
     _count?: PurchaseCountOrderByAggregateInput
     _avg?: PurchaseAvgOrderByAggregateInput
     _max?: PurchaseMaxOrderByAggregateInput
@@ -8895,8 +8895,8 @@ export namespace Prisma {
     amount?: FloatWithAggregatesFilter<"Purchase"> | number
     quantity?: IntWithAggregatesFilter<"Purchase"> | number
     status?: StringWithAggregatesFilter<"Purchase"> | string
-    customCommand?: StringNullableWithAggregatesFilter<"Purchase"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Purchase"> | Date | string
+    customCommand?: StringNullableWithAggregatesFilter<"Purchase"> | string | null
   }
 
   export type TransactionWhereInput = {
@@ -9074,12 +9074,12 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
+    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
     purchases?: PurchaseCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
-    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -9089,12 +9089,12 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
+    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
     purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
-    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -9104,12 +9104,12 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
     purchases?: PurchaseUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
-    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -9119,12 +9119,12 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
     purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
-    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -9134,9 +9134,9 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -9146,9 +9146,9 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -9158,9 +9158,9 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CaseDropCreateInput = {
@@ -9250,9 +9250,9 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     purchases?: PurchaseCreateNestedManyWithoutItemInput
   }
 
@@ -9267,9 +9267,9 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     purchases?: PurchaseUncheckedCreateNestedManyWithoutItemInput
   }
 
@@ -9284,9 +9284,9 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     purchases?: PurchaseUpdateManyWithoutItemNestedInput
   }
 
@@ -9301,9 +9301,9 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
     purchases?: PurchaseUncheckedUpdateManyWithoutItemNestedInput
   }
 
@@ -9318,9 +9318,9 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ItemUpdateManyMutationInput = {
@@ -9334,9 +9334,9 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ItemUncheckedUpdateManyInput = {
@@ -9350,9 +9350,9 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type PurchaseCreateInput = {
@@ -9360,10 +9360,10 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
-    user: UserCreateNestedOneWithoutPurchasesInput
+    customCommand?: string | null
     item: ItemCreateNestedOneWithoutPurchasesInput
+    user: UserCreateNestedOneWithoutPurchasesInput
   }
 
   export type PurchaseUncheckedCreateInput = {
@@ -9373,8 +9373,8 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
   }
 
   export type PurchaseUpdateInput = {
@@ -9382,10 +9382,10 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
+    user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
   }
 
   export type PurchaseUncheckedUpdateInput = {
@@ -9395,8 +9395,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PurchaseCreateManyInput = {
@@ -9406,8 +9406,8 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
   }
 
   export type PurchaseUpdateManyMutationInput = {
@@ -9415,8 +9415,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PurchaseUncheckedUpdateManyInput = {
@@ -9426,8 +9426,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TransactionCreateInput = {
@@ -9650,6 +9650,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -9661,15 +9672,10 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  export type CaseDropListRelationFilter = {
+    every?: CaseDropWhereInput
+    some?: CaseDropWhereInput
+    none?: CaseDropWhereInput
   }
 
   export type PurchaseListRelationFilter = {
@@ -9684,15 +9690,13 @@ export namespace Prisma {
     none?: TransactionWhereInput
   }
 
-  export type CaseDropListRelationFilter = {
-    every?: CaseDropWhereInput
-    some?: CaseDropWhereInput
-    none?: CaseDropWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type CaseDropOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type PurchaseOrderByRelationAggregateInput = {
@@ -9703,10 +9707,6 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type CaseDropOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     steamId?: SortOrder
@@ -9714,9 +9714,9 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
-    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    lastCaseOpen?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -9730,9 +9730,9 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
-    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    lastCaseOpen?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -9742,9 +9742,9 @@ export namespace Prisma {
     avatar?: SortOrder
     balance?: SortOrder
     isAdmin?: SortOrder
-    lastCaseOpen?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    lastCaseOpen?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -9811,20 +9811,6 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -9837,6 +9823,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type UserRelationFilter = {
@@ -9921,9 +9921,9 @@ export namespace Prisma {
     category?: SortOrder
     textStyle?: SortOrder
     amount?: SortOrder
-    metadata?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    metadata?: SortOrder
   }
 
   export type ItemAvgOrderByAggregateInput = {
@@ -10019,8 +10019,8 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
-    customCommand?: SortOrder
     createdAt?: SortOrder
+    customCommand?: SortOrder
   }
 
   export type PurchaseAvgOrderByAggregateInput = {
@@ -10035,8 +10035,8 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
-    customCommand?: SortOrder
     createdAt?: SortOrder
+    customCommand?: SortOrder
   }
 
   export type PurchaseMinOrderByAggregateInput = {
@@ -10046,8 +10046,8 @@ export namespace Prisma {
     amount?: SortOrder
     quantity?: SortOrder
     status?: SortOrder
-    customCommand?: SortOrder
     createdAt?: SortOrder
+    customCommand?: SortOrder
   }
 
   export type PurchaseSumOrderByAggregateInput = {
@@ -10146,6 +10146,13 @@ export namespace Prisma {
     rconPort?: SortOrder
   }
 
+  export type CaseDropCreateNestedManyWithoutUserInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+  }
+
   export type PurchaseCreateNestedManyWithoutUserInput = {
     create?: XOR<PurchaseCreateWithoutUserInput, PurchaseUncheckedCreateWithoutUserInput> | PurchaseCreateWithoutUserInput[] | PurchaseUncheckedCreateWithoutUserInput[]
     connectOrCreate?: PurchaseCreateOrConnectWithoutUserInput | PurchaseCreateOrConnectWithoutUserInput[]
@@ -10160,7 +10167,7 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
   }
 
-  export type CaseDropCreateNestedManyWithoutUserInput = {
+  export type CaseDropUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
     createMany?: CaseDropCreateManyUserInputEnvelope
@@ -10179,13 +10186,6 @@ export namespace Prisma {
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
     createMany?: TransactionCreateManyUserInputEnvelope
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
-  }
-
-  export type CaseDropUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
-    createMany?: CaseDropCreateManyUserInputEnvelope
-    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -10208,12 +10208,26 @@ export namespace Prisma {
     set?: boolean
   }
 
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
+  export type CaseDropUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
+    upsert?: CaseDropUpsertWithWhereUniqueWithoutUserInput | CaseDropUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CaseDropCreateManyUserInputEnvelope
+    set?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    disconnect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    delete?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
+    update?: CaseDropUpdateWithWhereUniqueWithoutUserInput | CaseDropUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CaseDropUpdateManyWithWhereWithoutUserInput | CaseDropUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
   }
 
   export type PurchaseUpdateManyWithoutUserNestedInput = {
@@ -10244,7 +10258,7 @@ export namespace Prisma {
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
   }
 
-  export type CaseDropUpdateManyWithoutUserNestedInput = {
+  export type CaseDropUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
     upsert?: CaseDropUpsertWithWhereUniqueWithoutUserInput | CaseDropUpsertWithWhereUniqueWithoutUserInput[]
@@ -10284,20 +10298,6 @@ export namespace Prisma {
     update?: TransactionUpdateWithWhereUniqueWithoutUserInput | TransactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TransactionUpdateManyWithWhereWithoutUserInput | TransactionUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
-  }
-
-  export type CaseDropUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput> | CaseDropCreateWithoutUserInput[] | CaseDropUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CaseDropCreateOrConnectWithoutUserInput | CaseDropCreateOrConnectWithoutUserInput[]
-    upsert?: CaseDropUpsertWithWhereUniqueWithoutUserInput | CaseDropUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: CaseDropCreateManyUserInputEnvelope
-    set?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
-    disconnect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
-    delete?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
-    connect?: CaseDropWhereUniqueInput | CaseDropWhereUniqueInput[]
-    update?: CaseDropUpdateWithWhereUniqueWithoutUserInput | CaseDropUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: CaseDropUpdateManyWithWhereWithoutUserInput | CaseDropUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCaseDropsInput = {
@@ -10364,24 +10364,16 @@ export namespace Prisma {
     deleteMany?: PurchaseScalarWhereInput | PurchaseScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutPurchasesInput = {
-    create?: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutPurchasesInput
-    connect?: UserWhereUniqueInput
-  }
-
   export type ItemCreateNestedOneWithoutPurchasesInput = {
     create?: XOR<ItemCreateWithoutPurchasesInput, ItemUncheckedCreateWithoutPurchasesInput>
     connectOrCreate?: ItemCreateOrConnectWithoutPurchasesInput
     connect?: ItemWhereUniqueInput
   }
 
-  export type UserUpdateOneRequiredWithoutPurchasesNestedInput = {
+  export type UserCreateNestedOneWithoutPurchasesInput = {
     create?: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
     connectOrCreate?: UserCreateOrConnectWithoutPurchasesInput
-    upsert?: UserUpsertWithoutPurchasesInput
     connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPurchasesInput, UserUpdateWithoutPurchasesInput>, UserUncheckedUpdateWithoutPurchasesInput>
   }
 
   export type ItemUpdateOneRequiredWithoutPurchasesNestedInput = {
@@ -10390,6 +10382,14 @@ export namespace Prisma {
     upsert?: ItemUpsertWithoutPurchasesInput
     connect?: ItemWhereUniqueInput
     update?: XOR<XOR<ItemUpdateToOneWithWhereWithoutPurchasesInput, ItemUpdateWithoutPurchasesInput>, ItemUncheckedUpdateWithoutPurchasesInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutPurchasesNestedInput = {
+    create?: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPurchasesInput
+    upsert?: UserUpsertWithoutPurchasesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPurchasesInput, UserUpdateWithoutPurchasesInput>, UserUncheckedUpdateWithoutPurchasesInput>
   }
 
   export type UserCreateNestedOneWithoutTransactionsInput = {
@@ -10450,17 +10450,6 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -10470,6 +10459,17 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -10552,20 +10552,6 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -10578,6 +10564,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -10618,13 +10618,43 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type CaseDropCreateWithoutUserInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropUncheckedCreateWithoutUserInput = {
+    id?: string
+    itemName: string
+    rarity: string
+    imageUrl?: string | null
+    claimed?: boolean
+    recycled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CaseDropCreateOrConnectWithoutUserInput = {
+    where: CaseDropWhereUniqueInput
+    create: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput>
+  }
+
+  export type CaseDropCreateManyUserInputEnvelope = {
+    data: CaseDropCreateManyUserInput | CaseDropCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PurchaseCreateWithoutUserInput = {
     id?: string
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
     item: ItemCreateNestedOneWithoutPurchasesInput
   }
 
@@ -10634,8 +10664,8 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
   }
 
   export type PurchaseCreateOrConnectWithoutUserInput = {
@@ -10678,34 +10708,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type CaseDropCreateWithoutUserInput = {
-    id?: string
-    itemName: string
-    rarity: string
-    imageUrl?: string | null
-    claimed?: boolean
-    recycled?: boolean
-    createdAt?: Date | string
-  }
-
-  export type CaseDropUncheckedCreateWithoutUserInput = {
-    id?: string
-    itemName: string
-    rarity: string
-    imageUrl?: string | null
-    claimed?: boolean
-    recycled?: boolean
-    createdAt?: Date | string
-  }
-
-  export type CaseDropCreateOrConnectWithoutUserInput = {
+  export type CaseDropUpsertWithWhereUniqueWithoutUserInput = {
     where: CaseDropWhereUniqueInput
+    update: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
     create: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput>
   }
 
-  export type CaseDropCreateManyUserInputEnvelope = {
-    data: CaseDropCreateManyUserInput | CaseDropCreateManyUserInput[]
-    skipDuplicates?: boolean
+  export type CaseDropUpdateWithWhereUniqueWithoutUserInput = {
+    where: CaseDropWhereUniqueInput
+    data: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CaseDropUpdateManyWithWhereWithoutUserInput = {
+    where: CaseDropScalarWhereInput
+    data: XOR<CaseDropUpdateManyMutationInput, CaseDropUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CaseDropScalarWhereInput = {
+    AND?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+    OR?: CaseDropScalarWhereInput[]
+    NOT?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
+    id?: StringFilter<"CaseDrop"> | string
+    userId?: StringFilter<"CaseDrop"> | string
+    itemName?: StringFilter<"CaseDrop"> | string
+    rarity?: StringFilter<"CaseDrop"> | string
+    imageUrl?: StringNullableFilter<"CaseDrop"> | string | null
+    claimed?: BoolFilter<"CaseDrop"> | boolean
+    recycled?: BoolFilter<"CaseDrop"> | boolean
+    createdAt?: DateTimeFilter<"CaseDrop"> | Date | string
   }
 
   export type PurchaseUpsertWithWhereUniqueWithoutUserInput = {
@@ -10734,8 +10764,8 @@ export namespace Prisma {
     amount?: FloatFilter<"Purchase"> | number
     quantity?: IntFilter<"Purchase"> | number
     status?: StringFilter<"Purchase"> | string
-    customCommand?: StringNullableFilter<"Purchase"> | string | null
     createdAt?: DateTimeFilter<"Purchase"> | Date | string
+    customCommand?: StringNullableFilter<"Purchase"> | string | null
   }
 
   export type TransactionUpsertWithWhereUniqueWithoutUserInput = {
@@ -10768,36 +10798,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
   }
 
-  export type CaseDropUpsertWithWhereUniqueWithoutUserInput = {
-    where: CaseDropWhereUniqueInput
-    update: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
-    create: XOR<CaseDropCreateWithoutUserInput, CaseDropUncheckedCreateWithoutUserInput>
-  }
-
-  export type CaseDropUpdateWithWhereUniqueWithoutUserInput = {
-    where: CaseDropWhereUniqueInput
-    data: XOR<CaseDropUpdateWithoutUserInput, CaseDropUncheckedUpdateWithoutUserInput>
-  }
-
-  export type CaseDropUpdateManyWithWhereWithoutUserInput = {
-    where: CaseDropScalarWhereInput
-    data: XOR<CaseDropUpdateManyMutationInput, CaseDropUncheckedUpdateManyWithoutUserInput>
-  }
-
-  export type CaseDropScalarWhereInput = {
-    AND?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
-    OR?: CaseDropScalarWhereInput[]
-    NOT?: CaseDropScalarWhereInput | CaseDropScalarWhereInput[]
-    id?: StringFilter<"CaseDrop"> | string
-    userId?: StringFilter<"CaseDrop"> | string
-    itemName?: StringFilter<"CaseDrop"> | string
-    rarity?: StringFilter<"CaseDrop"> | string
-    imageUrl?: StringNullableFilter<"CaseDrop"> | string | null
-    claimed?: BoolFilter<"CaseDrop"> | boolean
-    recycled?: BoolFilter<"CaseDrop"> | boolean
-    createdAt?: DateTimeFilter<"CaseDrop"> | Date | string
-  }
-
   export type UserCreateWithoutCaseDropsInput = {
     id?: string
     steamId: string
@@ -10805,9 +10805,9 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
     purchases?: PurchaseCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
   }
@@ -10819,9 +10819,9 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
     purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
   }
@@ -10849,9 +10849,9 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     purchases?: PurchaseUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
   }
@@ -10863,9 +10863,9 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -10875,8 +10875,8 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
     user: UserCreateNestedOneWithoutPurchasesInput
   }
 
@@ -10886,8 +10886,8 @@ export namespace Prisma {
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
   }
 
   export type PurchaseCreateOrConnectWithoutItemInput = {
@@ -10916,39 +10916,6 @@ export namespace Prisma {
     data: XOR<PurchaseUpdateManyMutationInput, PurchaseUncheckedUpdateManyWithoutItemInput>
   }
 
-  export type UserCreateWithoutPurchasesInput = {
-    id?: string
-    steamId: string
-    username?: string | null
-    avatar?: string | null
-    balance?: number
-    isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    transactions?: TransactionCreateNestedManyWithoutUserInput
-    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutPurchasesInput = {
-    id?: string
-    steamId: string
-    username?: string | null
-    avatar?: string | null
-    balance?: number
-    isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
-    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutPurchasesInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
-  }
-
   export type ItemCreateWithoutPurchasesInput = {
     id?: string
     name: string
@@ -10960,9 +10927,9 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ItemUncheckedCreateWithoutPurchasesInput = {
@@ -10976,9 +10943,9 @@ export namespace Prisma {
     category?: string | null
     textStyle?: string | null
     amount?: number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ItemCreateOrConnectWithoutPurchasesInput = {
@@ -10986,43 +10953,37 @@ export namespace Prisma {
     create: XOR<ItemCreateWithoutPurchasesInput, ItemUncheckedCreateWithoutPurchasesInput>
   }
 
-  export type UserUpsertWithoutPurchasesInput = {
-    update: XOR<UserUpdateWithoutPurchasesInput, UserUncheckedUpdateWithoutPurchasesInput>
+  export type UserCreateWithoutPurchasesInput = {
+    id?: string
+    steamId: string
+    username?: string | null
+    avatar?: string | null
+    balance?: number
+    isAdmin?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
+    caseDrops?: CaseDropCreateNestedManyWithoutUserInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPurchasesInput = {
+    id?: string
+    steamId: string
+    username?: string | null
+    avatar?: string | null
+    balance?: number
+    isAdmin?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastCaseOpen?: Date | string | null
+    caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPurchasesInput = {
+    where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutPurchasesInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutPurchasesInput, UserUncheckedUpdateWithoutPurchasesInput>
-  }
-
-  export type UserUpdateWithoutPurchasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    steamId?: StringFieldUpdateOperationsInput | string
-    username?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    balance?: FloatFieldUpdateOperationsInput | number
-    isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    transactions?: TransactionUpdateManyWithoutUserNestedInput
-    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutPurchasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    steamId?: StringFieldUpdateOperationsInput | string
-    username?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    balance?: FloatFieldUpdateOperationsInput | number
-    isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
-    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ItemUpsertWithoutPurchasesInput = {
@@ -11047,9 +11008,9 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ItemUncheckedUpdateWithoutPurchasesInput = {
@@ -11063,9 +11024,48 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     textStyle?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: IntFieldUpdateOperationsInput | number
-    metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type UserUpsertWithoutPurchasesInput = {
+    update: XOR<UserUpdateWithoutPurchasesInput, UserUncheckedUpdateWithoutPurchasesInput>
+    create: XOR<UserCreateWithoutPurchasesInput, UserUncheckedCreateWithoutPurchasesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPurchasesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPurchasesInput, UserUncheckedUpdateWithoutPurchasesInput>
+  }
+
+  export type UserUpdateWithoutPurchasesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    steamId?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    balance?: FloatFieldUpdateOperationsInput | number
+    isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPurchasesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    steamId?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    balance?: FloatFieldUpdateOperationsInput | number
+    isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutTransactionsInput = {
@@ -11075,11 +11075,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    purchases?: PurchaseCreateNestedManyWithoutUserInput
+    lastCaseOpen?: Date | string | null
     caseDrops?: CaseDropCreateNestedManyWithoutUserInput
+    purchases?: PurchaseCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -11089,11 +11089,11 @@ export namespace Prisma {
     avatar?: string | null
     balance?: number
     isAdmin?: boolean
-    lastCaseOpen?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
+    lastCaseOpen?: Date | string | null
     caseDrops?: CaseDropUncheckedCreateNestedManyWithoutUserInput
+    purchases?: PurchaseUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -11119,11 +11119,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    purchases?: PurchaseUpdateManyWithoutUserNestedInput
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     caseDrops?: CaseDropUpdateManyWithoutUserNestedInput
+    purchases?: PurchaseUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -11133,31 +11133,11 @@ export namespace Prisma {
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     balance?: FloatFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
-    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
+    lastCaseOpen?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     caseDrops?: CaseDropUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type PurchaseCreateManyUserInput = {
-    id?: string
-    itemId: string
-    amount: number
-    quantity?: number
-    status?: string
-    customCommand?: string | null
-    createdAt?: Date | string
-  }
-
-  export type TransactionCreateManyUserInput = {
-    id?: string
-    amount: number
-    status?: string
-    method?: string | null
-    externalId?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    purchases?: PurchaseUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CaseDropCreateManyUserInput = {
@@ -11170,64 +11150,24 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type PurchaseUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
+  export type PurchaseCreateManyUserInput = {
+    id?: string
+    itemId: string
+    amount: number
+    quantity?: number
+    status?: string
+    createdAt?: Date | string
+    customCommand?: string | null
   }
 
-  export type PurchaseUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    itemId?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type PurchaseUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    itemId?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    quantity?: IntFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TransactionUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    method?: NullableStringFieldUpdateOperationsInput | string | null
-    externalId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TransactionUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    method?: NullableStringFieldUpdateOperationsInput | string | null
-    externalId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type TransactionUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: FloatFieldUpdateOperationsInput | number
-    status?: StringFieldUpdateOperationsInput | string
-    method?: NullableStringFieldUpdateOperationsInput | string | null
-    externalId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type TransactionCreateManyUserInput = {
+    id?: string
+    amount: number
+    status?: string
+    method?: string | null
+    externalId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type CaseDropUpdateWithoutUserInput = {
@@ -11260,14 +11200,74 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PurchaseUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
+    item?: ItemUpdateOneRequiredWithoutPurchasesNestedInput
+  }
+
+  export type PurchaseUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PurchaseUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    quantity?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TransactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    externalId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PurchaseCreateManyItemInput = {
     id?: string
     userId: string
     amount: number
     quantity?: number
     status?: string
-    customCommand?: string | null
     createdAt?: Date | string
+    customCommand?: string | null
   }
 
   export type PurchaseUpdateWithoutItemInput = {
@@ -11275,8 +11275,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     user?: UserUpdateOneRequiredWithoutPurchasesNestedInput
   }
 
@@ -11286,8 +11286,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PurchaseUncheckedUpdateManyWithoutItemInput = {
@@ -11296,8 +11296,8 @@ export namespace Prisma {
     amount?: FloatFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
     status?: StringFieldUpdateOperationsInput | string
-    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customCommand?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 
